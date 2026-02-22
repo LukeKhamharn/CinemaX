@@ -1,0 +1,206 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.1 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.1">
+  <diagram name="Page-1" id="RATMgyqcY1TJwwFLGaZt">
+    <mxGraphModel dx="1295" dy="802" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-17" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="230" width="430" x="210" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-11" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-17" source="U_GOBAYPG2MpCmbwsMqe-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=none;endFill=0;" target="U_GOBAYPG2MpCmbwsMqe-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-12" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-17" source="U_GOBAYPG2MpCmbwsMqe-1" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=none;endFill=0;" target="U_GOBAYPG2MpCmbwsMqe-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-1" parent="U_GOBAYPG2MpCmbwsMqe-17" style="rounded=0;whiteSpace=wrap;html=1;" value="Users" vertex="1">
+          <mxGeometry height="60" width="70" x="175" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-4" parent="U_GOBAYPG2MpCmbwsMqe-17" style="ellipse;whiteSpace=wrap;html=1;" value="Email" vertex="1">
+          <mxGeometry height="80" width="120" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-5" parent="U_GOBAYPG2MpCmbwsMqe-17" style="ellipse;whiteSpace=wrap;html=1;" value="Password" vertex="1">
+          <mxGeometry height="80" width="120" x="150" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-6" parent="U_GOBAYPG2MpCmbwsMqe-17" style="ellipse;whiteSpace=wrap;html=1;" value="Role/Permission" vertex="1">
+          <mxGeometry height="80" width="120" x="295" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-9" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-17" source="U_GOBAYPG2MpCmbwsMqe-1" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="720" y="510" as="sourcePoint" />
+            <mxPoint x="770" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-33" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="60" width="80" x="380" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-31" parent="U_GOBAYPG2MpCmbwsMqe-33" style="triangle;whiteSpace=wrap;html=1;rotation=90;" value="" vertex="1">
+          <mxGeometry height="80" width="60" x="10" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-32" parent="U_GOBAYPG2MpCmbwsMqe-33" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="ISA" vertex="1">
+          <mxGeometry height="10" width="20" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-36" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-31" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-1" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="670" y="310" as="sourcePoint" />
+            <mxPoint x="720" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-38" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-2" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="300" as="sourcePoint" />
+            <mxPoint x="400" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-39" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-31" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="470" y="220" as="sourcePoint" />
+            <mxPoint x="520" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-48" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="80" width="270" x="570" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-3" parent="U_GOBAYPG2MpCmbwsMqe-48" style="rounded=0;whiteSpace=wrap;html=1;" value="Admin" vertex="1">
+          <mxGeometry height="60" width="120" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-27" parent="U_GOBAYPG2MpCmbwsMqe-48" style="ellipse;whiteSpace=wrap;html=1;" value="Email" vertex="1">
+          <mxGeometry height="80" width="120" x="150" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-40" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-48" source="U_GOBAYPG2MpCmbwsMqe-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;endFill=0;" target="U_GOBAYPG2MpCmbwsMqe-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-53" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-50" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="550" y="390" as="sourcePoint" />
+            <mxPoint x="600" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-54" connectable="0" parent="U_GOBAYPG2MpCmbwsMqe-53" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="1:N" vertex="1">
+          <mxGeometry relative="1" x="0.0485" y="3" as="geometry">
+            <mxPoint x="23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-55" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-49" style="shape=link;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-50" value="">
+          <mxGeometry relative="1" width="100" as="geometry">
+            <mxPoint x="530" y="360" as="sourcePoint" />
+            <mxPoint x="630" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-56" connectable="0" parent="U_GOBAYPG2MpCmbwsMqe-55" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="0:N" vertex="1">
+          <mxGeometry relative="1" x="0.025" y="1" as="geometry">
+            <mxPoint x="21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-67" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="A client has 0 to N payment methods and a payment method has 1 or more clients.&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Ex 1: A client just registered and did not put a payment method&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Ex 2: Mom and daughter&#39;s account both use the same credit card&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="180" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-72" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="420" width="320" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-69" parent="U_GOBAYPG2MpCmbwsMqe-72" style="ellipse;whiteSpace=wrap;html=1;" value="inRewardProgram" vertex="1">
+          <mxGeometry height="80" width="120" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-14" parent="U_GOBAYPG2MpCmbwsMqe-72" style="ellipse;whiteSpace=wrap;html=1;" value="Email" vertex="1">
+          <mxGeometry height="80" width="120" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-15" parent="U_GOBAYPG2MpCmbwsMqe-72" style="ellipse;whiteSpace=wrap;html=1;" value="address" vertex="1">
+          <mxGeometry height="80" width="120" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-16" parent="U_GOBAYPG2MpCmbwsMqe-72" style="ellipse;whiteSpace=wrap;html=1;" value="description" vertex="1">
+          <mxGeometry height="80" width="120" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-13" parent="U_GOBAYPG2MpCmbwsMqe-72" style="ellipse;whiteSpace=wrap;html=1;" value="Name" vertex="1">
+          <mxGeometry height="80" width="120" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-50" parent="U_GOBAYPG2MpCmbwsMqe-72" style="rhombus;whiteSpace=wrap;html=1;" value="Has" vertex="1">
+          <mxGeometry height="80" width="80" x="240" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Clients" vertex="1">
+          <mxGeometry height="60" width="120" x="240" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-70" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-69" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="420" as="sourcePoint" />
+            <mxPoint x="190" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-24" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-14" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="310" as="sourcePoint" />
+            <mxPoint x="290" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-23" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-15" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="310" as="sourcePoint" />
+            <mxPoint x="290" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-25" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-16" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="310" as="sourcePoint" />
+            <mxPoint x="290" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-22" edge="1" parent="1" source="U_GOBAYPG2MpCmbwsMqe-13" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="310" as="sourcePoint" />
+            <mxPoint x="290" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-73" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="200" width="600" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-57" parent="U_GOBAYPG2MpCmbwsMqe-73" style="ellipse;whiteSpace=wrap;html=1;" value="Payment Type/&lt;div&gt;Card Type&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-62" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-73" source="U_GOBAYPG2MpCmbwsMqe-57" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-49" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="530" y="-30" as="sourcePoint" />
+            <mxPoint x="580" y="-80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-49" parent="U_GOBAYPG2MpCmbwsMqe-73" style="rounded=0;whiteSpace=wrap;html=1;" value="Payment Methods" vertex="1">
+          <mxGeometry height="60" width="120" x="240" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-58" parent="U_GOBAYPG2MpCmbwsMqe-73" style="ellipse;whiteSpace=wrap;html=1;" value="Name" vertex="1">
+          <mxGeometry height="80" width="120" x="120" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-59" parent="U_GOBAYPG2MpCmbwsMqe-73" style="ellipse;whiteSpace=wrap;html=1;" value="Billing Address" vertex="1">
+          <mxGeometry height="80" width="120" x="240" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-60" parent="U_GOBAYPG2MpCmbwsMqe-73" style="ellipse;whiteSpace=wrap;html=1;" value="Card Number" vertex="1">
+          <mxGeometry height="80" width="120" x="360" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-61" parent="U_GOBAYPG2MpCmbwsMqe-73" style="ellipse;whiteSpace=wrap;html=1;" value="Email" vertex="1">
+          <mxGeometry height="80" width="120" x="480" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-63" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-73" source="U_GOBAYPG2MpCmbwsMqe-58" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-49" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="60" as="sourcePoint" />
+            <mxPoint x="490" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-64" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-73" source="U_GOBAYPG2MpCmbwsMqe-59" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-49" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="420" y="90" as="sourcePoint" />
+            <mxPoint x="470" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-65" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-73" source="U_GOBAYPG2MpCmbwsMqe-60" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-49" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="420" y="100" as="sourcePoint" />
+            <mxPoint x="470" y="50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U_GOBAYPG2MpCmbwsMqe-66" edge="1" parent="U_GOBAYPG2MpCmbwsMqe-73" source="U_GOBAYPG2MpCmbwsMqe-61" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="U_GOBAYPG2MpCmbwsMqe-49" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="580" y="90" as="sourcePoint" />
+            <mxPoint x="630" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
