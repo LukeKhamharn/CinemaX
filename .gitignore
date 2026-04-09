@@ -1,2 +1,9 @@
 # Ignore irrelevant draw.io file
 *.bkp
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore sensitive files
+application.properties
