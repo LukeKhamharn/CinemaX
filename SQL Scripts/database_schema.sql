@@ -1,6 +1,26 @@
-CREATE TABLE IF NOT EXISTS user (
+CREATE TABLE IF NOT EXISTS account (
     email varchar(255) PRIMARY KEY,
-    password varchar(255) NOT NULL,
+    password varchar(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS theater (
+    theater_id SERIAL PRIMARY KEY,
+    occupancy int NOT NULL,
+    is_3d boolean NOT NULL,
+    has_fancy_sounds boolean NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS language (
+    language_id SERIAL PRIMARY KEY,
+    name varchar(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Persons (
+    person_id SERIAL PRIMARY KEY,
+    name varchar(255) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    biography text,
+    awards text
 );
 
 CREATE TABLE IF NOT EXISTS client (
@@ -9,7 +29,7 @@ CREATE TABLE IF NOT EXISTS client (
     address varchar(255) NOT NULL,
     description text,
     in_reward_program boolean NOT NULL,
-    FOREIGN KEY (email) REFERENCES user(email)
+    FOREIGN KEY (email) REFERENCES account(email)
 );
 
 CREATE TABLE IF NOT EXISTS payment_method (
@@ -17,29 +37,12 @@ CREATE TABLE IF NOT EXISTS payment_method (
     email varchar(255) NOT NULL,
     payment_type varchar(255) NOT NULL,
     billing_address varchar(255) NOT NULL,
-    FOREIGN KEY (email) REFERENCES user(email)
+    FOREIGN KEY (email) REFERENCES account(email)
 );
 
 CREATE TABLE IF NOT EXISTS admin (
     email varchar(255) PRIMARY KEY,
-    FOREIGN KEY (email) REFERENCES user(email)
-);
-
-CREATE TABLE IF NOT EXISTS screening (
-    screening_id SERIAL PRIMARY KEY,
-    theater_id SERIAL NOT NULL,
-    movie_id SERIAL NOT NULL,
-    date DATE NOT NULL,
-    time TIME NOT NULL,
-    FOREIGN KEY (theater_id) REFERENCES theater(theater_id),
-    FOREIGN KEY (movie_id) REFERENCES movie(movie_id)
-);
-
-CREATE TABLE IF NOT EXISTS theater (
-    theater_id SERIAL PRIMARY KEY,
-    occupancy int NOT NULL,
-    is_3d boolean NOT NULL,
-    has_fancy_sounds boolean NOT NULL
+    FOREIGN KEY (email) REFERENCES account(email)
 );
 
 CREATE TABLE IF NOT EXISTS movie (
@@ -52,9 +55,14 @@ CREATE TABLE IF NOT EXISTS movie (
     FOREIGN KEY (original_language) REFERENCES language(language_id)
 );
 
-CREATE TABLE IF NOT EXISTS language (
-    language_id SERIAL PRIMARY KEY,
-    name varchar(255) NOT NULL
+CREATE TABLE IF NOT EXISTS screening (
+    screening_id SERIAL PRIMARY KEY,
+    theater_id SERIAL NOT NULL,
+    movie_id SERIAL NOT NULL,
+    date DATE NOT NULL,
+    time TIME NOT NULL,
+    FOREIGN KEY (theater_id) REFERENCES theater(theater_id),
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id)
 );
 
 CREATE TABLE IF NOT EXISTS movie_language (
@@ -80,15 +88,7 @@ CREATE TABLE IF NOT EXISTS ticket_sale (
     payment_method varchar(255) NOT NULL,
     purchase_quantity int NOT NULL,
     FOREIGN KEY (ticket_id) REFERENCES ticket(ticket_id),
-    FOREIGN KEY (email) REFERENCES user(email)
-);
-
-CREATE TABLE IF NOT EXISTS Persons (
-    person_id SERIAL PRIMARY KEY,
-    name varchar(255) NOT NULL,
-    date_of_birth DATE NOT NULL,
-    biography text,
-    awards text
+    FOREIGN KEY (email) REFERENCES account(email)
 );
 
 CREATE TABLE IF NOT EXISTS movie_actor (
