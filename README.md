@@ -1,6 +1,14 @@
 # Project Description
 This project is for UIC CS 480 course for the Spring 2026 term. The website will be implemented with Typescript and React. The backend will be implemented with Spring Boot and Java. The purpose of the project is to create a web application that allows users to buy, view, and manage their tickets for movies.
 
+# Project Structure
+The project has these main folders:
+- `Frontend`: This folder contains the React frontend code for the project.
+- `Backend`: This folder contains the Spring Boot backend code for the project.
+- `ER Model`: This folder contains the ER model for the project.
+- `SQL Scripts`: This folder contains the SQL scripts for creating the database and tables for the project. As well as inserting some sample data into the database.
+- `hash_generator`: This folder contains a simple Java program to generate bcrypt hashed passwords using Spring Security for admin accounts that must be manually inserted into the database. This ensures that admin accounts are created by people who have permission to do so, and that the passwords are securely hashed.
+
 # Running the Project
 ## Frontend
 To run the frontend, navigate to the `Frontend` folder and run the following:
@@ -11,6 +19,11 @@ To run the frontend, navigate to the `Frontend` folder and run the following:
 To run the backend, navigate to the `Backend` folder and run the following:
 - `./mvnw spring-boot:run` to start the Spring Boot application
     - Note: If you already have maven installed, you can also run `mvn spring-boot:run`
+
+## hash_generator
+To run the hash_generator, navigate to the `hash_generator` folder and put the password you want to hash in the code then run the following:
+1. `mvn compile` to compile the Java program
+2. `mvn exec:java` to run the Java program and generate the bcrypt hashed password
 
 # ER Model
 Here is the ER model for the project:
