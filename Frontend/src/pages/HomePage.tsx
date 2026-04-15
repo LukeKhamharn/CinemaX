@@ -9,7 +9,7 @@ function HomePage() {
     <div className="home-page">
       {!hasToken && <AuthButtons />}
       {hasToken && (
-        <button className="auth-button" onClick={() => {localStorage.removeItem('token'); setHasToken(false);}}>
+        <button className="auth-button" style={{position: "absolute", top: "1rem", right: "1rem"}} onClick={() => {localStorage.removeItem('token'); setHasToken(false);}}>
           Logout
         </button>
       )}
