@@ -8,14 +8,16 @@ import com.cs480.spring2026.group18.movie_ticketing_project.service.Registration
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -51,7 +53,7 @@ public class AccountController {
     }
 
     @PostMapping("/login")
-    public String loginClient(@RequestBody AccountDto accountDto) {
+    public ResponseEntity<Map<String, String>> loginClient(@RequestBody AccountDto accountDto) {
         try {
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
@@ -59,11 +61,15 @@ public class AccountController {
                             accountDto.getPassword()));
 
             if (authentication.isAuthenticated() && authentication.getPrincipal() instanceof UserDetails userDetails) {
-                return jwtService.generateToken(userDetails);
+                String token = jwtService.generateToken(userDetails);
+                return ResponseEntity.ok(Map.of("token", token));
             }
-            return "Login Failed";
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Login failed."));
         } catch (BadCredentialsException e) {
-            return "Invalid email or password.";
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Invalid email or password."));
         }
     }
 }
