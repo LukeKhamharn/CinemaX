@@ -1,33 +1,19 @@
-#root{
+:root{
     width: 100vw;
     height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    --button-bg-color: hsl(214, 100%, 50%);
+    --button-hover-bg-color: hsl(from var(--button-bg-color) h s calc(l - 10));
+    --white-text-color: hsl(0, 0%, 95%);
 }
 
-.registration-form-container{
-    flex-direction: column;
+.flex-horizontal{
     display: flex;
-    align-items: center;
-    width: 400px;
-    height: 300px;
-    border: 1px solid black;
+    flex-direction: row;
 }
 
-.registration-form{
+.flex-horizontal-center{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
     justify-content: center;
-    width: 300px;
-    
-    label{
-        text-align: left;
-        font-size: 1.5rem;
-    }
-    
-    input{
-        width: 100%;
-        height: 2rem;
-    }
 }

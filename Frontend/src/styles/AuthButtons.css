@@ -1,0 +1,27 @@
+.auth-button-container{
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    gap: 1rem;
+}
+
+.auth-button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    width: 100px;
+    border-style: none;
+    border-radius: 0.5rem;
+    background-color: var(--button-bg-color);
+    color: var(--white-text-color);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.auth-button:hover{
+    background-color: var(--button-hover-bg-color);
+    cursor: pointer;
+}

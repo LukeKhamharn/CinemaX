@@ -1,0 +1,69 @@
+.client-registration-page{
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+}
+
+.registration-form-area{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.registration-form-container{
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 400px;
+    height: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.247);
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+.registration-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 300px;
+    
+    label{
+        text-align: left;
+        font-size: 1.5rem;
+    }
+    
+    input{
+        width: 100%;
+        height: 2rem;
+        margin-bottom: 1rem;
+        border: 1px solid black;
+        border-radius: 5px;
+    }
+}
+
+#register-button{
+    margin-top: 1rem;
+    padding: 0.5rem;
+    width: 50%;
+    align-self: center;
+    border-style: none;
+    border-radius: 0.5rem;
+    background-color: var(--button-bg-color);
+    color: var(--white-text-color);
+
+    &:hover{
+        background-color: var(--button-hover-bg-color);
+        cursor: pointer;
+    }
+}
+
+#reward-program-check-box{
+    width: 20px;
+    height: 20px;
+    margin: 0px 0px 0px 10px;
+}

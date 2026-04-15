@@ -1,10 +1,12 @@
 import { useState } from "react";
+import '../styles/ClientRegistrationPage.css';
 
 function ClientRegistrationPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [password, setPassword] = useState('');
+  const [inRewardProgram, setInRewardProgram] = useState(false);
   const url = import.meta.env.VITE_URL;
 
   type Account = {
@@ -47,7 +49,7 @@ function ClientRegistrationPage() {
           name: name,
           address: address,
           description: "",
-          in_reward_program: false,
+          in_reward_program: inRewardProgram,
         } as Client
       }),
     });
@@ -60,19 +62,27 @@ function ClientRegistrationPage() {
   }
 
   return (
-    <div className="registration-form-container">
-      <form className="registration-form">
-        <label htmlFor="name">Name:</label>
-        <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)}/>
-        <label htmlFor="email">Email:</label>
-        <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)}/>
-        <label htmlFor="password">Password:</label>
-        <input type="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
-        <label htmlFor="address">Address:</label>
-        <input type="text" id="address" value={address} onChange={(e) => setAddress(e.target.value)}/>
-      </form>
-      <button onClick={handleSubmit}>Register</button>
-    </div>
+    <div className="client-registration-page">
+      <div className="registration-form-area">
+        <div className="registration-form-container">
+          <form className="registration-form">
+            <label htmlFor="name">Name:</label>
+            <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)}/>
+            <label htmlFor="email">Email:</label>
+            <input type="email" id="email" value={email} onChange={(e) => setEmail(e.target.value)}/>
+            <label htmlFor="password">Password:</label>
+            <input type="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
+            <label htmlFor="address">Address:</label>
+            <input type="text" id="address" value={address} onChange={(e) => setAddress(e.target.value)}/>
+            <div className="flex-horizontal-center">
+              <label htmlFor="reward-program-check-box" style={{ fontSize: "1rem", width: "fit-content" }}>Join Reward Program:</label>
+              <input type="checkbox" id="reward-program-check-box" name="reward-program" checked={inRewardProgram} onChange={(e) => setInRewardProgram(e.target.checked)}/>
+            </div>
+          </form>
+          <button id="register-button" onClick={handleSubmit}>Register</button>
+        </div>
+      </div>
+  </div>
   );
 }
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import '../styles/LoginPage.css';
 
 function LoginPage() {
     const [email, setEmail] = useState('');
@@ -16,18 +17,30 @@ function LoginPage() {
                 password: password,
             }),
         });
+        // Need to store token in local storage and redirect to home page
+        if (response.ok) {            
+            const data = await response.json();
+            localStorage.setItem('token', data.token);
+            window.location.href = '/';
+        } else {
+            console.error('Login failed.');
+        }
     }
 
     return (
-        <div>
-            <h1>Login Page</h1>
-            <form>
-                <label htmlFor="email">Email:</label>
-                <input type="email" id="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <label htmlFor="password">Password:</label>
-                <input type="password" id="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-            </form>
-            <button type="submit" onClick={handleLogin}>Login</button>
+        <div className='login-page'>
+            <div className='login-form-area'>
+                <div className='login-form-wrapper'>
+                    <h1 id="login-title">Login</h1>
+                    <form className='login-form'>
+                        <label htmlFor="email">Email:</label>
+                        <input type="email" id="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                        <label htmlFor="password">Password:</label>
+                        <input type="password" id="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    </form>
+                    <button id="login-button" type="submit" onClick={handleLogin}>Login</button>
+                </div>
+            </div>
         </div>
     );
 }
