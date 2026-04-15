@@ -13,7 +13,7 @@ public class AccountUserDetails implements UserDetails {
     private final List<GrantedAuthority> authorities;
 
     public AccountUserDetails(String email, String password) {
-        this(email, password, List.of(new SimpleGrantedAuthority("ROLE_USER")));
+        this(email, password, null);
     }
 
     public AccountUserDetails(String email, String password, List<GrantedAuthority> authorities) {

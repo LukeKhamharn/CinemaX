@@ -11,12 +11,14 @@ The project has these main folders:
 
 # Running the Project
 ## Frontend
+- First, edit example.env.local in the `Frontend` folder and change the file name to `.env.local`. Then, change the `VITE_URL` variable to match the URL of your backend. For example, if you are running the backend on localhost with the default port, the URL would be `http://localhost:8080`.
 To run the frontend, navigate to the `Frontend` folder and run the following:
 - `npm install` to install the dependencies
 - `npm run dev` to start the development server
 
 ## Backend
 To run the backend, navigate to the `Backend` folder and run the following:
+- First, go to `example.application.properties` in `Backend\src\main\resources` and change the file name to `application.properties`. Then, change the database username and password to match your database credentials. Then change the database URL to match your database URL. For example, if you are using PostgreSQL and your database is running on localhost with the default port, the URL would be `jdbc:postgresql://localhost:5432/your_database_name`.
 - `./mvnw spring-boot:run` to start the Spring Boot application
     - Note: If you already have maven installed, you can also run `mvn spring-boot:run`
 
