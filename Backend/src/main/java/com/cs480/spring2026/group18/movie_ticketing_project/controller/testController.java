@@ -11,4 +11,9 @@ public class testController {
     public String hello() {
         return "Hello World";
     }
+
+    @GetMapping("/all")
+    public String all(){
+        return "Everybody is allowed to access this String";
+    }
 }

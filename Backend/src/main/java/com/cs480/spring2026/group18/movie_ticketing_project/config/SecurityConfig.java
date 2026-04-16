@@ -45,6 +45,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/test/hello").hasRole("CLIENT")
+                        .requestMatchers(HttpMethod.GET, "/api/test/all").permitAll()
                         .anyRequest()
                         .authenticated())
                 .authenticationProvider(daoAuthenticationProvider())
