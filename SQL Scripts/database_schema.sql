@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS ticket_sale (
     FOREIGN KEY (email) REFERENCES client(email)
 );
 
-CREATE TABLE IF NOT EXISTS persons (
+CREATE TABLE IF NOT EXISTS person (
     person_id SERIAL PRIMARY KEY,
     name varchar(255) NOT NULL,
     date_of_birth DATE NOT NULL,
@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS movie_actor (
     character_name varchar(255) NOT NULL,
     PRIMARY KEY (movie_id, person_id, character_name),
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
-    FOREIGN KEY (person_id) REFERENCES persons(person_id) ON DELETE CASCADE
+    FOREIGN KEY (person_id) REFERENCES person(person_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS movie_producer (
@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS movie_producer (
     person_id INT NOT NULL,
     PRIMARY KEY (movie_id, person_id),
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
-    FOREIGN KEY (person_id) REFERENCES persons(person_id) ON DELETE CASCADE
+    FOREIGN KEY (person_id) REFERENCES person(person_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS movie_director (
@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS movie_director (
     person_id INT NOT NULL,
     PRIMARY KEY (movie_id, person_id),
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
-    FOREIGN KEY (person_id) REFERENCES persons(person_id) ON DELETE CASCADE
+    FOREIGN KEY (person_id) REFERENCES person(person_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS movie_writer (
@@ -124,5 +124,5 @@ CREATE TABLE IF NOT EXISTS movie_writer (
     person_id INT NOT NULL,
     PRIMARY KEY (movie_id, person_id),
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
-    FOREIGN KEY (person_id) REFERENCES persons(person_id) ON DELETE CASCADE
+    FOREIGN KEY (person_id) REFERENCES person(person_id) ON DELETE CASCADE
 )
