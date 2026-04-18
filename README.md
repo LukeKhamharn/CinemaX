@@ -23,9 +23,13 @@ To run the backend, navigate to the `Backend` folder and run the following:
     - Note: If you already have maven installed, you can also run `mvn spring-boot:run`
 
 ## hash_generator
-To run the hash_generator, navigate to the `hash_generator` folder and put the password you want to hash in the code then run the following:
+To run the hash_generator, navigate to the `hash_generator` folder and configue `example.application.properties` with your database credentionals and the admin email and password you want to use. Make sure the file is named `application.properties`. Then, run the following:
 1. `mvn compile` to compile the Java program
 2. `mvn exec:java` to run the Java program and generate the bcrypt hashed password
+
+This should automatically insert the admin account into the database with the provided email and the hashed password. You can then use this account to test the admin functionalities of the website.
+
+**Note**: We <u>do not allow registration of admin accounts</u> on website for security reasons, so this is the only way to create admin accounts. Only regular user accounts can be created through the website.
 
 # ER Model
 Here is the ER model for the project:
