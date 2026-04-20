@@ -11,7 +11,7 @@ INSERT INTO language (name, language_id) VALUES
 
 INSERT INTO movie (movie_id, title, major_studio, release_date, length_minutes, original_language_id) VALUES 
 (1, 'Saving Private Ryan', true, '1998-07-24', 169, 1),
-(2, 'Kimetsu no Yaiba Infinite Castle', true, '2025-06-18', 155, 2),
+(2, 'Demon Slayer: Kimetsu No Yaiba Infinity Castle', true, '2025-06-18', 155, 2),
 (3, 'Train to Busan', false, '2016-07-20', 118, 3);
 
 INSERT INTO movie_language (movie_id, language_id) VALUES

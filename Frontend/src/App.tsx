@@ -1,8 +1,13 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import "./App.css";
 import HomePage from "./pages/HomePage";
-import ClientRegistrationPage from "./pages/ClientRegistrationPage";
-import LoginPage from "./pages/LoginPage";
+import ClientRegistrationPage from "./pages/client/Registration";
+import LoginPage from "./pages/client/Login";
+import RequireAdmin from "./components/admin/RequireAdmin";
+import AdminLoginPage from "./pages/admin/Login";
+import AdminDashboardPage from "./pages/admin/Dashboard";
+import AddScreeningPage from "./pages/admin/AddScreening";
+import ViewScreeningPage from "./pages/admin/ViewScreening";
 
 function App(){
   return (
@@ -11,7 +16,26 @@ function App(){
         <Route path="/" element={<HomePage />} />
         <Route path="/register" element={<ClientRegistrationPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        {
+        // Below admin routes redirected to login page if not logged in as admin
+        }
+        <Route
+          path="/admin"
+          element={
+            <RequireAdmin>
+              <Outlet />
+            </RequireAdmin>
+          }
+        >
+          <Route index element={<AdminDashboardPage />} />
+          <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route path="add-screening" element={<AddScreeningPage />} />
+          <Route path="view-screenings" element={<ViewScreeningPage />} />
+          <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+        </Route>
       </Routes>
+      
     </BrowserRouter>
   );
 }

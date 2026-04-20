@@ -1,15 +1,14 @@
 import { Link } from "react-router-dom";
-import '../styles/AuthButtons.css';
 
 function AuthButtons() {
     return (
-        <div className="auth-button-container">
-            <Link className="auth-button" to="/login">
+        <div className="flex-horizontal gap-1">
+            <button onClick={() => window.location.href = '/login'}>
                 Login
-            </Link>
-            <Link className="auth-button" to="/register">
+            </button>
+            <button onClick={() => window.location.href = '/register'}>
                 Register
-            </Link>
+            </button>
         </div>
 
     )

@@ -13,12 +13,12 @@ public class ClientRepository {
     }
 
     public void addClient(ClientDto  clientDto) {
-        String query = "INSERT INTO client (email, name, address, description, in_reward_program) VALUES (?, ?, ?, ?, ?)";
+        String query = "insert into client (email, name, address, description, in_reward_program) values (?, ?, ?, ?, ?)";
         this.jdbcTemplate.update(query, clientDto.getEmail(), clientDto.getName(), clientDto.getAddress(), clientDto.getDescription(), clientDto.isIn_reward_program());
     }
 
     public boolean existsByEmail(String email) {
-        String query = "SELECT COUNT(*) FROM client WHERE email = ?";
+        String query = "select COUNT(*) from client where email = ?";
         Integer count = this.jdbcTemplate.queryForObject(query, Integer.class, email);
         return count != null && count > 0;
     }

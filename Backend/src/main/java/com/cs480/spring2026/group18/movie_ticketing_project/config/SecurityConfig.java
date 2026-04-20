@@ -43,9 +43,19 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/test/hello").hasRole("CLIENT")
-                        .requestMatchers(HttpMethod.GET, "/api/test/all").permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/auth/register",
+                                "/api/auth/login"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/screening/add-screening",
+                                "/api/screening/taken-times",
+                                "/api/screening/all"
+                        ).hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/movies/**",
+                                "/api/theaters/**"
+                        ).permitAll()
                         .anyRequest()
                         .authenticated())
                 .authenticationProvider(daoAuthenticationProvider())

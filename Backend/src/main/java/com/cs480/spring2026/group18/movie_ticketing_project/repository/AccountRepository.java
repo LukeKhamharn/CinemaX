@@ -27,12 +27,12 @@ public class AccountRepository {
     }
 
     public void addAccount(AccountDto accountDto) {
-        String query = "INSERT INTO account (email, password) VALUES (?, ?)";
+        String query = "insert into account (email, password) values (?, ?)";
         this.jdbcTemplate.update(query, accountDto.getEmail(), accountDto.getPassword());
     }
 
     public Optional<AccountDto> findByEmail(String email) {
-        String query = "SELECT email, password FROM account WHERE email = ?";
+        String query = "select email, password from account where email = ?";
         try {
             AccountDto account = this.jdbcTemplate.queryForObject(
                     query,

@@ -12,7 +12,7 @@ public class AdminRepository {
     }
 
     public boolean existsByEmail(String email) {
-        String query = "SELECT COUNT(*) FROM admin WHERE email = ?";
+        String query = "select count(*) from admin where email = ?";
         Integer count = this.jdbcTemplate.queryForObject(query, Integer.class, email);
         return count != null && count > 0;
     }
