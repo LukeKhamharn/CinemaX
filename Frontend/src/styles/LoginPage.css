@@ -22,7 +22,7 @@
     border-radius: 1rem;
     padding: 2rem;
     width: 300px;
-    height: 300px;
+    height: fit-content;
 }
 
 #login-title{
@@ -51,4 +51,5 @@
 .login-button{
     align-self: center;
     justify-self: center;
+    transform: translateY(1rem);
 }
