@@ -18,7 +18,6 @@
 .login-form-wrapper {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.247);
     border-radius: 1rem;
     padding: 2rem;
@@ -47,4 +46,9 @@
         border-radius: 5px;
         margin-bottom: 1rem;
     }
+}
+
+.login-button{
+    align-self: center;
+    justify-self: center;
 }

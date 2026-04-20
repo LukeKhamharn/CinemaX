@@ -1,12 +1,18 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import '../../styles/LoginPage.css';
 
 export default function ClientLoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [loginStatus, setLoginStatus] = useState('');
     const url = import.meta.env.VITE_URL;
 
-    async function handleLogin() {
+    async function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if(email === '' || password === '') {
+            setLoginStatus('Email or password cannot be empty.');
+            return;
+        }
         const response = await fetch(`${url}/api/auth/login`, {
             method: 'POST',
             headers: {
@@ -20,9 +26,15 @@ export default function ClientLoginPage() {
         // Need to store token in local storage and redirect to home page
         if (response.ok) {            
             const data = await response.json();
+            if(data.token == null) {
+                setLoginStatus('Login failed');
+                console.log('Login failed: No token received');
+                return;
+            }
             localStorage.setItem('token', data.token);
-            window.location.href = '/';
+            //window.location.href = '/';
         } else {
+            setLoginStatus('Invalid email or password.');
             console.error('Login failed.');
         }
     }
@@ -32,13 +44,18 @@ export default function ClientLoginPage() {
             <div className='login-form-area'>
                 <div className='login-form-wrapper'>
                     <h1 id="login-title">Login</h1>
-                    <form className='login-form'>
+                    <form className='login-form' onSubmit={handleLogin}>
                         <label htmlFor="email">Email:</label>
                         <input type="email" id="email" name="email" autoComplete='email' value={email} onChange={(e) => setEmail(e.target.value)} />
                         <label htmlFor="password">Password:</label>
                         <input type="password" id="password" name="password" autoComplete='current-password' value={password} onChange={(e) => setPassword(e.target.value)} />
+                        <button 
+                            className="login-button" 
+                            type="submit">
+                                Login
+                        </button>
                     </form>
-                    <button id="login-button" type="submit" onClick={handleLogin}>Login</button>
+                    <p className="error-text">{loginStatus}</p>
                 </div>
             </div>
         </div>

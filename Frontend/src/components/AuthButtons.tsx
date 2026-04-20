@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 function AuthButtons() {
     return (
         <div className="flex-horizontal gap-1">

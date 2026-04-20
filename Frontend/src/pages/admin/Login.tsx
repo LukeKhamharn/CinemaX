@@ -8,7 +8,8 @@ export default function AdminLoginPage() {
     const [password, setPassword] = useState('');
     const [loginStatus, setLoginStatus] = useState('');
 
-    async function handleLogin() {
+    async function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
         const response = await fetch(`${url}/api/auth/login`, {
             method: 'POST',
             headers: {
@@ -39,13 +40,13 @@ export default function AdminLoginPage() {
             <div className='login-form-area'>
                 <div className='login-form-wrapper'>
                     <h1 id="login-title">Admin Login</h1>
-                    <form className='login-form'>
+                    <form className='login-form' onSubmit={handleLogin}>
                         <label htmlFor="email">Email:</label>
                         <input type="email" id="email" name="email" value={email} autoComplete='email' onChange={(e) => setEmail(e.target.value)} />
                         <label htmlFor="password">Password:</label>
                         <input type="password" id="password" name="password" value={password} autoComplete='current-password' onChange={(e) => setPassword(e.target.value)} />
+                        <button className="login-button" type="submit">Login</button>
                     </form>
-                    <button id="login-button" type="submit" onClick={handleLogin}>Login</button>
                     <p className="error-text">{loginStatus}</p>
                 </div>
             </div>
