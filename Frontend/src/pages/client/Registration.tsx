@@ -1,28 +1,31 @@
 import { useState } from "react";
 import '../../styles/client/ClientRegistrationPage.css';
+import HomeButton from "../../components/HomeButton";
+
+type Account = {
+  email: string;
+  password: string;
+}
+
+type Client = {
+  email: string;
+  name: string;
+  address: string;
+  description: string;
+  in_reward_program: boolean;
+}
 
 export default function ClientRegistrationPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [inRewardProgram, setInRewardProgram] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [isError, setIsError] = useState(false);
   const url = import.meta.env.VITE_URL;
 
-  type Account = {
-    email: string;
-    password: string;
-  }
-
-  type Client = {
-    email: string;
-    name: string;
-    address: string;
-    description: string;
-    in_reward_program: boolean;
-  }
 
   async function handleSubmit() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -35,6 +38,11 @@ export default function ClientRegistrationPage() {
     if (password.length < 6) {
       setIsError(true);
       setStatusMessage('Password must be at least 6 characters long.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setIsError(true);
+      setStatusMessage('Passwords do not match.');
       return;
     }
     try {
@@ -67,7 +75,7 @@ export default function ClientRegistrationPage() {
         setIsError(true);
         setStatusMessage(msg || 'Registration failed. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setIsError(true);
       setStatusMessage('Could not connect to the server. Is the backend running?');
     }
@@ -75,20 +83,68 @@ export default function ClientRegistrationPage() {
 
   return (
     <div className="client-registration-page">
+      <HomeButton />
       <div className="registration-form-area">
         <div className="registration-form-container">
-          <form className="registration-form">
+          <form className="registration-form" onSubmit={handleSubmit}>
             <label htmlFor="name">Name:</label>
-            <input type="text" id="name" value={name} autoComplete='name' onChange={(e) => setName(e.target.value)}/>
+            <input 
+              type="text" 
+              id="name" 
+              value={name} 
+              autoComplete='name' 
+              onChange={(e) => setName(e.target.value)}
+              placeholder="John Doe"
+              required
+              />
             <label htmlFor="email">Email:</label>
-            <input type="email" id="email" value={email} autoComplete='email' onChange={(e) => setEmail(e.target.value)}/>
+            <input 
+              type="email" 
+              id="email" 
+              value={email} 
+              autoComplete='email' 
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="johndoe@example.com"
+              required
+              />
             <label htmlFor="password">Password:</label>
-            <input type="password" id="password" value={password} autoComplete='current-password' onChange={(e) => setPassword(e.target.value)}/>
+            <input 
+              type="password" 
+              id="password" 
+              value={password} 
+              autoComplete='current-password' 
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+              required
+              />
+            <label htmlFor="confirm-password">Confirm Password:</label>
+            <input
+              type="password"
+              id="confirm-password"
+              value={confirmPassword}
+              autoComplete='new-password'
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Confirm Password"
+              required
+            />
             <label htmlFor="address">Address:</label>
-            <input type="text" id="address" value={address} autoComplete='address' onChange={(e) => setAddress(e.target.value)}/>
+            <input 
+              type="text" 
+              id="address" 
+              value={address} 
+              autoComplete='address' 
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="123 Main Street"
+              required
+              />
             <div className="flex-horizontal flex-center">
               <label htmlFor="reward-program-check-box" style={{ fontSize: "1rem", width: "fit-content" }}>Join Reward Program:</label>
-              <input type="checkbox" id="reward-program-check-box" name="reward-program" checked={inRewardProgram} onChange={(e) => setInRewardProgram(e.target.checked)}/>
+              <input 
+                type="checkbox" 
+                id="reward-program-check-box" 
+                name="reward-program" 
+                checked={inRewardProgram} 
+                onChange={(e) => setInRewardProgram(e.target.checked)}/>
             </div>
           </form>
           {statusMessage && isError && (
@@ -97,7 +153,7 @@ export default function ClientRegistrationPage() {
           {statusMessage && !isError && (
             <p style={{ color: 'green', textAlign: 'center', marginTop: '0.5rem' }}>{statusMessage}</p>
           )}
-          <button id="register-button" onClick={handleSubmit}>Register</button>
+          <button id="register-button" type="submit">Register</button>
         </div>
       </div>
   </div>

@@ -12,3 +12,9 @@ export function convertTo12HourFormat(time: string | null): string {
     hour = hour % 12 || 12; // Convert to 12-hour format
     return `${hour}:${minute} ${ampm}`;
 }
+
+export function convertMinutesToHours(minutes: number): string {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return `${hours}h ${remainingMinutes}m`;
+}

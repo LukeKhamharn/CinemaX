@@ -1,5 +1,5 @@
 import type { Movie } from "../types/movie";
-import '../styles/ListComponent.css';
+import '../styles/components/ListComponent.css';
 
 interface MovieListProps {
     movies: Movie[];

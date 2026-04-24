@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import LogoutButton from '../LogoutButton';
 import { useState } from 'react';
-import '../../styles/MenuBar.css';
+import '../../styles/components/MenuBar.css';
 
 export default function AdminMenuBar() {
     const [hasToken, setHasToken] = useState(localStorage.getItem('token') != null);

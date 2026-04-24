@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import ClientMenuBar from '../../components/ClientMenuBar';
+import ClientMenuBar from '../../components/client/ClientMenuBar';
 import { decodeJwt } from '../../auth/jwt';
 
 interface RewardStatus {

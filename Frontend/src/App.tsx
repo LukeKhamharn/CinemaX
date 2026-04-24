@@ -12,6 +12,7 @@ import AdminLoginPage from "./pages/admin/Login";
 import AdminDashboardPage from "./pages/admin/Dashboard";
 import AddScreeningPage from "./pages/admin/AddScreening";
 import ViewScreeningPage from "./pages/admin/ViewScreening";
+import ProfilePage from "./pages/client/Profile";
 import AnalyticsPage from "./pages/admin/Analytics";
 
 function App(){
@@ -33,6 +34,7 @@ function App(){
           <Route path="browse" element={<BrowsePage />} />
           <Route path="payment-methods" element={<PaymentMethodsPage />} />
           <Route path="*" element={<Navigate to="/client/dashboard" replace />} />
+          <Route path="profile" element={<ProfilePage />} />
         </Route>
         <Route path="/admin/login" element={<AdminLoginPage />} />
         {

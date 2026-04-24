@@ -1,4 +1,4 @@
-import '../styles/ListComponent.css';
+import '../styles/components/ListComponent.css';
 import { convertTo12HourFormat } from '../utils/time';
 
 interface TimeListProps {

@@ -1,5 +1,5 @@
 import type { Theater } from '../types/theater';
-import '../styles/ListComponent.css';
+import '../styles/components/ListComponent.css';
 
 interface TheaterListProps {
     theaters: Theater[];

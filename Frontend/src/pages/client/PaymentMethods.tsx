@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import ClientMenuBar from '../../components/ClientMenuBar';
-import '../../styles/PaymentMethodsPage.css';
+import ClientMenuBar from '../../components/client/ClientMenuBar';
+import '../../styles/client/PaymentMethodsPage.css';
 
 interface PaymentMethod {
     cardNumber: string;
@@ -34,9 +34,12 @@ export default function PaymentMethodsPage() {
 
     useEffect(() => { fetchCards(); }, [fetchCards]);
 
-    async function handleAdd(e: React.FormEvent) {
+    async function handleAdd(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         setAddError('');
+
+        // Remove spaces from the formatted card number before sending to backend.
+        const normalizedCardNumber = newCardNumber.replace(/\s/g, '');
 
         let billingAddress = null;
         if (newCardType === 'credit') {
@@ -47,7 +50,7 @@ export default function PaymentMethodsPage() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
             body: JSON.stringify({
-                cardNumber: newCardNumber,
+                cardNumber: normalizedCardNumber,
                 paymentType: newCardType,
                 billingAddress: billingAddress,
             }),
@@ -99,6 +102,10 @@ export default function PaymentMethodsPage() {
 
     function maskCard(cardNumber: string) {
         return '**** **** **** ' + cardNumber.slice(-4);
+    }
+
+    function formatCardNumber(value: string) {
+        return value.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ');
     }
 
     return (
@@ -156,10 +163,12 @@ export default function PaymentMethodsPage() {
                         <label>Card Number (16 digits)</label>
                         <input
                             type="text"
-                            maxLength={16}
+                            autoComplete='cc-number'
+                            maxLength={19}
+                            pattern='\d{4}\s\d{4}\s\d{4}\s\d{4}'
                             value={newCardNumber}
-                            onChange={e => setNewCardNumber(e.target.value)}
-                            placeholder="1234567890123456"
+                            onChange={e => setNewCardNumber(formatCardNumber(e.target.value))}
+                            placeholder="xxxx xxxx xxxx xxxx"
                             required
                         />
                     </div>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import AdminMenuBar from "../../components/admin/AdminMenuBar";
 import type { ScreeningInfo } from "../../types/screeningInfo";
 import { convertTo12HourFormat } from "../../utils/time";
-import '../../styles/ViewScreening.css';
+import '../../styles/admin/ViewScreening.css';
 
 
 export default function ViewScreeningPage() {
@@ -22,7 +22,6 @@ export default function ViewScreeningPage() {
     }, [url]);
 
     useEffect(() => {
-        //eslint-disable-next-line react-hooks/exhaustive-deps
         fetchAllScreenings()
     }, [fetchAllScreenings]);
 
