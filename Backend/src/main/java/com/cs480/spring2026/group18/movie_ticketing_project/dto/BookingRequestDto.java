@@ -4,6 +4,7 @@ public class BookingRequestDto {
     private int screeningId;
     private int numTickets;
     private String cardNumber;
+    private boolean useRewardTicket;
 
     public BookingRequestDto() {}
 
@@ -15,4 +16,7 @@ public class BookingRequestDto {
 
     public String getCardNumber() { return cardNumber; }
     public void setCardNumber(String cardNumber) { this.cardNumber = cardNumber; }
+
+    public boolean isUseRewardTicket() { return useRewardTicket; }
+    public void setUseRewardTicket(boolean useRewardTicket) { this.useRewardTicket = useRewardTicket; }
 }

@@ -33,7 +33,7 @@ public class TicketController {
     public ResponseEntity<String> book(@RequestBody BookingRequestDto request, Authentication authentication) {
         try {
             ticketService.bookTickets(request.getScreeningId(), request.getNumTickets(),
-                    authentication.getName(), request.getCardNumber());
+                    authentication.getName(), request.getCardNumber(), request.isUseRewardTicket());
             return ResponseEntity.ok("Booking confirmed!");
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());

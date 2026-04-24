@@ -1,8 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ClientMenuBar from '../../components/ClientMenuBar';
 import type { MovieSearchResult, ScreeningOption } from '../../types/searchResult';
 import type { PaymentMethod } from '../../types/paymentMethod';
 import '../../styles/BrowsePage.css';
+
+interface RewardStatus {
+    inRewardProgram: boolean;
+    freeTickets: number;
+    ticketsPurchased: number;
+}
 
 export default function BrowsePage() {
     const url = import.meta.env.VITE_URL;
@@ -22,6 +28,26 @@ export default function BrowsePage() {
     const [selectedCard, setSelectedCard] = useState('');
     const [bookingError, setBookingError] = useState('');
     const [bookingSuccess, setBookingSuccess] = useState('');
+    const [rewardStatus, setRewardStatus] = useState<RewardStatus | null>(null);
+    const [useRewardTicket, setUseRewardTicket] = useState(false);
+
+    useEffect(() => {
+        if (!token) return;
+        fetch(`${url}/api/client/reward-status`, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+            .then(r => r.json())
+            .then(data => { if (data && typeof data.inRewardProgram === 'boolean') setRewardStatus(data); });
+    }, []);
+
+    function refreshRewardStatus() {
+        if (!token) return;
+        fetch(`${url}/api/client/reward-status`, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+            .then(r => r.json())
+            .then(data => { if (data && typeof data.inRewardProgram === 'boolean') setRewardStatus(data); });
+    }
 
     async function handleSearch(e: React.FormEvent) {
         e.preventDefault();
@@ -52,6 +78,7 @@ export default function BrowsePage() {
         setBookingError('');
         setBookingSuccess('');
         setSelectedCard('');
+        setUseRewardTicket(false);
 
         if (token) {
             const res = await fetch(`${url}/api/payment/my-cards`, {
@@ -71,6 +98,7 @@ export default function BrowsePage() {
         setSelectedScreening(null);
         setBookingError('');
         setBookingSuccess('');
+        setUseRewardTicket(false);
     }
 
     async function handleBook() {
@@ -88,11 +116,18 @@ export default function BrowsePage() {
                     screeningId: selectedScreening!.screeningId,
                     numTickets: numTickets,
                     cardNumber: selectedCard,
+                    useRewardTicket: useRewardTicket,
                 }),
             });
 
             if (res.ok) {
-                setBookingSuccess(`Booked ${numTickets} ticket(s)! Total: $${(numTickets * selectedScreening!.pricePerTicket).toFixed(2)}`);
+                let paidTickets = numTickets;
+                if (useRewardTicket) {
+                    paidTickets = numTickets - 1;
+                }
+                const total = paidTickets * selectedScreening!.pricePerTicket;
+                setBookingSuccess(`Booked ${numTickets} ticket(s)! Total: $${total.toFixed(2)}`);
+                refreshRewardStatus();
                 handleSearch({ preventDefault: () => {} } as React.FormEvent);
             } else {
                 setBookingError(await res.text());
@@ -105,10 +140,29 @@ export default function BrowsePage() {
     function formatTime(time: string) {
         const [h, m] = time.split(':');
         const hour = parseInt(h);
-        const ampm = hour >= 12 ? 'PM' : 'AM';
-        const displayHour = hour % 12 === 0 ? 12 : hour % 12;
+        let ampm = 'AM';
+        if (hour >= 12) {
+            ampm = 'PM';
+        }
+        let displayHour = hour % 12;
+        if (displayHour === 0) {
+            displayHour = 12;
+        }
         return `${displayHour}:${m} ${ampm}`;
     }
+
+    function calculateTotal() {
+        if (!selectedScreening) return 0;
+        let paidTickets = numTickets;
+        if (useRewardTicket) {
+            paidTickets = numTickets - 1;
+        }
+        return paidTickets * selectedScreening.pricePerTicket;
+    }
+
+    const canUseReward = rewardStatus != null
+        && rewardStatus.inRewardProgram
+        && rewardStatus.freeTickets > 0;
 
     return (
         <div>
@@ -244,8 +298,23 @@ export default function BrowsePage() {
                             )}
                         </div>
 
+                        {canUseReward && (
+                            <div className="form-row" style={{ flexDirection: 'row', alignItems: 'center', gap: '0.5rem' }}>
+                                <input
+                                    type="checkbox"
+                                    id="use-reward"
+                                    checked={useRewardTicket}
+                                    onChange={e => setUseRewardTicket(e.target.checked)}
+                                />
+                                <label htmlFor="use-reward" style={{ width: 'auto', marginBottom: 0 }}>
+                                    Use 1 free reward ticket ({rewardStatus!.freeTickets} available)
+                                </label>
+                            </div>
+                        )}
+
                         <div className="price-summary">
-                            Total: <strong>${(numTickets * selectedScreening.pricePerTicket).toFixed(2)}</strong>
+                            Total: <strong>${calculateTotal().toFixed(2)}</strong>
+                            {useRewardTicket && <span style={{ color: 'green', fontSize: '0.85rem', marginLeft: '0.5rem' }}>1 free ticket applied</span>}
                         </div>
 
                         {bookingError && <p className="error-text">{bookingError}</p>}

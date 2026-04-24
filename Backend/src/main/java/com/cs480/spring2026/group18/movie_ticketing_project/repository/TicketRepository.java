@@ -6,6 +6,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.cs480.spring2026.group18.movie_ticketing_project.repository.ClientRepository;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
@@ -17,9 +19,11 @@ import java.util.Map;
 @Repository
 public class TicketRepository {
     private final JdbcTemplate jdbcTemplate;
+    private final ClientRepository clientRepository;
 
-    public TicketRepository(JdbcTemplate jdbcTemplate) {
+    public TicketRepository(JdbcTemplate jdbcTemplate, ClientRepository clientRepository) {
         this.jdbcTemplate = jdbcTemplate;
+        this.clientRepository = clientRepository;
     }
 
     public List<MovieSearchResultDto> searchScreenings(String title, LocalDate date, LocalTime timeAfter) {
@@ -101,7 +105,7 @@ public class TicketRepository {
     }
 
     @Transactional
-    public void bookTickets(int screeningId, int numTickets, String clientEmail, String cardNumber) {
+    public void bookTickets(int screeningId, int numTickets, String clientEmail, String cardNumber, boolean useRewardTicket) {
         // Lock the screening row to prevent concurrent overbooking
         jdbcTemplate.queryForObject(
                 "SELECT screening_id FROM screening WHERE screening_id = ? FOR UPDATE",
@@ -118,8 +122,21 @@ public class TicketRepository {
                 """;
         Integer available = jdbcTemplate.queryForObject(availableQuery, Integer.class, screeningId);
 
-        if (available == null || available < numTickets) {
-            throw new IllegalStateException("Not enough seats available. Only " + (available == null ? 0 : available) + " left.");
+        int seatsAvailable = 0;
+        if (available != null) {
+            seatsAvailable = available;
+        }
+        if (seatsAvailable < numTickets) {
+            throw new IllegalStateException("Not enough seats available. Only " + seatsAvailable + " left.");
+        }
+
+        // Validate and apply reward ticket
+        if (useRewardTicket) {
+            int freeTickets = clientRepository.getFreeTickets(clientEmail);
+            if (freeTickets <= 0) {
+                throw new IllegalStateException("No free reward tickets available.");
+            }
+            clientRepository.decrementFreeTickets(clientEmail);
         }
 
         // Calculate price
@@ -139,15 +156,48 @@ public class TicketRepository {
             priceHolder[0] = calculatePrice(releaseDate, majorStudio, is3d, hasFancySound);
         }, screeningId);
 
-        // Insert ticket record
-        Integer ticketId = jdbcTemplate.queryForObject(
-                "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
-                Integer.class, screeningId, numTickets, priceHolder[0]);
+        // If using reward ticket, insert a $0 ticket for the free one, and paid tickets for the rest
+        if (useRewardTicket && numTickets > 1) {
+            Integer freeTicketId = jdbcTemplate.queryForObject(
+                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
+                    Integer.class, screeningId, 1, 0.0);
+            jdbcTemplate.update(
+                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
+                    freeTicketId, clientEmail, cardNumber, 1);
 
-        // Insert ticket sale record
-        jdbcTemplate.update(
-                "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
-                ticketId, clientEmail, cardNumber, numTickets);
+            Integer paidTicketId = jdbcTemplate.queryForObject(
+                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
+                    Integer.class, screeningId, numTickets - 1, priceHolder[0]);
+            jdbcTemplate.update(
+                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
+                    paidTicketId, clientEmail, cardNumber, numTickets - 1);
+        } else if (useRewardTicket) {
+            // numTickets == 1, entirely free
+            Integer ticketId = jdbcTemplate.queryForObject(
+                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
+                    Integer.class, screeningId, 1, 0.0);
+            jdbcTemplate.update(
+                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
+                    ticketId, clientEmail, cardNumber, 1);
+        } else {
+            Integer ticketId = jdbcTemplate.queryForObject(
+                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
+                    Integer.class, screeningId, numTickets, priceHolder[0]);
+            jdbcTemplate.update(
+                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
+                    ticketId, clientEmail, cardNumber, numTickets);
+        }
+
+        // Award free tickets to reward program members every 10 tickets purchased
+        int totalAfter = clientRepository.getTotalTicketsPurchased(clientEmail);
+        int totalBefore = totalAfter - numTickets;
+        if (totalBefore < 0) {
+            totalBefore = 0;
+        }
+        int newFreeTicketsEarned = (totalAfter / 10) - (totalBefore / 10);
+        if (newFreeTicketsEarned > 0) {
+            clientRepository.addFreeTickets(clientEmail, newFreeTicketsEarned);
+        }
     }
 
     public static double calculatePrice(LocalDate releaseDate, boolean majorStudio, boolean is3d, boolean hasFancySound) {

@@ -20,10 +20,10 @@ public class TicketService {
         return ticketRepository.searchScreenings(title, date, timeAfter);
     }
 
-    public void bookTickets(int screeningId, int numTickets, String clientEmail, String cardNumber) {
+    public void bookTickets(int screeningId, int numTickets, String clientEmail, String cardNumber, boolean useRewardTicket) {
         if (numTickets <= 0) {
             throw new IllegalArgumentException("Number of tickets must be at least 1.");
         }
-        ticketRepository.bookTickets(screeningId, numTickets, clientEmail, cardNumber);
+        ticketRepository.bookTickets(screeningId, numTickets, clientEmail, cardNumber, useRewardTicket);
     }
 }
