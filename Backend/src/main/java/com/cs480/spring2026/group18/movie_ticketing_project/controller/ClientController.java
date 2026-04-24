@@ -29,4 +29,9 @@ public class ClientController {
             return ResponseEntity.badRequest().build();
         }
     }
+
+    @GetMapping("/reward-status")
+    public RewardStatusDto rewardStatus(Authentication authentication) {
+        return clientRepository.getRewardStatus(authentication.getName());
+    }
 }

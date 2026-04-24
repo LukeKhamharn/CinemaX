@@ -1,0 +1,22 @@
+.list-container{
+    gap: 1rem;
+}
+
+.list-card{
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.247);
+    border-radius: 1rem;
+    padding: 1rem 2rem;
+}
+
+.list-card:hover{
+    background-color: hsl(0, 0%, 80%);
+    cursor: pointer;
+}
+
+.list-card.selected{
+    background-color: hsl(0, 0%, 70%);
+}
+
+.list-details{
+    gap: 0.5rem;
+}

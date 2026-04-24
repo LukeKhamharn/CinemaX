@@ -5,12 +5,14 @@ import ClientRegistrationPage from "./pages/client/Registration";
 import LoginPage from "./pages/client/Login";
 import ClientDashboardPage from "./pages/client/Dashboard";
 import PaymentMethodsPage from "./pages/client/PaymentMethods";
+import BrowsePage from "./pages/client/Browse";
 import RequireClient from "./components/client/RequireClient";
 import RequireAdmin from "./components/admin/RequireAdmin";
 import AdminLoginPage from "./pages/admin/Login";
 import AdminDashboardPage from "./pages/admin/Dashboard";
 import AddScreeningPage from "./pages/admin/AddScreening";
 import ViewScreeningPage from "./pages/admin/ViewScreening";
+import AnalyticsPage from "./pages/admin/Analytics";
 
 function App(){
   return (
@@ -28,6 +30,7 @@ function App(){
           }
         >
           <Route path="dashboard" element={<ClientDashboardPage />} />
+          <Route path="browse" element={<BrowsePage />} />
           <Route path="payment-methods" element={<PaymentMethodsPage />} />
           <Route path="*" element={<Navigate to="/client/dashboard" replace />} />
         </Route>
@@ -47,6 +50,7 @@ function App(){
           <Route path="dashboard" element={<AdminDashboardPage />} />
           <Route path="add-screening" element={<AddScreeningPage />} />
           <Route path="view-screenings" element={<ViewScreeningPage />} />
+          <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
         </Route>
       </Routes>

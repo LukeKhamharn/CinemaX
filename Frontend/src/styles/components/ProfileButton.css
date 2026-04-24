@@ -1,0 +1,46 @@
+.profile-menu {
+    position: absolute;
+    top: 50px;
+    right: 0.5rem;
+    justify-content: flex-start;
+    align-content: flex-start;
+    gap: 0.5rem;
+    height: auto;
+    width: 150px;
+    padding-bottom: 10px;
+    background-color: hsl(0, 0%, 90%);
+    border-radius: 10px;
+    
+}
+
+.profile-user-email {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0.5rem;
+}
+
+.profile-menu-item {
+    padding: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    color: black;
+
+    &:hover {
+        background-color: hsl(0, 0%, 70%);
+    }
+}
+
+.profile-menu-logout {
+    background-color: hsl(0, 0%, 90%);
+    color: black;
+    padding: 0.5rem;
+    width: 100%;
+    border-radius: 0;
+    text-align: left;
+    font-size: 1rem;
+
+    &:hover {
+        background-color: hsl(0, 0%, 70%);
+    }
+}

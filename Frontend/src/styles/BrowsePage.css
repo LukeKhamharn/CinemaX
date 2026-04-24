@@ -1,0 +1,184 @@
+.browse-page {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: hsl(0, 0%, 97%);
+    border-radius: 0.75rem;
+    border: 1px solid hsl(0, 0%, 85%);
+    margin-bottom: 2rem;
+}
+
+.search-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 150px;
+}
+
+.search-form label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.search-form input {
+    padding: 0.5rem;
+    border: 1px solid hsl(0, 0%, 70%);
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+.search-btn {
+    align-self: flex-end;
+    width: auto;
+    padding: 0.5rem 1.5rem;
+}
+
+.movie-card {
+    border: 1px solid hsl(0, 0%, 82%);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.movie-card-header {
+    padding: 1rem 1.5rem;
+    background: hsl(214, 100%, 97%);
+    border-bottom: 1px solid hsl(0, 0%, 85%);
+}
+
+.movie-card-header h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.3rem;
+}
+
+.movie-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: #555;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: hsl(214, 100%, 50%);
+    color: white;
+}
+
+.screening-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.screening-table th {
+    padding: 0.6rem 1rem;
+    text-align: left;
+    font-size: 0.85rem;
+    background: hsl(0, 0%, 95%);
+    border-bottom: 1px solid hsl(0, 0%, 85%);
+}
+
+.screening-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid hsl(0, 0%, 92%);
+    font-size: 0.9rem;
+}
+
+.screening-table tr:last-child td {
+    border-bottom: none;
+}
+
+.book-btn {
+    width: auto;
+    padding: 0.3rem 1rem;
+    font-size: 0.85rem;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 420px;
+    max-width: 95vw;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal h2 {
+    margin: 0;
+}
+
+.modal .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.modal .form-row label {
+    font-weight: 500;
+}
+
+.modal .form-row input,
+.modal .form-row select {
+    padding: 0.5rem;
+    border: 1px solid hsl(0, 0%, 70%);
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+.modal-actions button {
+    width: auto;
+    padding: 0.5rem 1.25rem;
+}
+
+.movie-details {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.movie-detail-row {
+    font-size: 0.85rem;
+    color: #444;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #222;
+}
+
+.price-summary {
+    background: hsl(0, 0%, 97%);
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+}

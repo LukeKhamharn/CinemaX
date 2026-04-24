@@ -56,6 +56,10 @@ public class SecurityConfig {
                                 "/api/movies/**",
                                 "/api/theaters/**"
                         ).permitAll()
+                        .requestMatchers("/api/client/**").hasRole("CLIENT")
+                        .requestMatchers("/api/analytics/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/ticket/search").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/ticket/book").hasRole("CLIENT")
                         .requestMatchers("/api/payment/**").hasRole("CLIENT")
                         .anyRequest()
                         .authenticated())

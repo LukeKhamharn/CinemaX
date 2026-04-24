@@ -1,0 +1,14 @@
+.home-list {
+    display: flex;
+    flex-direction: horizontal;
+    gap: 1rem;
+}
+
+.home-card{
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.247);
+    border-radius: 1rem;
+    padding: 0.5rem 1rem;
+}
