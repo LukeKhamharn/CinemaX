@@ -1,0 +1,168 @@
+package com.cs480.spring2026.group18.movie_ticketing_project.repository;
+
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.MovieSearchResultDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningOptionDto;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+@Repository
+public class TicketRepository {
+    private final JdbcTemplate jdbcTemplate;
+
+    public TicketRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public List<MovieSearchResultDto> searchScreenings(String title, LocalDate date, LocalTime timeAfter) {
+        StringBuilder sql = new StringBuilder("""
+            SELECT
+                m.movie_id, m.title, m.major_studio, m.release_date, m.length_minutes,
+                s.screening_id, s.theater_id, s.date, s.time,
+                t.is_3d, t.has_fancy_sound, t.occupancy,
+                COALESCE(SUM(tk.num_tickets), 0) AS tickets_sold
+            FROM movie m
+            JOIN screening s ON s.movie_id = m.movie_id
+            JOIN theater t ON t.theater_id = s.theater_id
+            LEFT JOIN ticket tk ON tk.screening_id = s.screening_id
+            WHERE 1=1
+            """);
+
+        List<Object> params = new ArrayList<>();
+
+        if (title != null && !title.isBlank()) {
+            sql.append(" AND LOWER(m.title) LIKE LOWER(?) ");
+            params.add("%" + title + "%");
+        }
+        if (date != null) {
+            sql.append(" AND s.date = ? ");
+            params.add(date);
+        }
+        if (timeAfter != null) {
+            sql.append(" AND s.time >= ? ");
+            params.add(timeAfter);
+        }
+
+        sql.append("""
+            GROUP BY m.movie_id, m.title, m.major_studio, m.release_date, m.length_minutes,
+                     s.screening_id, s.theater_id, s.date, s.time, t.is_3d, t.has_fancy_sound, t.occupancy
+            HAVING t.occupancy - COALESCE(SUM(tk.num_tickets), 0) > 0
+            ORDER BY s.date, s.time
+            """);
+
+        Map<Integer, MovieSearchResultDto> movieMap = new LinkedHashMap<>();
+
+        jdbcTemplate.query(sql.toString(), (rs, rowNum) -> {
+            int movieId = rs.getInt("movie_id");
+            LocalDate releaseDate = rs.getObject("release_date", LocalDate.class);
+            boolean majorStudio = rs.getBoolean("major_studio");
+            boolean is3d = rs.getBoolean("is_3d");
+            boolean hasFancySound = rs.getBoolean("has_fancy_sound");
+            int occupancy = rs.getInt("occupancy");
+            int ticketsSold = rs.getInt("tickets_sold");
+            int availableSeats = occupancy - ticketsSold;
+            double price = calculatePrice(releaseDate, majorStudio, is3d, hasFancySound);
+
+            ScreeningOptionDto screening = new ScreeningOptionDto(
+                    rs.getInt("screening_id"),
+                    rs.getInt("theater_id"),
+                    rs.getObject("date", LocalDate.class),
+                    rs.getObject("time", LocalTime.class),
+                    is3d,
+                    hasFancySound,
+                    availableSeats,
+                    price
+            );
+
+            if (!movieMap.containsKey(movieId)) {
+                MovieSearchResultDto movie = new MovieSearchResultDto(
+                        movieId,
+                        rs.getString("title"),
+                        majorStudio,
+                        releaseDate,
+                        rs.getInt("length_minutes"),
+                        new ArrayList<>()
+                );
+                movieMap.put(movieId, movie);
+            }
+            movieMap.get(movieId).getScreenings().add(screening);
+            return null;
+        }, params.toArray());
+
+        return new ArrayList<>(movieMap.values());
+    }
+
+    @Transactional
+    public void bookTickets(int screeningId, int numTickets, String clientEmail, String cardNumber) {
+        // Lock the screening row to prevent concurrent overbooking
+        jdbcTemplate.queryForObject(
+                "SELECT screening_id FROM screening WHERE screening_id = ? FOR UPDATE",
+                Integer.class, screeningId);
+
+        // Check available seats inside the lock
+        String availableQuery = """
+                SELECT t.occupancy - COALESCE(SUM(tk.num_tickets), 0)
+                FROM theater t
+                JOIN screening s ON s.theater_id = t.theater_id
+                LEFT JOIN ticket tk ON tk.screening_id = s.screening_id
+                WHERE s.screening_id = ?
+                GROUP BY t.occupancy
+                """;
+        Integer available = jdbcTemplate.queryForObject(availableQuery, Integer.class, screeningId);
+
+        if (available == null || available < numTickets) {
+            throw new IllegalStateException("Not enough seats available. Only " + (available == null ? 0 : available) + " left.");
+        }
+
+        // Calculate price
+        String priceQuery = """
+                SELECT m.release_date, m.major_studio, t.is_3d, t.has_fancy_sound
+                FROM screening s
+                JOIN movie m ON m.movie_id = s.movie_id
+                JOIN theater t ON t.theater_id = s.theater_id
+                WHERE s.screening_id = ?
+                """;
+        double[] priceHolder = new double[1];
+        jdbcTemplate.query(priceQuery, rs -> {
+            LocalDate releaseDate = rs.getObject("release_date", LocalDate.class);
+            boolean majorStudio = rs.getBoolean("major_studio");
+            boolean is3d = rs.getBoolean("is_3d");
+            boolean hasFancySound = rs.getBoolean("has_fancy_sound");
+            priceHolder[0] = calculatePrice(releaseDate, majorStudio, is3d, hasFancySound);
+        }, screeningId);
+
+        // Insert ticket record
+        Integer ticketId = jdbcTemplate.queryForObject(
+                "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
+                Integer.class, screeningId, numTickets, priceHolder[0]);
+
+        // Insert ticket sale record
+        jdbcTemplate.update(
+                "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
+                ticketId, clientEmail, cardNumber, numTickets);
+    }
+
+    public static double calculatePrice(LocalDate releaseDate, boolean majorStudio, boolean is3d, boolean hasFancySound) {
+        double price = 15.0;
+        if (is3d) price += 5.0;
+        if (hasFancySound) price += 3.0;
+        if (majorStudio) price += 3.0;
+
+        long monthsOld = ChronoUnit.MONTHS.between(releaseDate, LocalDate.now());
+        if (monthsOld > 24) {
+            price *= 0.6;
+        } else if (monthsOld > 2) {
+            price *= 0.8;
+        }
+
+        return Math.round(price * 100.0) / 100.0;
+    }
+}

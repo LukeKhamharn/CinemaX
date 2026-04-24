@@ -5,6 +5,7 @@ import ClientRegistrationPage from "./pages/client/Registration";
 import LoginPage from "./pages/client/Login";
 import ClientDashboardPage from "./pages/client/Dashboard";
 import PaymentMethodsPage from "./pages/client/PaymentMethods";
+import BrowsePage from "./pages/client/Browse";
 import RequireClient from "./components/client/RequireClient";
 import RequireAdmin from "./components/admin/RequireAdmin";
 import AdminLoginPage from "./pages/admin/Login";
@@ -28,6 +29,7 @@ function App(){
           }
         >
           <Route path="dashboard" element={<ClientDashboardPage />} />
+          <Route path="browse" element={<BrowsePage />} />
           <Route path="payment-methods" element={<PaymentMethodsPage />} />
           <Route path="*" element={<Navigate to="/client/dashboard" replace />} />
         </Route>
