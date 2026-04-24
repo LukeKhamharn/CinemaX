@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import ClientMenuBar from '../../components/ClientMenuBar';
-import type { MovieSearchResult, ScreeningOption } from '../../types/searchResult';
+import type { MovieSearchResult, ScreeningOption, Actor } from '../../types/searchResult';
 import type { PaymentMethod } from '../../types/paymentMethod';
 import '../../styles/BrowsePage.css';
 
@@ -213,6 +213,26 @@ export default function BrowsePage() {
                                 <span>Released: {movie.releaseDate}</span>
                                 <span>{movie.lengthMinutes} min</span>
                                 {movie.majorStudio && <span className="badge">Major Studio</span>}
+                            </div>
+                            <div className="movie-details">
+                                {movie.directors && movie.directors.length > 0 && (
+                                    <div className="movie-detail-row"><span className="detail-label">Director(s):</span> {movie.directors.join(', ')}</div>
+                                )}
+                                {movie.writers && movie.writers.length > 0 && (
+                                    <div className="movie-detail-row"><span className="detail-label">Writer(s):</span> {movie.writers.join(', ')}</div>
+                                )}
+                                {movie.producers && movie.producers.length > 0 && (
+                                    <div className="movie-detail-row"><span className="detail-label">Producer(s):</span> {movie.producers.join(', ')}</div>
+                                )}
+                                {movie.actors && movie.actors.length > 0 && (
+                                    <div className="movie-detail-row"><span className="detail-label">Cast:</span> {movie.actors.map((a: Actor) => `${a.name} as ${a.characterName}`).join(', ')}</div>
+                                )}
+                                {movie.originalLanguage && (
+                                    <div className="movie-detail-row"><span className="detail-label">Original Language:</span> {movie.originalLanguage}</div>
+                                )}
+                                {movie.availableLanguages && movie.availableLanguages.length > 0 && (
+                                    <div className="movie-detail-row"><span className="detail-label">Available In:</span> {movie.availableLanguages.join(', ')}</div>
+                                )}
                             </div>
                         </div>
                         <table className="screening-table">

@@ -9,6 +9,12 @@ public class MovieSearchResultDto {
     private boolean majorStudio;
     private LocalDate releaseDate;
     private int lengthMinutes;
+    private String originalLanguage;
+    private List<String> availableLanguages;
+    private List<String> directors;
+    private List<String> writers;
+    private List<String> producers;
+    private List<ActorDto> actors;
     private List<ScreeningOptionDto> screenings;
 
     public MovieSearchResultDto() {}
@@ -28,6 +34,18 @@ public class MovieSearchResultDto {
     public boolean isMajorStudio() { return majorStudio; }
     public LocalDate getReleaseDate() { return releaseDate; }
     public int getLengthMinutes() { return lengthMinutes; }
+    public String getOriginalLanguage() { return originalLanguage; }
+    public void setOriginalLanguage(String originalLanguage) { this.originalLanguage = originalLanguage; }
+    public List<String> getAvailableLanguages() { return availableLanguages; }
+    public void setAvailableLanguages(List<String> availableLanguages) { this.availableLanguages = availableLanguages; }
+    public List<String> getDirectors() { return directors; }
+    public void setDirectors(List<String> directors) { this.directors = directors; }
+    public List<String> getWriters() { return writers; }
+    public void setWriters(List<String> writers) { this.writers = writers; }
+    public List<String> getProducers() { return producers; }
+    public void setProducers(List<String> producers) { this.producers = producers; }
+    public List<ActorDto> getActors() { return actors; }
+    public void setActors(List<ActorDto> actors) { this.actors = actors; }
     public List<ScreeningOptionDto> getScreenings() { return screenings; }
     public void setScreenings(List<ScreeningOptionDto> screenings) { this.screenings = screenings; }
 }

@@ -1,5 +1,6 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.repository;
 
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.ActorDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.MovieSearchResultDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningOptionDto;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -101,7 +102,44 @@ public class TicketRepository {
             return null;
         }, params.toArray());
 
-        return new ArrayList<>(movieMap.values());
+        List<MovieSearchResultDto> movies = new ArrayList<>(movieMap.values());
+
+        for (MovieSearchResultDto movie : movies) {
+            int id = movie.getMovieId();
+
+            String originalLang = jdbcTemplate.queryForObject(
+                    "SELECT l.name FROM language l JOIN movie m ON m.original_language_id = l.language_id WHERE m.movie_id = ?",
+                    String.class, id);
+            movie.setOriginalLanguage(originalLang);
+
+            List<String> availableLangs = jdbcTemplate.queryForList(
+                    "SELECT l.name FROM language l JOIN movie_language ml ON ml.language_id = l.language_id WHERE ml.movie_id = ?",
+                    String.class, id);
+            movie.setAvailableLanguages(availableLangs);
+
+            List<String> directors = jdbcTemplate.queryForList(
+                    "SELECT p.name FROM persons p JOIN movie_director md ON md.person_id = p.person_id WHERE md.movie_id = ?",
+                    String.class, id);
+            movie.setDirectors(directors);
+
+            List<String> writers = jdbcTemplate.queryForList(
+                    "SELECT p.name FROM persons p JOIN movie_writer mw ON mw.person_id = p.person_id WHERE mw.movie_id = ?",
+                    String.class, id);
+            movie.setWriters(writers);
+
+            List<String> producers = jdbcTemplate.queryForList(
+                    "SELECT p.name FROM persons p JOIN movie_producer mp ON mp.person_id = p.person_id WHERE mp.movie_id = ?",
+                    String.class, id);
+            movie.setProducers(producers);
+
+            List<ActorDto> actors = jdbcTemplate.query(
+                    "SELECT p.name, ma.character_name FROM persons p JOIN movie_actor ma ON ma.person_id = p.person_id WHERE ma.movie_id = ?",
+                    (rs, rowNum) -> new ActorDto(rs.getString("name"), rs.getString("character_name")),
+                    id);
+            movie.setActors(actors);
+        }
+
+        return movies;
     }
 
     @Transactional
