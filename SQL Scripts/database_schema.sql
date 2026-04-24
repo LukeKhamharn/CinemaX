@@ -125,4 +125,15 @@ CREATE TABLE IF NOT EXISTS movie_writer (
     PRIMARY KEY (movie_id, person_id),
     FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
     FOREIGN KEY (person_id) REFERENCES person(person_id) ON DELETE CASCADE
-)
+);
+
+CREATE INDEX IF NOT EXISTS idx_payment_method_email ON payment_method(email);
+CREATE INDEX IF NOT EXISTS idx_screening_theater_date ON screening(theater_id, date);
+CREATE INDEX IF NOT EXISTS idx_screening_movie ON screening(movie_id);
+CREATE INDEX IF NOT EXISTS idx_ticket_screening ON ticket(screening_id);
+CREATE INDEX IF NOT EXISTS idx_ticket_sale_email ON ticket_sale(email);
+CREATE INDEX IF NOT EXISTS idx_ticket_sale_ticket ON ticket_sale(ticket_id);
+CREATE INDEX IF NOT EXISTS idx_movie_title ON movie(title);
+CREATE INDEX IF NOT EXISTS idx_movie_release_date ON movie(release_date);
+CREATE INDEX IF NOT EXISTS idx_movie_actor_person ON movie_actor(person_id);
+CREATE INDEX IF NOT EXISTS idx_movie_director_person ON movie_director(person_id);

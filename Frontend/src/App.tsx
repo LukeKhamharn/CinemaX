@@ -3,6 +3,9 @@ import "./App.css";
 import HomePage from "./pages/HomePage";
 import ClientRegistrationPage from "./pages/client/Registration";
 import LoginPage from "./pages/client/Login";
+import ClientDashboardPage from "./pages/client/Dashboard";
+import PaymentMethodsPage from "./pages/client/PaymentMethods";
+import RequireClient from "./components/client/RequireClient";
 import RequireAdmin from "./components/admin/RequireAdmin";
 import AdminLoginPage from "./pages/admin/Login";
 import AdminDashboardPage from "./pages/admin/Dashboard";
@@ -16,6 +19,18 @@ function App(){
         <Route path="/" element={<HomePage />} />
         <Route path="/register" element={<ClientRegistrationPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/client"
+          element={
+            <RequireClient>
+              <Outlet />
+            </RequireClient>
+          }
+        >
+          <Route path="dashboard" element={<ClientDashboardPage />} />
+          <Route path="payment-methods" element={<PaymentMethodsPage />} />
+          <Route path="*" element={<Navigate to="/client/dashboard" replace />} />
+        </Route>
         <Route path="/admin/login" element={<AdminLoginPage />} />
         {
         // Below admin routes redirected to login page if not logged in as admin

@@ -7,6 +7,8 @@ export default function ClientRegistrationPage() {
   const [address, setAddress] = useState('');
   const [password, setPassword] = useState('');
   const [inRewardProgram, setInRewardProgram] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [isError, setIsError] = useState(false);
   const url = import.meta.env.VITE_URL;
 
   type Account = {
@@ -26,39 +28,48 @@ export default function ClientRegistrationPage() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
-      alert('Please enter a valid email address.');
+      setIsError(true);
+      setStatusMessage('Please enter a valid email address.');
       return;
     }
     if (password.length < 6) {
-      alert('Password must be at least 6 characters long.');
+      setIsError(true);
+      setStatusMessage('Password must be at least 6 characters long.');
       return;
     }
-    // Proceed with registration logic (e.g., API call)
-    const response = await fetch(`${url}/api/auth/register`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        account: {
-          email: email,
-          password: password,
-        } as Account,
-        client: {
-          email: email,
-          name: name,
-          address: address,
-          description: "",
-          in_reward_program: inRewardProgram,
-        } as Client
-      }),
-    });
+    try {
+      const response = await fetch(`${url}/api/auth/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          account: {
+            email: email,
+            password: password,
+          } as Account,
+          client: {
+            email: email,
+            name: name,
+            address: address,
+            description: "",
+            in_reward_program: inRewardProgram,
+          } as Client
+        }),
+      });
 
-    if (response.ok) {
-      console.log('Registration successful!');
-      window.location.href = '/';
-    } else {
-      console.error('Registration failed.');
+      if (response.ok) {
+        setIsError(false);
+        setStatusMessage('Registration successful! Redirecting to login...');
+        setTimeout(() => { window.location.href = '/login'; }, 1500);
+      } else {
+        const msg = await response.text();
+        setIsError(true);
+        setStatusMessage(msg || 'Registration failed. Please try again.');
+      }
+    } catch (err) {
+      setIsError(true);
+      setStatusMessage('Could not connect to the server. Is the backend running?');
     }
   }
 
@@ -80,6 +91,12 @@ export default function ClientRegistrationPage() {
               <input type="checkbox" id="reward-program-check-box" name="reward-program" checked={inRewardProgram} onChange={(e) => setInRewardProgram(e.target.checked)}/>
             </div>
           </form>
+          {statusMessage && isError && (
+            <p style={{ color: 'red', textAlign: 'center', marginTop: '0.5rem' }}>{statusMessage}</p>
+          )}
+          {statusMessage && !isError && (
+            <p style={{ color: 'green', textAlign: 'center', marginTop: '0.5rem' }}>{statusMessage}</p>
+          )}
           <button id="register-button" onClick={handleSubmit}>Register</button>
         </div>
       </div>

@@ -12,6 +12,12 @@ export default function ClientMenuBar() {
                 <Link className="menu-link" to="/">
                     Home
                 </Link>
+                <Link className="menu-link" to="/client/dashboard">
+                    Dashboard
+                </Link>
+                <Link className="menu-link" to="/client/payment-methods">
+                    Payment Methods
+                </Link>
             </div>
             {!hasToken && <AuthButtons />}
             {hasToken && <LogoutButton setHasToken={setHasToken} />}
