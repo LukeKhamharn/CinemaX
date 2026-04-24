@@ -32,7 +32,7 @@ export default function ClientLoginPage() {
                 return;
             }
             localStorage.setItem('token', data.token);
-            //window.location.href = '/';
+            window.location.href = '/client/dashboard';
         } else {
             setLoginStatus('Invalid email or password.');
             console.error('Login failed.');

@@ -1,7 +1,6 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.repository;
 
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.MovieDto;
-import lombok.NonNull;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 

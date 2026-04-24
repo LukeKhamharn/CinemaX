@@ -56,6 +56,7 @@ public class SecurityConfig {
                                 "/api/movies/**",
                                 "/api/theaters/**"
                         ).permitAll()
+                        .requestMatchers("/api/payment/**").hasRole("CLIENT")
                         .anyRequest()
                         .authenticated())
                 .authenticationProvider(daoAuthenticationProvider())
