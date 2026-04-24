@@ -17,6 +17,9 @@ export default function AdminMenuBar() {
                 <Link className="menu-link" to="/admin/view-screenings">
                     View Screenings
                 </Link>
+                <Link className="menu-link" to="/admin/analytics">
+                    Analytics
+                </Link>
             </div>
             {hasToken && <LogoutButton setHasToken={setHasToken} />}
         </div>

@@ -12,6 +12,7 @@ import AdminLoginPage from "./pages/admin/Login";
 import AdminDashboardPage from "./pages/admin/Dashboard";
 import AddScreeningPage from "./pages/admin/AddScreening";
 import ViewScreeningPage from "./pages/admin/ViewScreening";
+import AnalyticsPage from "./pages/admin/Analytics";
 
 function App(){
   return (
@@ -49,6 +50,7 @@ function App(){
           <Route path="dashboard" element={<AdminDashboardPage />} />
           <Route path="add-screening" element={<AddScreeningPage />} />
           <Route path="view-screenings" element={<ViewScreeningPage />} />
+          <Route path="analytics" element={<AnalyticsPage />} />
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
         </Route>
       </Routes>
