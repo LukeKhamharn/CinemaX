@@ -2,6 +2,7 @@ package com.cs480.spring2026.group18.movie_ticketing_project.service;
 
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.ClientDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.EmailDescriptionDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.RewardStatusDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.repository.ClientRepository;
 import org.springframework.stereotype.Service;
 
@@ -28,5 +29,9 @@ public class ClientService {
             throw new IllegalArgumentException("Email does not exist");
         }
         clientRepository.updateDescription(emailDescriptionDto);
+    }
+
+    public RewardStatusDto getRewardStatus(String name) {
+        return clientRepository.getRewardStatus(name);
     }
 }

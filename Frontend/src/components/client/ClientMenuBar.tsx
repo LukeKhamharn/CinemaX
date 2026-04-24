@@ -10,6 +10,9 @@ export default function ClientMenuBar() {
                 <Link className="menu-link" to="/">
                     Home
                 </Link>
+                <Link className="menu-link" to="/client/browse">
+                    Browse Movies
+                </Link>
                 <Link className="menu-link" to="/client/dashboard">
                     Dashboard
                 </Link>

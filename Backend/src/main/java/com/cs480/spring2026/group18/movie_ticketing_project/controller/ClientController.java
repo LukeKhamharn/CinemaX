@@ -1,19 +1,21 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.controller;
 
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.ClientDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.EmailDescriptionDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.RewardStatusDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.repository.ClientRepository;
+import com.cs480.spring2026.group18.movie_ticketing_project.service.ClientService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/client")
 public class ClientController {
-    private final ClientRepository clientRepository;
+    private final ClientService clientService;
 
-    public ClientController(ClientRepository clientRepository) {
-        this.clientRepository = clientRepository;
+    public ClientController(ClientService clientService) {
+        this.clientService = clientService;
     }
 
     @GetMapping("/me")
@@ -33,6 +35,6 @@ public class ClientController {
 
     @GetMapping("/reward-status")
     public RewardStatusDto rewardStatus(Authentication authentication) {
-        return clientRepository.getRewardStatus(authentication.getName());
+        return clientService.getRewardStatus(authentication.getName());
     }
 }
