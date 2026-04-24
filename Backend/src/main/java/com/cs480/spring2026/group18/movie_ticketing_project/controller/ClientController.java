@@ -1,18 +1,19 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.controller;
 
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.ClientDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.EmailDescriptionDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.service.ClientService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.RewardStatusDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.repository.ClientRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/client")
 public class ClientController {
-    private final ClientService clientService;
+    private final ClientRepository clientRepository;
 
-    public ClientController(ClientService clientService) {
-        this.clientService = clientService;
+    public ClientController(ClientRepository clientRepository) {
+        this.clientRepository = clientRepository;
     }
 
     @GetMapping("/me")
