@@ -11,9 +11,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class TheaterDto {
-    private Integer theater_id;
+    private Integer theaterId;
     private int occupancy;
-    @JsonProperty("is_3d")
-    private boolean is_3d;
-    private boolean has_fancy_sound;
+    @JsonProperty("is3d")
+    private boolean is3d;
+    private boolean hasFancySound;
 }

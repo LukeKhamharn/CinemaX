@@ -75,7 +75,7 @@ export default function HomePage() {
               <h3>Theater id: {theater.theaterId}</h3>
               <div className='flex-horizontal gap-1'>
                 <p>Fancy Sound: {theater.hasFancySound ? 'Yes' : 'No'}</p>
-                <p>3D: {theater.is3D ? 'Yes' : 'No'}</p>
+                <p>3D: {theater.is3d ? 'Yes' : 'No'}</p>
                 <p>Occupancy: {theater.occupancy}</p>
               </div>
             </div>

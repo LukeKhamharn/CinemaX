@@ -33,7 +33,7 @@ public class MovieRepository {
 
     public List<MovieDto> getMoviesWithTitleOrDateOrTime(String title, LocalDate date, LocalTime time){
         StringBuilder query = new StringBuilder("""
-            select movie.movie_id, title, major_studio, release_date, length_minutes, original_language_id from movie
+            select distinct movie.movie_id, title, major_studio, release_date, length_minutes, original_language_id from movie
             join screening on movie.movie_id = screening.movie_id
             where 1=1
             """

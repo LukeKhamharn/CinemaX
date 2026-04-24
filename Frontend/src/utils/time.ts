@@ -18,3 +18,8 @@ export function convertMinutesToHours(minutes: number): string {
     const remainingMinutes = minutes % 60;
     return `${hours}h ${remainingMinutes}m`;
 }
+
+export function convertToMMDDYYYY(date: string): string {
+    const [year, month, day] = date.split('-');
+    return `${month}/${day}/${year}`;
+}

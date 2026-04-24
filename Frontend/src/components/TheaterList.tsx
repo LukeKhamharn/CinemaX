@@ -13,21 +13,22 @@ export default function TheaterList(props: TheaterListProps) {
 
     function handleTheaterSelect(id: number) {
         setSelectedTheaterId(id === selectedTheaterId ? null : id);
-        setCurrentTheater(theaters.find(theater => theater.theater_id === id) || null);
+        setCurrentTheater(theaters.find(theater => theater.theaterId === id) || null);
     }
 
     return (
         <div className="list-container flex-vertical">
-            {theaters.map(theater => (
+            {theaters.map((theater) => (
                 <div 
-                    className={`list-card flex-vertical ${selectedTheaterId === theater.theater_id ? 'selected' : ''}`} 
-                    key={theater.theater_id} onClick={() => handleTheaterSelect(theater.theater_id)}
+                    className={`list-card flex-vertical ${selectedTheaterId === theater.theaterId ? 'selected' : ''}`} 
+                    key={theater.theaterId}
+                    onClick={() => handleTheaterSelect(theater.theaterId)}
                 >
-                    <h1>Theater Id: {theater.theater_id}</h1>
+                    <h1>Theater Id: {theater.theaterId}</h1>
                     <div className="list-details flex-horizontal">
                         <p>Occupancy: {theater.occupancy},</p>
-                        <p>3D: {theater.is_3d ? 'Yes' : 'No'}, </p>
-                        <p>Fancy Sound: {theater.has_fancy_sound ? 'Yes' : 'No'}</p>
+                        <p>3D: {theater.is3d ? 'Yes' : 'No'}, </p>
+                        <p>Fancy Sound: {theater.hasFancySound ? 'Yes' : 'No'}</p>
                     </div>
                 </div>
             ))}

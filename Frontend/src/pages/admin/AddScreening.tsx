@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { convertTo12HourFormat } from "../../utils/time.ts";
 
 // Project imports
 import AdminMenuBar from "../../components/admin/AdminMenuBar";
-import '../../styles/admin/AddSreeningPage.css';
+import { convertTo12HourFormat, convertToMMDDYYYY} from "../../utils/time.ts";
 import type { Movie } from "../../types/movie";
 import type { Theater } from "../../types/theater";
+
+// Component imports
 import MovieList from "../../components/MovieList";
 import TheaterList from "../../components/TheaterList";
 import TimeList from "../../components/TimeList";
+
+// Style imports
+import '../../styles/admin/AddSreeningPage.css';
 
 export default function AddScreeningPage() {
     const url = import.meta.env.VITE_URL;
@@ -146,8 +150,8 @@ export default function AddScreeningPage() {
                 "Authorization": `Bearer ${localStorage.getItem('token')}`
             },
             body: JSON.stringify({
-                theater_id: selectedTheaterId,
-                movie_id: selectedMovieId,
+                theaterId: selectedTheaterId,
+                movieId: selectedMovieId,
                 date: selectedDate,
                 time: selectedTime
             })
@@ -167,11 +171,6 @@ export default function AddScreeningPage() {
         } else {
             toast.error('Failed to create screening');
         }
-    }
-    
-    function convertToMMDDYYYY(date: string): string {
-        const [year, month, day] = date.split('-');
-        return `${month}/${day}/${year}`;
     }
 
     return (
@@ -198,7 +197,7 @@ export default function AddScreeningPage() {
                                 selectedTheaterId={selectedTheaterId} 
                                 setSelectedTheaterId={setSelectedTheaterId} />}
             { step === 3 && <TimeList 
-                                movieLength={currentMovie?.length_minutes || 0} 
+                                movieLength={currentMovie?.lengthMinutes || 0} 
                                 takenTimes={takenTimes}
                                 selectedTime={selectedTime} 
                                 setSelectedTime={setSelectedTime} 
@@ -208,7 +207,7 @@ export default function AddScreeningPage() {
                 <div>
                     <h1>Confirm Screening Details</h1>
                     <p><strong>Movie:</strong> {currentMovie?.title}</p>
-                    <p><strong>Theater:</strong> {currentTheater?.theater_id}</p>
+                    <p><strong>Theater:</strong> {currentTheater?.theaterId}</p>
                     <p><strong>Date:</strong> {convertToMMDDYYYY(selectedDate)}</p>
                     <p><strong>Time:</strong> {convertTo12HourFormat(selectedTime)}</p>
                 </div>)}
