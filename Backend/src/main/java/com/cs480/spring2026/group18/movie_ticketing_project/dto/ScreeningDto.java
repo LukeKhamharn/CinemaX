@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -14,9 +13,9 @@ import java.time.LocalTime;
 @Getter
 @Setter
 public class ScreeningDto {
-    private Integer screening_id;
-    private Integer theater_id;
-    private Integer movie_id;
+    private Integer screeningId;
+    private Integer theaterId;
+    private Integer movieId;
     private LocalDate date;
     private LocalTime time;
 }

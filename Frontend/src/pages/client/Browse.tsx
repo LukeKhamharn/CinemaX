@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ClientMenuBar from '../../components/client/ClientMenuBar';
 import type { MovieSearchResult, ScreeningOption, Actor } from '../../types/searchResult';
+import type { MovieCast, MovieActor} from '../../types/movieCast';
 import type { PaymentMethod } from '../../types/paymentMethod';
 import '../../styles/BrowsePage.css';
 
@@ -60,7 +61,7 @@ export default function BrowsePage() {
         if (timeAfterFilter) params.append('timeAfter', timeAfterFilter);
 
         try {
-            const res = await fetch(`${url}/api/ticket/search?${params.toString()}`);
+            const res = await fetch(`${url}/api/screening/search?${params.toString()}`);
             if (res.ok) {
                 setResults(await res.json());
             } else {
@@ -216,16 +217,16 @@ export default function BrowsePage() {
                             </div>
                             <div className="movie-details">
                                 {movie.directors && movie.directors.length > 0 && (
-                                    <div className="movie-detail-row"><span className="detail-label">Director(s):</span> {movie.directors.join(', ')}</div>
+                                    <div className="movie-detail-row"><span className="detail-label">Director(s):</span> {movie.directors.map((d: MovieCast) => d.personName).join(', ')}</div>
                                 )}
                                 {movie.writers && movie.writers.length > 0 && (
-                                    <div className="movie-detail-row"><span className="detail-label">Writer(s):</span> {movie.writers.join(', ')}</div>
+                                    <div className="movie-detail-row"><span className="detail-label">Writer(s):</span> {movie.writers.map((w: MovieCast) => w.personName).join(', ')}</div>
                                 )}
                                 {movie.producers && movie.producers.length > 0 && (
-                                    <div className="movie-detail-row"><span className="detail-label">Producer(s):</span> {movie.producers.join(', ')}</div>
+                                    <div className="movie-detail-row"><span className="detail-label">Producer(s):</span> {movie.producers.map((p: MovieCast) => p.personName).join(', ')}</div>
                                 )}
                                 {movie.actors && movie.actors.length > 0 && (
-                                    <div className="movie-detail-row"><span className="detail-label">Cast:</span> {movie.actors.map((a: Actor) => `${a.name} as ${a.characterName}`).join(', ')}</div>
+                                    <div className="movie-detail-row"><span className="detail-label">Cast:</span> {movie.actors.map((a: MovieActor) => `${a.personName} as ${a.characterName}`).join(', ')}</div>
                                 )}
                                 {movie.originalLanguage && (
                                     <div className="movie-detail-row"><span className="detail-label">Original Language:</span> {movie.originalLanguage}</div>

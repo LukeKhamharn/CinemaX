@@ -39,7 +39,7 @@ public class RegistrationService {
         String name = clientDto.getName();
         String address = clientDto.getAddress();
         String description = clientDto.getDescription();
-        boolean inRewardProgram = clientDto.isIn_reward_program();
+        boolean inRewardProgram = clientDto.isInRewardProgram();
 
         if (accountRepository.checkAccountExists(email)) {
             throw new IllegalArgumentException("Account with email " + email + " already exists.");

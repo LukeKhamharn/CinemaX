@@ -1,21 +1,12 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.repository;
 
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.ActorDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.MovieSearchResultDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningOptionDto;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.cs480.spring2026.group18.movie_ticketing_project.repository.ClientRepository;
-
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 @Repository
 public class TicketRepository {
@@ -27,119 +18,41 @@ public class TicketRepository {
         this.clientRepository = clientRepository;
     }
 
-    public List<MovieSearchResultDto> searchScreenings(String title, LocalDate date, LocalTime timeAfter) {
-        StringBuilder sql = new StringBuilder("""
-            SELECT
-                m.movie_id, m.title, m.major_studio, m.release_date, m.length_minutes,
-                s.screening_id, s.theater_id, s.date, s.time,
-                t.is_3d, t.has_fancy_sound, t.occupancy,
-                COALESCE(SUM(tk.num_tickets), 0) AS tickets_sold
-            FROM movie m
-            JOIN screening s ON s.movie_id = m.movie_id
-            JOIN theater t ON t.theater_id = s.theater_id
-            LEFT JOIN ticket tk ON tk.screening_id = s.screening_id
-            WHERE 1=1
-            """);
-
-        List<Object> params = new ArrayList<>();
-
-        if (title != null && !title.isBlank()) {
-            sql.append(" AND LOWER(m.title) LIKE LOWER(?) ");
-            params.add("%" + title + "%");
-        }
-        if (date != null) {
-            sql.append(" AND s.date = ? ");
-            params.add(date);
-        }
-        if (timeAfter != null) {
-            sql.append(" AND s.time >= ? ");
-            params.add(timeAfter);
-        }
-
-        sql.append("""
-            GROUP BY m.movie_id, m.title, m.major_studio, m.release_date, m.length_minutes,
-                     s.screening_id, s.theater_id, s.date, s.time, t.is_3d, t.has_fancy_sound, t.occupancy
-            HAVING t.occupancy - COALESCE(SUM(tk.num_tickets), 0) > 0
-            ORDER BY s.date, s.time
-            """);
-
-        Map<Integer, MovieSearchResultDto> movieMap = new LinkedHashMap<>();
-
-        jdbcTemplate.query(sql.toString(), (rs, rowNum) -> {
-            int movieId = rs.getInt("movie_id");
-            LocalDate releaseDate = rs.getObject("release_date", LocalDate.class);
-            boolean majorStudio = rs.getBoolean("major_studio");
-            boolean is3d = rs.getBoolean("is_3d");
-            boolean hasFancySound = rs.getBoolean("has_fancy_sound");
-            int occupancy = rs.getInt("occupancy");
-            int ticketsSold = rs.getInt("tickets_sold");
-            int availableSeats = occupancy - ticketsSold;
-            double price = calculatePrice(releaseDate, majorStudio, is3d, hasFancySound);
-
-            ScreeningOptionDto screening = new ScreeningOptionDto(
-                    rs.getInt("screening_id"),
-                    rs.getInt("theater_id"),
-                    rs.getObject("date", LocalDate.class),
-                    rs.getObject("time", LocalTime.class),
-                    is3d,
-                    hasFancySound,
-                    availableSeats,
-                    price
-            );
-
-            if (!movieMap.containsKey(movieId)) {
-                MovieSearchResultDto movie = new MovieSearchResultDto(
-                        movieId,
-                        rs.getString("title"),
-                        majorStudio,
-                        releaseDate,
-                        rs.getInt("length_minutes"),
-                        new ArrayList<>()
-                );
-                movieMap.put(movieId, movie);
-            }
-            movieMap.get(movieId).getScreenings().add(screening);
-            return null;
-        }, params.toArray());
-
-        List<MovieSearchResultDto> movies = new ArrayList<>(movieMap.values());
-
-        for (MovieSearchResultDto movie : movies) {
-            int id = movie.getMovieId();
-
-            String originalLang = jdbcTemplate.queryForObject(
-                    "SELECT l.name FROM language l JOIN movie m ON m.original_language_id = l.language_id WHERE m.movie_id = ?",
-                    String.class, id);
-            movie.setOriginalLanguage(originalLang);
-
-            List<String> availableLangs = jdbcTemplate.queryForList(
-                    "SELECT l.name FROM language l JOIN movie_language ml ON ml.language_id = l.language_id WHERE ml.movie_id = ?",
-                    String.class, id);
-            movie.setAvailableLanguages(availableLangs);
-
-            List<String> directors = jdbcTemplate.queryForList(
-                    "SELECT p.name FROM persons p JOIN movie_director md ON md.person_id = p.person_id WHERE md.movie_id = ?",
-                    String.class, id);
-            movie.setDirectors(directors);
-
-            List<String> writers = jdbcTemplate.queryForList(
-                    "SELECT p.name FROM persons p JOIN movie_writer mw ON mw.person_id = p.person_id WHERE mw.movie_id = ?",
-                    String.class, id);
-            movie.setWriters(writers);
-
-            List<String> producers = jdbcTemplate.queryForList(
-                    "SELECT p.name FROM persons p JOIN movie_producer mp ON mp.person_id = p.person_id WHERE mp.movie_id = ?",
-                    String.class, id);
-            movie.setProducers(producers);
-
-            List<ActorDto> actors = jdbcTemplate.query(
-                    "SELECT p.name, ma.character_name FROM persons p JOIN movie_actor ma ON ma.person_id = p.person_id WHERE ma.movie_id = ?",
-                    (rs, rowNum) -> new ActorDto(rs.getString("name"), rs.getString("character_name")),
-                    id);
-            movie.setActors(actors);
-        }
-
-        return movies;
+    public void addTicket(Integer screening_id){
+        String query = """
+            insert into ticket (screening_id, num_tickets, price)
+            select screening_id,
+                   theater.occupancy,
+                   round(
+                       case
+                           -- If over 2 years old: 40% discount (multiply by 0.6)
+                           when movie.release_date < (CURRENT_DATE - INTERVAL '24 months') then
+                               (15
+                                + (case when theater.is_3d then 5 else 0 end)
+                                + (case when theater.has_fancy_sound then 3 else 0 end)
+                                + (case when movie.major_studio then 3 else 0 end)
+                               ) * 0.6
+                           -- If over 2 months old: 20% discount (multiply by 0.8)
+                           when movie.release_date < (CURRENT_DATE - INTERVAL '2 months') then
+                               (15
+                                + (case when theater.is_3d then 5 else 0 end)
+                                + (case when theater.has_fancy_sound then 3 else 0 end)
+                                + (case when movie.major_studio then 3 else 0 end)
+                               ) * 0.8
+                           -- Otherwise: full price (no discount)
+                           else
+                               15
+                               + (case when theater.is_3d then 5 else 0 end)
+                               + (case when theater.has_fancy_sound then 3 else 0 end)
+                               + (case when movie.major_studio then 3 else 0 end)
+                       end, 2
+                   ) as price
+            from screening
+            join theater on screening.theater_id = theater.theater_id
+            join movie on screening.movie_id = movie.movie_id
+            where screening_id = ?;
+        """;
+        jdbcTemplate.update(query, screening_id);
     }
 
     @Transactional

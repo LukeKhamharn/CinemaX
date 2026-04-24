@@ -1,3 +1,5 @@
+import type { MovieCast, MovieActor } from "./movieCast";
+
 export interface ScreeningOption {
     screeningId: number;
     theaterId: number;
@@ -20,11 +22,12 @@ export interface MovieSearchResult {
     majorStudio: boolean;
     releaseDate: string;
     lengthMinutes: number;
+    originalLanguageId: number;
     originalLanguage: string;
     availableLanguages: string[];
-    directors: string[];
-    writers: string[];
-    producers: string[];
-    actors: Actor[];
+    directors: MovieCast[];
+    writers: MovieCast[];
+    producers: MovieCast[];
+    actors: MovieActor[];
     screenings: ScreeningOption[];
 }
