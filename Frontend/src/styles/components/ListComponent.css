@@ -19,4 +19,10 @@
 
 .list-details{
     gap: 0.5rem;
+    justify-content: flex-start;
+    align-items: baseline;
+
+    p {
+        margin: 0.5rem 0;
+    }
 }

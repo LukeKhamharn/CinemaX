@@ -27,8 +27,8 @@ export default function TheaterList(props: TheaterListProps) {
                     <h1>Theater Id: {theater.theaterId}</h1>
                     <div className="list-details flex-horizontal">
                         <p>Occupancy: {theater.occupancy},</p>
-                        <p>3D: {theater.is3d ? 'Yes' : 'No'}, </p>
-                        <p>Fancy Sound: {theater.hasFancySound ? 'Yes' : 'No'}</p>
+                        <p>3D: {theater.is3d ? <span role="img" aria-label="green check mark">✅</span> : <span role="img" aria-label="red x mark">❌</span>}, </p>
+                        <p>Fancy Sound: {theater.hasFancySound ? <span role="img" aria-label="green check mark">✅</span> : <span role="img" aria-label="red x mark">❌</span>}</p>
                     </div>
                 </div>
             ))}

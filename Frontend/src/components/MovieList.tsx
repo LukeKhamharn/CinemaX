@@ -27,7 +27,7 @@ export default function MovieList(props: MovieListProps) {
                     <div className="list-details flex-horizontal">
                         <p>Release date: {convertToMMDDYYYY(movie.releaseDate)},</p>
                         <p>Length: {convertMinutesToHours(movie.lengthMinutes)},</p>
-                        <p>Major Studio: {movie.majorStudio ? 'Yes' : 'No'}</p>
+                        <p>Major Studio: {movie.majorStudio ? <span role="img" aria-label="green check mark">✅</span> : <span role="img" aria-label="red x mark">❌</span>}</p>
                     </div>
                 </div>
             ))}
