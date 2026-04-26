@@ -50,6 +50,7 @@
         margin-bottom: 1rem;
         border: 1px solid black;
         border-radius: 5px;
+        border: 1px solid var(--input-border-color);
     }
 }
 
@@ -61,7 +62,7 @@
     border-style: none;
     border-radius: 0.5rem;
     background-color: var(--button-bg-color);
-    color: var(--white-text-color);
+    color: var(--button-text-color);
 
     &:hover{
         background-color: var(--button-hover-bg-color);

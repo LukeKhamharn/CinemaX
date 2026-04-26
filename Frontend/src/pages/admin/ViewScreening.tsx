@@ -26,7 +26,7 @@ export default function ViewScreeningPage() {
     }, [fetchAllScreenings]);
 
     return (
-        <div>
+        <div className="margin-horizontal-1">
             <AdminMenuBar />
             <div className="flex-vertical gap-1">
                 <h1>Screening Details</h1>

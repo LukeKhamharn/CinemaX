@@ -11,7 +11,7 @@
     padding: 1.5rem;
     background: linear-gradient(to right, #0f0f0f, #1a1a1a);
     border-radius: 0.75rem;
-    border: 1px solid #333;
+    border: 2px solid #333;
     margin-bottom: 2rem;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
@@ -50,7 +50,8 @@
 }
 
 .search-btn {
-    align-self: flex-end;
+    align-self: center;
+    transform: translateY(30%);
     width: auto;
     padding: 0.6rem 1.6rem;
     background: linear-gradient(145deg, #d4af37, #b8962e);
@@ -63,9 +64,10 @@
 .search-btn:hover {
     background: linear-gradient(145deg, #f5d76e, #c9a93a);
     box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
+    transform: translateY(18%);
 }
 .movie-card {
-    border: 1px solid hsl(0, 0%, 82%);
+    border: 2px solid var(--border-dark);
     border-radius: 0.75rem;
     margin-bottom: 1.5rem;
     overflow: hidden;
@@ -73,7 +75,7 @@
 
 .movie-card-header {
     padding: 1rem 1.5rem;
-    background: hsl(214, 100%, 97%);
+    background: var(--bg-right-gradient);
     border-bottom: 1px solid hsl(0, 0%, 85%);
 }
 
@@ -84,9 +86,11 @@
 
 .movie-meta {
     display: flex;
+    flex-direction: horizontal;
+    align-items: center;
     gap: 1rem;
     font-size: 0.85rem;
-    color: #555;
+    color: var(--text-main);
     flex-wrap: wrap;
 }
 
@@ -96,7 +100,7 @@
     font-size: 0.75rem;
     font-weight: 600;
     background: hsl(214, 100%, 50%);
-    color: white;
+    color: var(--text-main);
 }
 
 .screening-table {
@@ -108,7 +112,7 @@
     padding: 0.6rem 1rem;
     text-align: left;
     font-size: 0.85rem;
-    background: hsl(0, 0%, 95%);
+    background: var(--bg-card);
     border-bottom: 1px solid hsl(0, 0%, 85%);
 }
 
@@ -116,6 +120,7 @@
     padding: 0.7rem 1rem;
     border-bottom: 1px solid hsl(0, 0%, 92%);
     font-size: 0.9rem;
+    background: var(--bg-card);
 }
 
 .screening-table tr:last-child td {
@@ -191,12 +196,12 @@
 
 .movie-detail-row {
     font-size: 0.85rem;
-    color: #444;
+    color: var(--text-secondary);
 }
 
 .detail-label {
     font-weight: 600;
-    color: #222;
+    color: var(--text-main);
 }
 
 .price-summary {

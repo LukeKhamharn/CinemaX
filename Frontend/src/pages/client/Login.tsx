@@ -49,13 +49,15 @@ export default function ClientLoginPage() {
                         <input type="email" id="email" name="email" autoComplete='email' value={email} onChange={(e) => setEmail(e.target.value)} />
                         <label htmlFor="password">Password:</label>
                         <input type="password" id="password" name="password" autoComplete='current-password' value={password} onChange={(e) => setPassword(e.target.value)} />
-                        <button 
-                            className="login-button" 
-                            type="submit">
-                                Login
-                        </button>
+                        <div className='login-button-area'>
+                            <button 
+                                className="login-button" 
+                                type="submit">
+                                    Login
+                            </button>
+                            <p className="error-text">{loginStatus}</p>
+                        </div>
                     </form>
-                    <p className="error-text">{loginStatus}</p>
                 </div>
             </div>
         </div>

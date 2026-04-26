@@ -1,7 +1,12 @@
+.profile-button-wrapper {
+    position: relative;
+}
+
 .profile-menu {
     position: absolute;
-    top: 50px;
-    right: 0.5rem;
+    top: 140%;
+    left: 50%;
+    transform: translateX(-50%);
 
     display: flex;
     flex-direction: column;
@@ -15,6 +20,19 @@
     border-radius: 10px;
 
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+
+    animation: fadeDown 0.4s ease;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 /* Email header */
@@ -34,33 +52,12 @@
     font-size: 1rem;
     text-decoration: none;
 
-    color: #ffffff; /* white text */
+    color: var(--text-main);
 
     transition: all 0.2s ease;
 }
 
 .profile-menu-item:hover {
     background-color: rgba(212, 175, 55, 0.2); /* soft gold hover */
-    color: #d4af37;
-}
-
-/* Logout button */
-.profile-menu-logout {
-    background: none;
-    border: none;
-
-    color: #ffffff;
-    padding: 0.5rem 0.75rem;
-    width: 100%;
-
-    text-align: left;
-    font-size: 1rem;
-    cursor: pointer;
-
-    transition: all 0.2s ease;
-}
-
-.profile-menu-logout:hover {
-    background-color: rgba(212, 175, 55, 0.2);
     color: #d4af37;
 }

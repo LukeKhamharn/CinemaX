@@ -1,28 +1,129 @@
 :root{
     width: 100vw;
     height: 100vh;
-    --button-bg-color: hsl(214, 100%, 50%);
-    --button-hover-bg-color: hsl(from var(--button-bg-color) h s calc(l - 10));
-    --white-text-color: hsl(0, 0%, 95%);
+    --bg-main: linear-gradient(to bottom, #1a0000, #2b0000, #000000);
+    --bg-card: #1f1f1f;
+    --bg-right-gradient: linear-gradient(to right, #0f0f0f, #1a1a1a);
+
+    --primary-red: hsl(0, 100%, 59%);
+    --primary-red-dark: hsl(0, 100%, 30%);
+
+    --text-main: hsl(0, 0%, 95%);
+    --text-secondary: #d0d0d0;
+
+    --border-dark: #333;
+    --input-border-color: hsl(0, 0%, 40%);
+
+    --button-text-color: #1a0000;
 }
 
-button{
-    padding: 0.5rem;
-    width: 100px;
-    border-style: none;
-    border-radius: 0.5rem;
-    background-color: var(--button-bg-color);
-    color: var(--white-text-color);
-    text-decoration: none;
+/* ===== GLOBAL PAGE RESET ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
 
-    &:hover{
-        background-color: var(--button-hover-bg-color);
-        cursor: pointer;
-    }
+  background: var(--bg-main);
+  color: var(--text-main);
+
+  min-height: 100vh;
 }
 
-h2 {
-    font-size: 2.5rem;
+/* ===== HEADINGS ===== */
+h1, h2, h3 {
+  color: var(--primary-red);
+  margin: 0.5rem 0;
+}
+
+/* ===== PARAGRAPH TEXT ===== */
+p {
+  color: var(--text-secondary);
+}
+
+/* ===== LINKS ===== */
+a {
+  color: var(--primary-red);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== BUTTONS (GOLD THEME) ===== */
+button {
+  background: linear-gradient(145deg, #d4af37, #b8962e);
+  color: var(--button-text-color);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+button:hover {
+  background: linear-gradient(145deg, #f5d76e, #c9a93a);
+  transform: translateY(-0.2rem);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.5);
+}
+
+/* Optional: outlined gold button */
+button.secondary {
+  background: transparent;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+}
+
+button.secondary:hover {
+  background: #d4af37;
+  color: var(--button-text-color);
+}
+
+/* ===== INPUTS ===== */
+input, textarea, select {
+  background: #121212;
+  color: var(--text-main);
+  border: 1px solid var(--input-border-color);
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary-red);
+}
+
+/* ===== CARD STYLE (reuse everywhere) ===== */
+.card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+input {
+  background-color: #121212 !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--input-border-color);
+}
+
+input:focus {
+  background-color: #121212 !important;
+  color: var(--text-main) !important;
+  outline: none;
+  border-color: var(--primary-red);
+}
+
+/* Chrome autofill fix */
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover {
+  -webkit-box-shadow: 0 0 0 1000px #121212 inset !important;
+  -webkit-text-fill-color: var(--text-main) !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .full-width-height{
@@ -58,6 +159,10 @@ h2 {
 
 .gap-1{
     gap: 1rem;
+}
+
+.margin-horizontal-1{
+    margin: 0 1rem;
 }
 
 .absolute-top-right{

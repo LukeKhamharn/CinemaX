@@ -70,7 +70,7 @@ export default function ProfilePage() {
         <div className="profile-container">
             <Toaster />
             <ClientMenuBar />
-            <h1>Profile Page</h1>
+            <h1 style={{width:"fit-content"}}>Profile Page</h1>
             <hr />
             <div className="profile-item">
                 <p className="profile-item-name">Name:</p>

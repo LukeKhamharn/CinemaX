@@ -49,4 +49,5 @@
 .list-details {
     gap: 0.5rem;
     color: #d0d0d0;
+    align-items: baseline;
 }

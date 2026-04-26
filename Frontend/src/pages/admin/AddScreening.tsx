@@ -174,7 +174,7 @@ export default function AddScreeningPage() {
     }
 
     return (
-        <div className="flex-vertical full-width-height">
+        <div className="flex-vertical full-width-height margin-horizontal-1">
             <AdminMenuBar />
             <Toaster />
             {

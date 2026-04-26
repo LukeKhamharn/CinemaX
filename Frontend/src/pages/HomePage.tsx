@@ -73,8 +73,8 @@ export default function HomePage() {
             {movies.slice(0, 9).map(movie => (
               <div
                 className="movie-poster-card"
-                key={movie.movie_id}
-                onClick={() => navigate(`/client/book/${movie.movie_id}`)}
+                key={movie.movieId}
+                onClick={() => navigate(`/client/book/${movie.movieId}`)}
               >
                 <div className="movie-poster-placeholder">
                   <span>{movie.title}</span>
@@ -82,7 +82,7 @@ export default function HomePage() {
 
                 <div className="movie-card-info">
                   <h3>{movie.title}</h3>
-                  <p>Length: {convertMinutesToHours(movie.length_minutes)}</p>
+                  <p>Length: {convertMinutesToHours(movie.lengthMinutes)}</p>
                 </div>
               </div>
             ))}
@@ -99,11 +99,11 @@ export default function HomePage() {
           <div className="home-list">
             {theaters.slice(0, 9).map((theater, index) => (
               <div className="home-card" key={index}>
-                <h3>Theater ID: {theater.theater_id}</h3>
+                <h3>Theater ID: {theater.theaterId}</h3>
 
                 <div className="theater-details">
-                  <p>Fancy Sound: {theater.has_fancy_sound ? 'Yes' : 'No'}</p>
-                  <p>3D: {theater.is_3d ? 'Yes' : 'No'}</p>
+                  <p>Fancy Sound: {theater.hasFancySound ? <span role="img" aria-label="green check mark">✅</span> : <span role="img" aria-label="red x">❌</span>}</p>
+                  <p>3D: {theater.is3d ? <span role="img" aria-label="green check mark">✅</span> : <span role="img" aria-label="red x">❌</span>}</p>
                   <p>Occupancy: {theater.occupancy}</p>
                 </div>
               </div>

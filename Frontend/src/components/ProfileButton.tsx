@@ -8,7 +8,7 @@ export default function ProfileButton() {
     const userEmail = jwtDecode(localStorage.getItem('token') || '').sub;
     
     return (
-        <div>
+        <div className="profile-button-wrapper">
             <button onClick={() => setProfileMenuOpen(!profileMenuOpen)}>
                 Profile
             </button>
@@ -21,9 +21,9 @@ export default function ProfileButton() {
                     <Link className="profile-menu-item" to="/client/payment-methods">
                         Payment Methods
                     </Link>
-                    <button className="profile-menu-logout" onClick={() => {localStorage.removeItem('token'); window.location.href = '/';}}>
+                    <Link className="profile-menu-item" to="/" onClick={() => {localStorage.removeItem('token');}}>
                         Logout
-                    </button>
+                    </Link>
                 </div>
             )}
         </div>
