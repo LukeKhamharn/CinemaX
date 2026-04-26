@@ -12,9 +12,6 @@ import MovieList from "../../components/MovieList";
 import TheaterList from "../../components/TheaterList";
 import TimeList from "../../components/TimeList";
 
-// Style imports
-import '../../styles/admin/AddSreeningPage.css';
-
 export default function AddScreeningPage() {
     const url = import.meta.env.VITE_URL;
     const [movies, setMovies] = useState<Movie[]>([]);
@@ -174,7 +171,7 @@ export default function AddScreeningPage() {
     }
 
     return (
-        <div className="flex-vertical full-width-height margin-horizontal-1">
+        <div className="flex-vertical margin-horizontal-1">
             <AdminMenuBar />
             <Toaster />
             {
