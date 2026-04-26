@@ -40,9 +40,9 @@ export default function AdminLoginPage() {
             <div className='login-form-area'>
                 <div className='login-form-wrapper'>
                     <h1 id="login-title">Admin Login</h1>
-                    <form className='login-form' onSubmit={handleLogin}>
+                    <form className='login-form' autoComplete='on' onSubmit={handleLogin}>
                         <label htmlFor="email">Email:</label>
-                        <input type="email" id="email" name="email" value={email} autoComplete='email' onChange={(e) => setEmail(e.target.value)} />
+                        <input type="email" id="email" name="username" value={email} autoComplete='username' onChange={(e) => setEmail(e.target.value)} />
                         <label htmlFor="password">Password:</label>
                         <input type="password" id="password" name="password" value={password} autoComplete='current-password' onChange={(e) => setPassword(e.target.value)} />
                         <button className="login-button" type="submit">Login</button>

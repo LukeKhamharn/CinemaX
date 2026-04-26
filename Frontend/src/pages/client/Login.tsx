@@ -44,9 +44,9 @@ export default function ClientLoginPage() {
             <div className='login-form-area'>
                 <div className='login-form-wrapper'>
                     <h1 id="login-title">Login</h1>
-                    <form className='login-form' onSubmit={handleLogin}>
+                    <form className='login-form' autoComplete='on' onSubmit={handleLogin}>
                         <label htmlFor="email">Email:</label>
-                        <input type="email" id="email" name="email" autoComplete='email' value={email} onChange={(e) => setEmail(e.target.value)} />
+                        <input type="email" id="email" name="username" autoComplete='username' value={email} onChange={(e) => setEmail(e.target.value)} />
                         <label htmlFor="password">Password:</label>
                         <input type="password" id="password" name="password" autoComplete='current-password' value={password} onChange={(e) => setPassword(e.target.value)} />
                         <div className='login-button-area'>

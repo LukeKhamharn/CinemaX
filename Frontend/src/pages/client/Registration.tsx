@@ -91,6 +91,7 @@ export default function ClientRegistrationPage() {
             <input 
               type="text" 
               id="name" 
+              name="name"
               value={name} 
               autoComplete='name' 
               onChange={(e) => setName(e.target.value)}
@@ -101,6 +102,7 @@ export default function ClientRegistrationPage() {
             <input 
               type="email" 
               id="email" 
+              name="email"
               value={email} 
               autoComplete='email' 
               onChange={(e) => setEmail(e.target.value)}
@@ -111,8 +113,9 @@ export default function ClientRegistrationPage() {
             <input 
               type="password" 
               id="password" 
+              name="password"
               value={password} 
-              autoComplete='current-password' 
+              autoComplete='new-password' 
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
               required
@@ -121,6 +124,7 @@ export default function ClientRegistrationPage() {
             <input
               type="password"
               id="confirm-password"
+              name="confirm-password"
               value={confirmPassword}
               autoComplete='new-password'
               onChange={(e) => setConfirmPassword(e.target.value)}
@@ -131,8 +135,9 @@ export default function ClientRegistrationPage() {
             <input 
               type="text" 
               id="address" 
+              name="address"
               value={address} 
-              autoComplete='address' 
+              autoComplete='street-address' 
               onChange={(e) => setAddress(e.target.value)}
               placeholder="123 Main Street"
               required
