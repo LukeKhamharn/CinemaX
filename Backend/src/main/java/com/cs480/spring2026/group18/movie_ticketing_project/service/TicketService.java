@@ -16,10 +16,6 @@ public class TicketService {
         this.ticketRepository = ticketRepository;
     }
 
-    public List<MovieSearchResultDto> searchScreenings(String title, LocalDate date, LocalTime timeAfter) {
-        return ticketRepository.searchScreenings(title, date, timeAfter);
-    }
-
     public void bookTickets(int screeningId, int numTickets, String clientEmail, String cardNumber, boolean useRewardTicket) {
         if (numTickets <= 0) {
             throw new IllegalArgumentException("Number of tickets must be at least 1.");

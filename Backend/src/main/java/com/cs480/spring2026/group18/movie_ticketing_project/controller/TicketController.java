@@ -21,14 +21,6 @@ public class TicketController {
         this.ticketService = ticketService;
     }
 
-    @GetMapping("/search")
-    public List<MovieSearchResultDto> search(
-            @RequestParam(required = false) String title,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime timeAfter) {
-        return ticketService.searchScreenings(title, date, timeAfter);
-    }
-
     @PostMapping("/book")
     public ResponseEntity<String> book(@RequestBody BookingRequestDto request, Authentication authentication) {
         try {

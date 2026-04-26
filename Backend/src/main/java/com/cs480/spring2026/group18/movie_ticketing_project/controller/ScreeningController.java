@@ -1,12 +1,16 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.controller;
 
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.MovieSearchResultDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningInfoDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningTheaterTicketsDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningTitleDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.service.ScreeningService;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @RestController
@@ -19,9 +23,10 @@ public class ScreeningController {
     }
 
     @GetMapping("/all")
-    public List<ScreeningInfoDto> getAllScreenings() {
+    public List<ScreeningTitleDto> getAllScreenings() {
         return screeningService.getAllScreenings();
     }
+
     @PostMapping("/add-screening")
     public void addScreening(@RequestBody ScreeningDto screeningDto) {
         screeningService.addScreening(screeningDto);
@@ -34,6 +39,15 @@ public class ScreeningController {
             )
     {
         return screeningService.takenScreeningTimes(date, theater_id);
+    }
+
+    @GetMapping("/search")
+    public List<MovieSearchResultDto> searchScreenings(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime timeAfter
+    ){
+        return screeningService.searchScreenings(title, date, timeAfter);
     }
 }
 

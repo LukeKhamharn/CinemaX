@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.cglib.core.Local;
 
 import java.time.LocalDate;
 
@@ -13,10 +12,10 @@ import java.time.LocalDate;
 @Getter
 @Setter
 public class MovieDto {
-    private Integer movie_id;
+    private Integer movieId;
     private String title;
-    private boolean major_studio;
-    private LocalDate release_date;
-    private int length_minutes;
-    private Integer original_language_id;
+    private boolean majorStudio;
+    private LocalDate releaseDate;
+    private int lengthMinutes;
+    private Integer originalLanguageId;
 }

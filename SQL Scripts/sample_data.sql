@@ -87,7 +87,7 @@ INSERT INTO movie_producer (movie_id, person_id) VALUES
 INSERT INTO movie_actor (movie_id, person_id, character_name) VALUES
 (1,8, 'Private Ryan'),
 (1,9, 'Captain Miller'),
-(2,21, 'Tanjiro Kamado'),
-(2,22, 'Tanjiro Kamado'),
+(2,15, 'Tanjiro Kamado'),
+(2,16, 'Tanjiro Kamado'),
 (3,21, 'Seok-woo'),
 (3,22, 'Sang-hwa');

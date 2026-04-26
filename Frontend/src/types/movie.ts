@@ -1,8 +1,8 @@
 export type Movie = {
-    movie_id: number;
+    movieId: number;
     title: string;
-    major_studio: boolean;
-    release_date: string;
-    length_minutes: number;
+    majorStudio: boolean;
+    releaseDate: string;
+    lengthMinutes: number;
     original_language_id: number;
 }

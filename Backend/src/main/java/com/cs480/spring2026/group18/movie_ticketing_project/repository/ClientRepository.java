@@ -4,7 +4,6 @@ import com.cs480.spring2026.group18.movie_ticketing_project.dto.ClientDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.EmailDescriptionDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.RewardStatusDto;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -17,7 +16,7 @@ public class ClientRepository {
 
     public void addClient(ClientDto  clientDto) {
         String query = "insert into client (email, name, address, description, in_reward_program) values (?, ?, ?, ?, ?)";
-        jdbcTemplate.update(query, clientDto.getEmail(), clientDto.getName(), clientDto.getAddress(), clientDto.getDescription(), clientDto.isIn_reward_program());
+        jdbcTemplate.update(query, clientDto.getEmail(), clientDto.getName(), clientDto.getAddress(), clientDto.getDescription(), clientDto.isInRewardProgram());
     }
 
     public ClientDto getClient(String email) {

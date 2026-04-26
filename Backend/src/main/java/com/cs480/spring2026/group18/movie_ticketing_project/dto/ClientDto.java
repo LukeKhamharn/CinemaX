@@ -14,5 +14,5 @@ public class ClientDto {
     private String name;
     private String address;
     private String description;
-    private boolean in_reward_program;
+    private boolean inRewardProgram;
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import AdminMenuBar from "../../components/admin/AdminMenuBar";
 import type { ScreeningInfo } from "../../types/screeningInfo";
-import { convertTo12HourFormat } from "../../utils/time";
+import { convertTo12HourFormat, convertToMMDDYYYY } from "../../utils/time";
 import '../../styles/admin/ViewScreening.css';
 
 
@@ -32,11 +32,11 @@ export default function ViewScreeningPage() {
                 <h1>Screening Details</h1>
                 {
                     screenings.map((screening) => (
-                        <div className="screening-item flex-vertical" key={screening.screening_id}>
-                            <p>Movie Title: {screening.movie_title}</p>
-                            <p>Theater Id: {screening.theater_id}</p>
+                        <div className="screening-item flex-vertical" key={screening.screeningId}>
+                            <p>Movie Title: {screening.movieTitle}</p>
+                            <p>Theater Id: {screening.theaterId}</p>
                             <div className="flex-horizontal gap-1">
-                                <p>Date: {screening.date}</p>
+                                <p>Date: {convertToMMDDYYYY(screening.date)}</p>
                                 <p>Time: {convertTo12HourFormat(screening.time)}</p>
                             </div>
                         </div>
