@@ -53,7 +53,7 @@ public class SecurityConfig {
                                 "/api/screening/all"
                         ).hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET,
-                                "/api/screening/search"
+                                "/api/screening/search",
                                 "/api/movies/**",
                                 "/api/theaters/**",
                                 "/api/movie/**",
