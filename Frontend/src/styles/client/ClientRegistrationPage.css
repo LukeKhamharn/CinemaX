@@ -14,16 +14,23 @@
     height: 100%;
 }
 
-.registration-form-container{
-    flex-direction: column;
+.registration-form-container {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+
     width: 400px;
-    height: auto;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.247);
+    padding: 2rem 1.5rem;
+
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f); /* 🔥 new */
+    border: 1px solid #333; /* subtle border */
+
     border-radius: 1rem;
-    padding: 2rem 1rem;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.7),
+        0 0 10px rgba(212, 175, 55, 0.08); /* soft gold glow */
 }
 
 .registration-form{

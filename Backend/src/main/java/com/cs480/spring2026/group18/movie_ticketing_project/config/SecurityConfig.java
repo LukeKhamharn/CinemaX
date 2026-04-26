@@ -54,7 +54,9 @@ public class SecurityConfig {
                         ).hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET,
                                 "/api/movies/**",
-                                "/api/theaters/**"
+                                "/api/theaters/**",
+                                "/api/movie/**",
+                                "/api/theater/**"
                         ).permitAll()
                         .requestMatchers("/api/client/**").hasRole("CLIENT")
                         .requestMatchers("/api/analytics/**").hasRole("ADMIN")

@@ -1,24 +1,58 @@
-.menu-bar-container{
-    justify-content: space-between;
-    background-color: hsl(0, 0%, 90%);
+/* Container */
+.menu-bar-container {
+  display: flex;
+  justify-content: space-between; /* keeps original positioning */
+  align-items: center;
+
+  width: 85%;              /* 👈 controls how long the bar is */
+  margin: 0.75rem auto;    /* 👈 centers it on the page */
+
+  background: linear-gradient(to right, #0f0f0f, #1a1a1a);
+  padding: 0.6rem 1.5rem;
+
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
 }
 
-.menu-bar{
-    justify-content: space-evenly;
-    flex: 1;
+/* Menu (left side links) */
+.menu-bar {
+  display: flex;
+  gap: 3rem; /* 👈 keep your previous spacing */
 }
 
-.menu-link{
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem;
-    border-style: none;
-    border-radius: 0.5rem;
-    color: black;
-    text-decoration: none;
+/* Links */
+.menu-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.4rem 0.6rem;
+  position: relative;
+  transition: all 0.2s ease;
+}
 
-    &:hover{
-        text-decoration: underline;
-        cursor: pointer;
-    }
+/* Hover */
+.menu-link:hover {
+  color: #d4af37;
+}
+
+/* Underline animation */
+.menu-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background-color: #d4af37;
+  transition: width 0.25s ease;
+}
+
+.menu-link:hover::after {
+  width: 100%;
+}
+
+/* Profile button spacing */
+.menu-bar-container > *:last-child {
+  margin-left: 2rem;
 }

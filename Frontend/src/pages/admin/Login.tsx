@@ -3,7 +3,7 @@ import '../../styles/LoginPage.css';
 import { isAdminFromToken } from '../../auth/auth';
 
 export default function AdminLoginPage() {
-    const url = import.meta.env.VITE_URL;
+    const url = import.meta.env.VITE_URL
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loginStatus, setLoginStatus] = useState('');

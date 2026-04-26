@@ -6,6 +6,7 @@ import LoginPage from "./pages/client/Login";
 import ClientDashboardPage from "./pages/client/Dashboard";
 import PaymentMethodsPage from "./pages/client/PaymentMethods";
 import BrowsePage from "./pages/client/Browse";
+import MovieBookingPage from "./pages/client/MovieBooking";
 import RequireClient from "./components/client/RequireClient";
 import RequireAdmin from "./components/admin/RequireAdmin";
 import AdminLoginPage from "./pages/admin/Login";
@@ -15,13 +16,14 @@ import ViewScreeningPage from "./pages/admin/ViewScreening";
 import ProfilePage from "./pages/client/Profile";
 import AnalyticsPage from "./pages/admin/Analytics";
 
-function App(){
+function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/register" element={<ClientRegistrationPage />} />
         <Route path="/login" element={<LoginPage />} />
+
         <Route
           path="/client"
           element={
@@ -32,14 +34,14 @@ function App(){
         >
           <Route path="dashboard" element={<ClientDashboardPage />} />
           <Route path="browse" element={<BrowsePage />} />
+          <Route path="book/:movieId" element={<MovieBookingPage />} />
           <Route path="payment-methods" element={<PaymentMethodsPage />} />
-          <Route path="*" element={<Navigate to="/client/dashboard" replace />} />
           <Route path="profile" element={<ProfilePage />} />
+          <Route path="*" element={<Navigate to="/client/dashboard" replace />} />
         </Route>
+
         <Route path="/admin/login" element={<AdminLoginPage />} />
-        {
-        // Below admin routes redirected to login page if not logged in as admin
-        }
+
         <Route
           path="/admin"
           element={
@@ -56,7 +58,6 @@ function App(){
           <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
         </Route>
       </Routes>
-      
     </BrowserRouter>
   );
 }

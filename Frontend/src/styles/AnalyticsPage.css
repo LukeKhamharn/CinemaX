@@ -2,10 +2,12 @@
     padding: 2rem;
     max-width: 1000px;
     margin: 0 auto;
+    color: white;
 }
 
 .analytics-page h1 {
     margin-bottom: 2rem;
+    color: #ff2c2c;
 }
 
 .analytics-section {
@@ -14,28 +16,39 @@
 
 .analytics-section h2 {
     margin-bottom: 1rem;
-    font-size: 1.2rem;
-    border-bottom: 2px solid hsl(214, 100%, 50%);
+    font-size: 1.25rem;
+    color: #d4af37;
+    border-bottom: 2px solid #d4af37;
     padding-bottom: 0.4rem;
 }
 
 .analytics-table {
     width: 100%;
     border-collapse: collapse;
+    background: #121212;
+    border: 1px solid #333;
+    border-radius: 0.75rem;
+    overflow: hidden;
 }
 
 .analytics-table th {
     text-align: left;
-    padding: 0.6rem 1rem;
-    background: hsl(0, 0%, 93%);
-    font-size: 0.85rem;
-    border-bottom: 1px solid hsl(0, 0%, 82%);
+    padding: 0.75rem 1rem;
+    background: linear-gradient(to right, #1a1a1a, #0f0f0f);
+    color: #d4af37;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #333;
 }
 
 .analytics-table td {
-    padding: 0.65rem 1rem;
-    border-bottom: 1px solid hsl(0, 0%, 92%);
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #2a2a2a;
     font-size: 0.9rem;
+    color: white;
+}
+
+.analytics-table tr:hover td {
+    background: rgba(212, 175, 55, 0.08);
 }
 
 .analytics-table tr:last-child td {
@@ -53,27 +66,33 @@
     min-width: 150px;
     padding: 1.25rem;
     border-radius: 0.75rem;
-    background: hsl(214, 100%, 97%);
-    border: 1px solid hsl(214, 100%, 85%);
+
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    border: 1px solid #333;
+
     text-align: center;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.6),
+        0 0 10px rgba(212, 175, 55, 0.08);
 }
 
 .summary-card .value {
     font-size: 2rem;
     font-weight: bold;
-    color: hsl(214, 100%, 40%);
+    color: #d4af37;
 }
 
 .summary-card .label {
     font-size: 0.85rem;
-    color: #555;
+    color: #d0d0d0;
     margin-top: 0.25rem;
 }
 
 .occupancy-bar {
     display: inline-block;
     height: 10px;
-    background: hsl(214, 100%, 50%);
+    background: linear-gradient(to right, #d4af37, #b8962e);
     border-radius: 5px;
     margin-right: 0.5rem;
     vertical-align: middle;

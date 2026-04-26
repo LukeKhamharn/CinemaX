@@ -18,11 +18,18 @@
 .login-form-wrapper {
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.247);
+
+    width: 320px;
+    padding: 2rem 1.5rem;
+
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    border: 1px solid #333;
+
     border-radius: 1rem;
-    padding: 2rem;
-    width: 300px;
-    height: fit-content;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.7),
+        0 0 10px rgba(212, 175, 55, 0.08);
 }
 
 #login-title{

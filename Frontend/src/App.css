@@ -1,0 +1,122 @@
+/* ===== GLOBAL THEME VARIABLES ===== */
+:root {
+  --bg-main: linear-gradient(to bottom, #1a0000, #2b0000, #000000);
+  --bg-card: #1f1f1f;
+
+  --primary-red: #ff2c2c;
+  --primary-red-dark: #b30000;
+
+  --text-main: #ffffff;
+  --text-secondary: #d0d0d0;
+
+  --border-dark: #333;
+}
+
+/* ===== GLOBAL PAGE RESET ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background: var(--bg-main);
+  color: var(--text-main);
+
+  min-height: 100vh;
+}
+
+/* ===== HEADINGS ===== */
+h1, h2, h3 {
+  color: var(--primary-red);
+  margin: 0.5rem 0;
+}
+
+/* ===== PARAGRAPH TEXT ===== */
+p {
+  color: var(--text-secondary);
+}
+
+/* ===== LINKS ===== */
+a {
+  color: var(--primary-red);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== BUTTONS (GOLD THEME) ===== */
+button {
+  background: linear-gradient(145deg, #d4af37, #b8962e);
+  color: #1a0000; /* dark text for contrast */
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+button:hover {
+  background: linear-gradient(145deg, #f5d76e, #c9a93a);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.5);
+}
+
+/* Optional: outlined gold button */
+button.secondary {
+  background: transparent;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+}
+
+button.secondary:hover {
+  background: #d4af37;
+  color: #1a0000;
+}
+
+/* ===== INPUTS ===== */
+input, textarea, select {
+  background: #121212;
+  color: white;
+  border: 1px solid var(--border-dark);
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary-red);
+}
+
+/* ===== CARD STYLE (reuse everywhere) ===== */
+.card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+input {
+  background-color: #121212 !important;
+  color: white !important;
+  border: 1px solid #333;
+}
+
+input:focus {
+  background-color: #121212 !important;
+  color: white !important;
+  outline: none;
+  border-color: #ff2c2c;
+}
+
+/* Chrome autofill fix */
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover {
+  -webkit-box-shadow: 0 0 0 1000px #121212 inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 5000s ease-in-out 0s;
+}

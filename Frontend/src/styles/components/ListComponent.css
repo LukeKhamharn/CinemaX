@@ -1,22 +1,52 @@
-.list-container{
+.list-container {
     gap: 1rem;
 }
 
-.list-card{
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.247);
+/* Base card */
+.list-card {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
     border-radius: 1rem;
-    padding: 1rem 2rem;
+    padding: 1.25rem 2rem;
+
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    border: 1px solid #333;
+
+    transition: all 0.25s ease;
 }
 
-.list-card:hover{
-    background-color: hsl(0, 0%, 80%);
+/* 🔥 Hover (cinematic effect) */
+.list-card:hover {
+    background: linear-gradient(to right, #1a1a1a, #0f0f0f);
+
+    transform: translateY(-3px);
+
+    border: 1px solid rgba(212, 175, 55, 0.35);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.7),
+        0 0 12px rgba(212, 175, 55, 0.25);
+
     cursor: pointer;
 }
 
-.list-card.selected{
-    background-color: hsl(0, 0%, 70%);
+/* 🟡 Selected (persistent highlight) */
+.list-card.selected {
+    background: linear-gradient(to right, #1a1a1a, #0f0f0f);
+    border: 1px solid #d4af37;
+
+    box-shadow:
+        0 0 10px rgba(212, 175, 55, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.7);
 }
 
-.list-details{
+/* Optional: title glow on hover */
+.list-card:hover h2,
+.list-card.selected h2 {
+    color: #d4af37;
+}
+
+/* Details */
+.list-details {
     gap: 0.5rem;
+    color: #d0d0d0;
 }
