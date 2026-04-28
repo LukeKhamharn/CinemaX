@@ -63,9 +63,10 @@ public class ScreeningService {
         for (MovieDto movieDto : movies) {
             MovieSearchResultDto movieSearchResultDto = new MovieSearchResultDto();
             Integer  movie_id = movieDto.getMovieId();
+            String movieTitle = movieDto.getTitle();
 
             // If we do not get any screenings then there is no point in continuing
-            List<ScreeningTheaterTicketsDto> screenings = screeningRepository.searchScreeningsByMovieId(movie_id);
+            List<ScreeningTheaterTicketsDto> screenings = screeningRepository.searchScreenings(movieTitle, date, timeStart);
             if(screenings.isEmpty()) {
                 continue;
             }
