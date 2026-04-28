@@ -11,16 +11,29 @@ The project has these main folders:
 
 # Running the Project
 ## Frontend
-- First, edit example.env.local in the `Frontend` folder and change the file name to `.env.local`. Then, change the `VITE_URL` variable to match the URL of your backend. For example, if you are running the backend on localhost with the default port, the URL would be `http://localhost:8080`.
+### Set up `.env.local`
+1. example.env.local in the `Frontend` folder and change the file name to `.env.local`. 
+2. Change the `VITE_URL` variable to match the URL of your backend. For example, if you are running the backend on localhost with the default port, the URL would be `http://localhost:8080`.
+### Running the frontend
 To run the frontend, navigate to the `Frontend` folder and run the following:
 - `npm install` to install the dependencies
 - `npm run dev` to start the development server
 
 ## Backend
-To run the backend, navigate to the `Backend` folder and run the following:
-- First, go to `example.application.properties` in `Backend\src\main\resources` and change the file name to `application.properties`. Then, change the database username and password to match your database credentials. Then change the database URL to match your database URL. For example, if you are using PostgreSQL and your database is running on localhost with the default port, the URL would be `jdbc:postgresql://localhost:5432/your_database_name`. You will also need to set `guest.email`, which you can add manually or with `hash_generator`. This is because the `Backend` requires it to allow guests to book tickets without their card numbers being stored.
-- `./mvnw spring-boot:run` to start the Spring Boot application
+To run the backend, navigate to the `Backend` folder and do the following:
+### Set up `application.properties`
+1. Go to `example.application.properties` in `Backend\src\main\resources` and change the file name to `application.properties`. 
+2. Change the database username and password to match your database credentials. 
+3. Change the database URL to match your database URL. For example, if you are using PostgreSQL and your database is running on localhost with the default port, the URL would be `jdbc:postgresql://localhost:5432/your_database_name`. 
+4. set `guest.email`, which you can add manually or with `hash_generator`. This is because the `Backend` requires it to allow guests to book tickets without their card numbers being stored.
+### Running the backend
+**Recommended**: Install Maven locally as we have had some issues with the wrapper. You can download Maven from [https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi) and download the binary zip archive.
+1. `./mvnw clean install` to build the project and install the dependencies
+    - Note: If you already have Maven installed, you can also run `mvn clean install`
+2. `./mvnw spring-boot:run` to start the Spring Boot application
     - Note: If you already have Maven installed, you can also run `mvn spring-boot:run`
+
+**Note**: Some IDEs like IntelliJ can automatically detect the Maven project and allow you to run the Spring Boot application directly from the IDE.
 
 ## hash_generator
 To run the hash_generator, navigate to the `hash_generator` folder and configure `example.application.properties` with your database credentials and the admin email and password you want to use. By default, guest account insertion is disabled. Set `insert_guest_client=true` to enable; you will need at least one guest account for the Backend to work. Make sure the file is named `application.properties`. Then, run the following:
