@@ -1,7 +1,6 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.service;
 
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.ClientDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.EmailDescriptionDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.RewardStatusDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.repository.ClientRepository;
 import org.springframework.stereotype.Service;
@@ -15,20 +14,23 @@ public class ClientService {
     }
 
     public ClientDto getClient(String email){
+        if(!clientRepository.existsByEmail(email)){
+            throw new IllegalArgumentException("Email does not exist");
+        }
         return clientRepository.getClient(email);
     }
 
-    public void updateDescription(EmailDescriptionDto emailDescriptionDto) {
-        if (emailDescriptionDto.getDescription() == null || emailDescriptionDto.getDescription().isEmpty()) {
+    public void updateDescription(String email, String description) {
+        if (description.isEmpty()) {
             throw new IllegalArgumentException("Description cannot be empty");
         }
-        if(emailDescriptionDto.getEmail() == null || emailDescriptionDto.getEmail().isEmpty()) {
+        if(email == null || email.isEmpty()) {
             throw new IllegalArgumentException("Email cannot be empty");
         }
-        if(!clientRepository.existsByEmail(emailDescriptionDto.getEmail())) {
+        if(!clientRepository.existsByEmail(email)) {
             throw new IllegalArgumentException("Email does not exist");
         }
-        clientRepository.updateDescription(emailDescriptionDto);
+        clientRepository.updateDescription(email, description);
     }
 
     public RewardStatusDto getRewardStatus(String name) {

@@ -23,7 +23,7 @@ export default function ProfilePage() {
     const [newDescription, setNewDescription] = useState('');
 
     useEffect(() => {
-        const response = fetch(`${url}/api/client/me?email=${email}`, {
+        const response = fetch(`${url}/api/client/me`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -43,13 +43,12 @@ export default function ProfilePage() {
     }, []);
 
     function handleDescriptionSave() {
-        const response = fetch(`${url}/api/client/update-description`, {
+        const response = fetch(`${url}/api/client/update-description?description=${encodeURIComponent(newDescription)}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`,
             },
-            body: JSON.stringify({ email: email, description: newDescription })
         });
 
         response.then(res => {

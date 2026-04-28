@@ -77,13 +77,15 @@ CREATE TABLE IF NOT EXISTS ticket (
 
 CREATE TABLE IF NOT EXISTS ticket_sale (
     sale_id SERIAL PRIMARY KEY,
+    screening_id INT NOT NULL,
     ticket_id INT NOT NULL,
     email varchar(255),
     card_number varchar(16),
     purchase_quantity int NOT NULL,
-    FOREIGN KEY (card_number) REFERENCES payment_method(card_number),
+    FOREIGN KEY (screening_id) REFERENCES screening(screening_id),
     FOREIGN KEY (ticket_id) REFERENCES ticket(ticket_id),
-    FOREIGN KEY (email) REFERENCES client(email)
+    FOREIGN KEY (email) REFERENCES client(email),
+    FOREIGN KEY (card_number) REFERENCES payment_method(card_number)
 );
 
 CREATE TABLE IF NOT EXISTS person (

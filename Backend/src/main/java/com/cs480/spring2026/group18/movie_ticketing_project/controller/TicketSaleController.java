@@ -2,6 +2,8 @@ package com.cs480.spring2026.group18.movie_ticketing_project.controller;
 
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.BookingRequestDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.PurchasedTicketDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.service.JwtService;
+import com.cs480.spring2026.group18.movie_ticketing_project.service.TicketSaleService;
 import com.cs480.spring2026.group18.movie_ticketing_project.service.TicketService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -10,25 +12,33 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/ticket")
-public class TicketController {
+@RequestMapping("/api/ticket-sale")
+public class TicketSaleController {
+    private final TicketSaleService ticketSaleService;
     private final TicketService ticketService;
 
-    public TicketController(TicketService ticketService) {
+    public TicketSaleController(TicketSaleService ticketSaleService, TicketService ticketService) {
+        this.ticketSaleService = ticketSaleService;
         this.ticketService = ticketService;
     }
 
     @PostMapping("/book")
     public ResponseEntity<String> book(@RequestBody BookingRequestDto request, Authentication authentication) {
+        Integer ticketId = ticketService.getTicketIdByScreening(request.getScreeningId());
         try {
-            ticketService.bookTickets(request.getScreeningId(), request.getNumTickets(),
-                    authentication.getName(), request.getCardNumber(), request.isUseRewardTicket());
+            ticketSaleService.bookTicket(
+                    ticketId,
+                    request.getScreeningId(),
+                    authentication.getName(),
+                    request.getCardNumber(),
+                    request.getPurchaseQuantity());
             return ResponseEntity.ok("Booking confirmed!");
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
+    /*
     @PostMapping("/guest-book")
     public ResponseEntity<String> guestBook(@RequestBody BookingRequestDto request) {
         try {
@@ -39,8 +49,10 @@ public class TicketController {
         }
     }
 
+     */
+
     @GetMapping("/my-tickets")
     public List<PurchasedTicketDto> myTickets(Authentication authentication) {
-        return ticketService.getPurchasedTickets(authentication.getName());
+        return ticketSaleService.getPurchasedTickets(authentication.getName());
     }
 }

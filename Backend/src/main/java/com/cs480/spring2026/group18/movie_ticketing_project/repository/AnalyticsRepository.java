@@ -19,14 +19,15 @@ public class AnalyticsRepository {
 
     public List<RevenueRowDto> revenueByMovie() {
         String sql = """
-                SELECT m.title AS label,
-                       COALESCE(SUM(tk.num_tickets), 0) AS tickets_sold,
-                       COALESCE(SUM(tk.num_tickets * tk.price), 0) AS revenue
+                SELECT m.title as label,
+                       COALESCE(SUM(t2.occupancy - t.num_tickets), 0) as tickets_sold,
+                       COALESCE(SUM((t2.occupancy - t.num_tickets) * t.price), 0) AS total_revenue
                 FROM movie m
-                LEFT JOIN screening s ON s.movie_id = m.movie_id
-                LEFT JOIN ticket tk ON tk.screening_id = s.screening_id
-                GROUP BY m.movie_id, m.title
-                ORDER BY revenue DESC
+                         JOIN screening s ON m.movie_id = s.movie_id
+                         JOIN ticket t ON s.screening_id = t.screening_id
+                         JOIN theater t2 ON s.theater_id = t2.theater_id
+                GROUP BY m.title
+                ORDER BY total_revenue DESC;
                 """;
         return jdbcTemplate.query(sql, (rs, rowNum) -> new RevenueRowDto(
                 rs.getString("label"),
@@ -37,8 +38,8 @@ public class AnalyticsRepository {
     public List<RevenueRowDto> revenueByTheater() {
         String sql = """
                 SELECT CONCAT('Theater ', t.theater_id) AS label,
-                       COALESCE(SUM(tk.num_tickets), 0) AS tickets_sold,
-                       COALESCE(SUM(tk.num_tickets * tk.price), 0) AS revenue
+                       COALESCE(SUM(t.occupancy - tk.num_tickets), 0) AS tickets_sold,
+                       COALESCE(SUM((t.occupancy - tk.num_tickets) * tk.price), 0) AS revenue
                 FROM theater t
                 LEFT JOIN screening s ON s.theater_id = t.theater_id
                 LEFT JOIN ticket tk ON tk.screening_id = s.screening_id
@@ -54,10 +55,11 @@ public class AnalyticsRepository {
     public List<RevenueRowDto> revenueByDate() {
         String sql = """
                 SELECT s.date::text AS label,
-                       COALESCE(SUM(tk.num_tickets), 0) AS tickets_sold,
-                       COALESCE(SUM(tk.num_tickets * tk.price), 0) AS revenue
+                       COALESCE(SUM(t.occupancy - tk.num_tickets), 0) AS tickets_sold,
+                       COALESCE(SUM((t.occupancy - tk.num_tickets) * tk.price), 0) AS revenue
                 FROM screening s
                 LEFT JOIN ticket tk ON tk.screening_id = s.screening_id
+                LEFT JOIN theater t ON s.theater_id = t.theater_id
                 GROUP BY s.date
                 ORDER BY s.date
                 """;
@@ -75,8 +77,8 @@ public class AnalyticsRepository {
                        s.time,
                        s.theater_id,
                        t.occupancy AS capacity,
-                       COALESCE(SUM(tk.num_tickets), 0) AS tickets_sold,
-                       ROUND(100.0 * COALESCE(SUM(tk.num_tickets), 0) / t.occupancy, 1) AS occupancy_rate
+                       COALESCE(SUM(t.occupancy - tk.num_tickets), 0) AS tickets_sold,
+                       ROUND(100.0 * COALESCE(SUM(t.occupancy - tk.num_tickets), 0) / t.occupancy, 1) AS occupancy_rate
                 FROM screening s
                 JOIN movie m ON m.movie_id = s.movie_id
                 JOIN theater t ON t.theater_id = s.theater_id

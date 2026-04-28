@@ -20,6 +20,11 @@ public class TicketRepository {
         this.clientRepository = clientRepository;
     }
 
+    public Integer getTicketIdByScreening(Integer screeningId) {
+        String query = "select ticket_id from ticket where screening_id = ?";
+        return jdbcTemplate.queryForObject(query, Integer.class, screeningId);
+    }
+
     public void addTicket(Integer screening_id){
         String query = """
             insert into ticket (screening_id, num_tickets, price)
@@ -89,172 +94,40 @@ public class TicketRepository {
         ), clientEmail);
     }
 
-    @Transactional
-    public void bookTickets(int screeningId, int numTickets, String clientEmail, String cardNumber, boolean useRewardTicket) {
-        // Lock the screening row to prevent concurrent overbooking
-        jdbcTemplate.queryForObject(
-                "SELECT screening_id FROM screening WHERE screening_id = ? FOR UPDATE",
-                Integer.class, screeningId);
-
-        // Check available seats inside the lock
-        String availableQuery = """
-                SELECT t.occupancy - COALESCE(
-                        (select sum(ts.purchase_quantity)
-                         from ticket_sale as ts
-                                  join ticket as tk on ts.ticket_id = tk.ticket_id
-                         where tk.screening_id = ?)
-                , 0)
-                FROM theater t
-                JOIN screening s ON s.theater_id = t.theater_id
-                WHERE s.screening_id = ?
+    public int getNumTicketsInStock(Integer ticket_id, Integer screeningId){
+        String query = """
+                select num_tickets from ticket where ticket_id = ? and screening_id = ?;
                 """;
-        Integer available = jdbcTemplate.queryForObject(availableQuery, Integer.class, screeningId, screeningId);
-
-        int seatsAvailable = 0;
-        if (available != null) {
-            seatsAvailable = available;
+        Integer result = jdbcTemplate.queryForObject(query, Integer.class, ticket_id, screeningId);
+        if(result == null){
+            return 0;
         }
-        if (seatsAvailable < numTickets) {
-            throw new IllegalStateException("Not enough seats available. Only " + seatsAvailable + " left.");
-        }
-
-        // Validate and apply reward ticket
-        if (useRewardTicket) {
-            int freeTickets = clientRepository.getFreeTickets(clientEmail);
-            if (freeTickets <= 0) {
-                throw new IllegalStateException("No free reward tickets available.");
-            }
-            clientRepository.decrementFreeTickets(clientEmail);
-        }
-
-        // Calculate price
-        String priceQuery = """
-                SELECT m.release_date, m.major_studio, t.is_3d, t.has_fancy_sound
-                FROM screening s
-                JOIN movie m ON m.movie_id = s.movie_id
-                JOIN theater t ON t.theater_id = s.theater_id
-                WHERE s.screening_id = ?
-                """;
-        double[] priceHolder = new double[1];
-        jdbcTemplate.query(priceQuery, rs -> {
-            LocalDate releaseDate = rs.getObject("release_date", LocalDate.class);
-            boolean majorStudio = rs.getBoolean("major_studio");
-            boolean is3d = rs.getBoolean("is_3d");
-            boolean hasFancySound = rs.getBoolean("has_fancy_sound");
-            priceHolder[0] = calculatePrice(releaseDate, majorStudio, is3d, hasFancySound);
-        }, screeningId);
-
-        // If using reward ticket, insert a $0 ticket for the free one, and paid tickets for the rest
-        if (useRewardTicket && numTickets > 1) {
-            Integer freeTicketId = jdbcTemplate.queryForObject(
-                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
-                    Integer.class, screeningId, 1, 0.0);
-            jdbcTemplate.update(
-                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
-                    freeTicketId, clientEmail, cardNumber, 1);
-
-            Integer paidTicketId = jdbcTemplate.queryForObject(
-                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
-                    Integer.class, screeningId, numTickets - 1, priceHolder[0]);
-            jdbcTemplate.update(
-                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
-                    paidTicketId, clientEmail, cardNumber, numTickets - 1);
-        } else if (useRewardTicket) {
-            // numTickets == 1, entirely free
-            Integer ticketId = jdbcTemplate.queryForObject(
-                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
-                    Integer.class, screeningId, 1, 0.0);
-            jdbcTemplate.update(
-                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
-                    ticketId, clientEmail, cardNumber, 1);
-        } else {
-            Integer ticketId = jdbcTemplate.queryForObject(
-                    "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
-                    Integer.class, screeningId, numTickets, priceHolder[0]);
-            jdbcTemplate.update(
-                    "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
-                    ticketId, clientEmail, cardNumber, numTickets);
-        }
-
-        // Award free tickets to reward program members every 10 tickets purchased
-        int totalAfter = clientRepository.getTotalTicketsPurchased(clientEmail);
-        int totalBefore = totalAfter - numTickets;
-        if (totalBefore < 0) {
-            totalBefore = 0;
-        }
-        int newFreeTicketsEarned = (totalAfter / 10) - (totalBefore / 10);
-        if (newFreeTicketsEarned > 0) {
-            clientRepository.addFreeTickets(clientEmail, newFreeTicketsEarned);
-        }
+        return result;
     }
 
-    @Transactional
+    public boolean areTicketsInStock(Integer ticket_id, Integer screeningId, int numTickets){
+        String query = """
+                select case
+                    when (select num_tickets from ticket where ticket_id = ? and screening_id = ?) >= ? then true
+                    else false
+                end;
+                """;
+        // Query may return null so you say is Boolean.TRUE = query result? and if it's null then return false since true != null
+        return Boolean.TRUE.equals(jdbcTemplate.queryForObject(query, Boolean.class, ticket_id, screeningId, numTickets));
+    }
+
+    public void decrementNumberOfTickets(Integer ticketId, Integer screeningId, int numTickets){
+        String query = """
+                update ticket
+                set num_tickets = num_tickets - ?
+                where ticket_id = ?
+                and screening_id = ?
+                and num_tickets >= ?;
+        """;
+        jdbcTemplate.update(query, numTickets, screeningId, ticketId,  numTickets);
+    }
+
     public void bookTicketsGuest(int screeningId, int numTickets) {
-        // Lock the screening row to prevent concurrent overbooking
-        jdbcTemplate.queryForObject(
-                "SELECT screening_id FROM screening WHERE screening_id = ? FOR UPDATE",
-                Integer.class, screeningId);
-
-        // Check available seats inside the lock
-        String availableQuery = """
-                SELECT t.occupancy - COALESCE(
-                        (select sum(ts.purchase_quantity)
-                         from ticket_sale as ts
-                                  join ticket as tk on ts.ticket_id = tk.ticket_id
-                         where tk.screening_id = ?)
-                , 0)
-                FROM theater t
-                JOIN screening s ON s.theater_id = t.theater_id
-                WHERE s.screening_id = ?
-                """;
-        Integer available = jdbcTemplate.queryForObject(availableQuery, Integer.class, screeningId, screeningId);
-
-        int seatsAvailable = 0;
-        if (available != null) {
-            seatsAvailable = available;
-        }
-        if (seatsAvailable < numTickets) {
-            throw new IllegalStateException("Not enough seats available. Only " + seatsAvailable + " left.");
-        }
-
-        // Calculate price (same rules as normal booking)
-        String priceQuery = """
-                SELECT m.release_date, m.major_studio, t.is_3d, t.has_fancy_sound
-                FROM screening s
-                JOIN movie m ON m.movie_id = s.movie_id
-                JOIN theater t ON t.theater_id = s.theater_id
-                WHERE s.screening_id = ?
-                """;
-        double[] priceHolder = new double[1];
-        jdbcTemplate.query(priceQuery, rs -> {
-            LocalDate releaseDate = rs.getObject("release_date", LocalDate.class);
-            boolean majorStudio = rs.getBoolean("major_studio");
-            boolean is3d = rs.getBoolean("is_3d");
-            boolean hasFancySound = rs.getBoolean("has_fancy_sound");
-            priceHolder[0] = calculatePrice(releaseDate, majorStudio, is3d, hasFancySound);
-        }, screeningId);
-
-        Integer ticketId = jdbcTemplate.queryForObject(
-                "INSERT INTO ticket (screening_id, num_tickets, price) VALUES (?, ?, ?) RETURNING ticket_id",
-                Integer.class, screeningId, numTickets, priceHolder[0]);
-        jdbcTemplate.update(
-                "INSERT INTO ticket_sale (ticket_id, email, card_number, purchase_quantity) VALUES (?, ?, ?, ?)",
-                ticketId, null, null, numTickets);
-    }
-
-    public static double calculatePrice(LocalDate releaseDate, boolean majorStudio, boolean is3d, boolean hasFancySound) {
-        double price = 15.0;
-        if (is3d) price += 5.0;
-        if (hasFancySound) price += 3.0;
-        if (majorStudio) price += 3.0;
-
-        long monthsOld = ChronoUnit.MONTHS.between(releaseDate, LocalDate.now());
-        if (monthsOld > 24) {
-            price *= 0.6;
-        } else if (monthsOld > 2) {
-            price *= 0.8;
-        }
-
-        return Math.round(price * 100.0) / 100.0;
+        // TODO: allow guests to book tickets
     }
 }

@@ -110,23 +110,18 @@ export default function BrowsePage() {
         setBookingError('');
 
         try {
-            const res = await fetch(`${url}/api/ticket/book`, {
+            const res = await fetch(`${url}/api/ticket-sale/book`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
                 body: JSON.stringify({
                     screeningId: selectedScreening!.screeningId,
-                    numTickets: numTickets,
                     cardNumber: selectedCard,
-                    useRewardTicket: useRewardTicket,
+                    purchaseQuantity: numTickets,
                 }),
             });
 
             if (res.ok) {
-                let paidTickets = numTickets;
-                if (useRewardTicket) {
-                    paidTickets = numTickets - 1;
-                }
-                const total = paidTickets * selectedScreening!.pricePerTicket;
+                const total = numTickets * selectedScreening!.pricePerTicket;
                 setBookingSuccess(`Booked ${numTickets} ticket(s)! Total: $${total.toFixed(2)}`);
                 refreshRewardStatus();
                 handleSearch({ preventDefault: () => {} } as React.FormEvent);

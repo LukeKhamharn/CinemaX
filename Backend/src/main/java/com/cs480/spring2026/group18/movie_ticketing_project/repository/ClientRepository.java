@@ -1,7 +1,6 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.repository;
 
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.ClientDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.EmailDescriptionDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.RewardStatusDto;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -36,9 +35,9 @@ public class ClientRepository {
         return count != null && count > 0;
     }
 
-    public void updateDescription(EmailDescriptionDto emailDescriptionDto) {
+    public void updateDescription(String email, String description) {
         String query = "update client set description = ? where email = ?";
-        jdbcTemplate.update(query, emailDescriptionDto.getDescription(), emailDescriptionDto.getEmail());
+        jdbcTemplate.update(query, description, email);
     }
 
     public RewardStatusDto getRewardStatus(String email) {
