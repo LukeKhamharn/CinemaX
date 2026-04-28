@@ -7,10 +7,12 @@ import { convertMinutesToHours, convertTo12HourFormat, convertToMMDDYYYY } from 
 
 import "../../styles/components/ListComponent.css";
 import "../../styles/client/MovieScreenings.css";
+import type { PaymentMethod } from "../../types/paymentMethod";
 
 type PurchaseState = "idle" | "submitting" | "success" | "error";
 
 export default function MovieScreeningPage() {
+  const token = localStorage.getItem("token");
   const url = import.meta.env.VITE_URL;
   const { movieId } = useParams();
 
@@ -26,6 +28,8 @@ export default function MovieScreeningPage() {
 
   const [selectedScreening, setSelectedScreening] = useState<ScreeningOption | null>(null);
   const [numTickets, setNumTickets] = useState(1);
+  const [selectedCard, setSelectedCard] = useState<PaymentMethod | null>(null);
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
   const [purchaseState, setPurchaseState] = useState<PurchaseState>("idle");
   const [purchaseMessage, setPurchaseMessage] = useState("");
 
@@ -71,6 +75,20 @@ export default function MovieScreeningPage() {
     }
   }, [parsedMovieId, url]);
 
+  async function fetchPaymentMethods() {
+    const res = await fetch(`${url}/api/payment/my-cards`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (res.ok) {
+      const paymentMethodsData = await res.json();
+      setPaymentMethods(paymentMethodsData);
+      setSelectedCard(paymentMethodsData.length > 0 ? paymentMethodsData[0] : null);
+    }
+  }
+
   useEffect(() => {
     fetchMovieAndScreenings();
   }, [fetchMovieAndScreenings]);
@@ -91,6 +109,13 @@ export default function MovieScreeningPage() {
       setPurchaseMessage("Please select at least 1 ticket.");
       return;
     }
+
+    if (selectedCard == null){
+      setPurchaseState("error");
+      setPurchaseMessage("Please select a payment method.");
+      return;
+    }
+
     if (numTickets > maxTickets) {
       setPurchaseState("error");
       setPurchaseMessage(`Not enough seats available. Only ${maxTickets} left.`);
@@ -101,7 +126,7 @@ export default function MovieScreeningPage() {
     setPurchaseMessage("");
 
     try {
-      const res = await fetch(`${url}/api/ticket/${isLoggedIn ? "book" : "guest-book"}`, {
+      const res = await fetch(`${url}/api/ticket-sale/${isLoggedIn ? "book" : "guest-book"}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -109,7 +134,8 @@ export default function MovieScreeningPage() {
         },
         body: JSON.stringify({
           screeningId: selectedScreening.screeningId,
-          numTickets,
+          cardNumber: selectedCard?.cardNumber,
+          purchaseQuantity: numTickets,
         }),
       });
 
@@ -125,6 +151,14 @@ export default function MovieScreeningPage() {
       setPurchaseState("error");
       setPurchaseMessage(e instanceof Error ? e.message : "Could not connect to the server.");
     }
+  }
+
+  function handleScreeningSelect(screening: ScreeningOption) {
+    setSelectedScreening(screening);
+    setNumTickets(1);
+    setPurchaseState("idle");
+    setPurchaseMessage("");
+    fetchPaymentMethods();
   }
 
   return (
@@ -185,10 +219,7 @@ export default function MovieScreeningPage() {
                         type="button"
                         className={`screening-time-card ${isSelected ? "selected" : ""}`}
                         onClick={() => {
-                          setSelectedScreening(s);
-                          setNumTickets(1);
-                          setPurchaseState("idle");
-                          setPurchaseMessage("");
+                          handleScreeningSelect(s);
                         }}
                       >
                         <div className="screening-time-card-main">
@@ -225,6 +256,17 @@ export default function MovieScreeningPage() {
                         {convertToMMDDYYYY(selectedScreening.date)} · {convertTo12HourFormat(selectedScreening.time)} ·
                         Theater {selectedScreening.theaterId}
                       </span>
+                    </div>
+                    <div className="purchase-row">
+                      <span className="purchase-label">Payment Method:</span>
+                      <select>
+                        {paymentMethods.length === 0 && <option value="">No saved cards</option>}
+                        {paymentMethods.map((card, index) => (
+                          <option key={index} value={card.cardNumber}>
+                            {card.cardNumber}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                     <div className="purchase-row">
                       <span className="purchase-label">Ticket price</span>
