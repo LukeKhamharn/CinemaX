@@ -337,7 +337,9 @@ export default function BrowsePage() {
                         {bookingSuccess && <p style={{ color: 'green' }}>{bookingSuccess}</p>}
 
                         <div className="modal-actions">
-                            <button onClick={closeModal} style={{ background: 'hsl(0,0%,50%)' }}>Cancel</button>
+                            <button className="cancel-btn" onClick={closeModal}>
+                                Cancel
+                            </button>
                             {!bookingSuccess && (
                                 <button onClick={handleBook}>Confirm Booking</button>
                             )}
