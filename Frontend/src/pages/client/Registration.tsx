@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import '../../styles/client/ClientRegistrationPage.css';
 import HomeButton from "../../components/HomeButton";
 
@@ -12,22 +13,26 @@ type Client = {
   name: string;
   address: string;
   description: string;
-  in_reward_program: boolean;
+  inRewardProgram: boolean;
 }
 
 export default function ClientRegistrationPage() {
+  const url = import.meta.env.VITE_URL;
+
+  // States
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [inRewardProgram, setInRewardProgram] = useState(false);
+  const [inRewardProgram, setInRewardProgram] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState('');
   const [isError, setIsError] = useState(false);
-  const url = import.meta.env.VITE_URL;
+  const navigate = useNavigate();
 
 
-  async function handleSubmit() {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
@@ -61,15 +66,15 @@ export default function ClientRegistrationPage() {
             name: name,
             address: address,
             description: "",
-            in_reward_program: inRewardProgram,
+            inRewardProgram: inRewardProgram,
           } as Client
         }),
       });
 
       if (response.ok) {
         setIsError(false);
-        setStatusMessage('Registration successful! Redirecting to login...');
-        setTimeout(() => { window.location.href = '/login'; }, 1500);
+        setStatusMessage('Registration successful! Redirecting to home...');
+        setTimeout(() => { navigate('/'); }, 1500);
       } else {
         const msg = await response.text();
         setIsError(true);
@@ -77,7 +82,7 @@ export default function ClientRegistrationPage() {
       }
     } catch {
       setIsError(true);
-      setStatusMessage('Could not connect to the server. Is the backend running?');
+      setStatusMessage('Could not connect to the server. Is server down?');
     }
   }
 
@@ -151,6 +156,7 @@ export default function ClientRegistrationPage() {
                 checked={inRewardProgram} 
                 onChange={(e) => setInRewardProgram(e.target.checked)}/>
             </div>
+            <button id="register-button" type="submit">Register</button>
           </form>
           {statusMessage && isError && (
             <p style={{ color: 'red', textAlign: 'center', marginTop: '0.5rem' }}>{statusMessage}</p>
@@ -158,7 +164,6 @@ export default function ClientRegistrationPage() {
           {statusMessage && !isError && (
             <p style={{ color: 'green', textAlign: 'center', marginTop: '0.5rem' }}>{statusMessage}</p>
           )}
-          <button id="register-button" type="submit">Register</button>
         </div>
       </div>
   </div>
