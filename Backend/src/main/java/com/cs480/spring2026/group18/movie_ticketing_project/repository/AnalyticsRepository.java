@@ -21,13 +21,13 @@ public class AnalyticsRepository {
         String sql = """
                 SELECT m.title as label,
                        COALESCE(SUM(t2.occupancy - t.num_tickets), 0) as tickets_sold,
-                       COALESCE(SUM((t2.occupancy - t.num_tickets) * t.price), 0) AS total_revenue
+                       COALESCE(SUM((t2.occupancy - t.num_tickets) * t.price), 0) AS revenue
                 FROM movie m
                          JOIN screening s ON m.movie_id = s.movie_id
                          JOIN ticket t ON s.screening_id = t.screening_id
                          JOIN theater t2 ON s.theater_id = t2.theater_id
                 GROUP BY m.title
-                ORDER BY total_revenue DESC;
+                ORDER BY revenue DESC;
                 """;
         return jdbcTemplate.query(sql, (rs, rowNum) -> new RevenueRowDto(
                 rs.getString("label"),

@@ -1,5 +1,6 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.controller;
 
+import com.cs480.spring2026.group18.movie_ticketing_project.config.GuestProperties;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.AccountDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.ClientDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.RegistrationRequestDto;
@@ -25,15 +26,18 @@ public class AccountController {
     private final RegistrationService registrationService;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final GuestProperties guestProperties;
 
     public AccountController(
             RegistrationService registrationService,
             AuthenticationManager authenticationManager,
-            JwtService jwtService
+            JwtService jwtService,
+            GuestProperties guestProperties
     ) {
         this.registrationService = registrationService;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.guestProperties = guestProperties;
     }
 
     @PostMapping("/register")
@@ -54,6 +58,11 @@ public class AccountController {
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> loginClient(@RequestBody AccountDto accountDto) {
+        String guestEmail = guestProperties.getEmail();
+        if(accountDto.getEmail().equals(guestEmail)){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password."));
+        }
+
         try {
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(

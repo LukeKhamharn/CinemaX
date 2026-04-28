@@ -43,7 +43,7 @@ export default function ClientDashboardPage() {
             .then(r => r.json())
             .then(data => { if (data && typeof data.inRewardProgram === 'boolean') setReward(data); });
 
-        fetch(`${url}/api/ticket/my-tickets`, {
+        fetch(`${url}/api/ticket-sale/my-tickets`, {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then(r => {

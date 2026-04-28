@@ -38,18 +38,18 @@ public class TicketSaleController {
         }
     }
 
-    /*
+
     @PostMapping("/guest-book")
-    public ResponseEntity<String> guestBook(@RequestBody BookingRequestDto request) {
+    public ResponseEntity<String> guestBook(@RequestParam Integer screeningId, @RequestParam int  purchaseQuantity) {
+        Integer ticketId = ticketService.getTicketIdByScreening(screeningId);
         try {
-            ticketService.bookTicketsGuest(request.getScreeningId(), request.getNumTickets());
+            ticketSaleService.bookGuestTicket(screeningId, ticketId, purchaseQuantity);
             return ResponseEntity.ok("Purchase confirmed!");
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-     */
 
     @GetMapping("/my-tickets")
     public List<PurchasedTicketDto> myTickets(Authentication authentication) {

@@ -8,7 +8,7 @@ import java.util.List;
 
 @Service
 public class TheaterService {
-    public final TheaterRepository theaterRepository;
+    private final TheaterRepository theaterRepository;
 
     public TheaterService(TheaterRepository theaterRepository) {
         this.theaterRepository = theaterRepository;
