@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import ClientMenuBar from '../../components/client/ClientMenuBar';
-import type { MovieSearchResult, ScreeningOption, Actor } from '../../types/searchResult';
+import type { MovieSearchResult, ScreeningOption } from '../../types/searchResult';
 import type { MovieCast, MovieActor} from '../../types/movieCast';
 import type { PaymentMethod } from '../../types/paymentMethod';
 import '../../styles/BrowsePage.css';

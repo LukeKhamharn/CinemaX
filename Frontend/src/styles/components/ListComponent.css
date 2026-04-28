@@ -2,7 +2,6 @@
     gap: 1rem;
 }
 
-/* Base card */
 .list-card {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
     border-radius: 1rem;
@@ -14,7 +13,6 @@
     transition: all 0.25s ease;
 }
 
-/* 🔥 Hover (cinematic effect) */
 .list-card:hover {
     background: linear-gradient(to right, #1a1a1a, #0f0f0f);
 
@@ -29,7 +27,6 @@
     cursor: pointer;
 }
 
-/* 🟡 Selected (persistent highlight) */
 .list-card.selected {
     background: linear-gradient(to right, #1a1a1a, #0f0f0f);
     border: 1px solid #d4af37;
@@ -39,13 +36,13 @@
         0 8px 20px rgba(0, 0, 0, 0.7);
 }
 
-/* Optional: title glow on hover */
+
 .list-card:hover h2,
 .list-card.selected h2 {
     color: #d4af37;
 }
 
-/* Details */
+
 .list-details {
     gap: 0.5rem;
     color: #d0d0d0;

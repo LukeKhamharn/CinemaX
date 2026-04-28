@@ -76,11 +76,33 @@ public class ScreeningRepository {
                                        join ticket as t on ts.ticket_id = t.ticket_id
                               where t.screening_id = screening.screening_id)
                     , 0) as available_seats,
-                price as price_per_ticket
+                round(
+                    case
+                        -- If over 2 years old: 40% discount (multiply by 0.6)
+                        when movie.release_date < (CURRENT_DATE - INTERVAL '24 months') then
+                            (15
+                             + (case when theater.is_3d then 5 else 0 end)
+                             + (case when theater.has_fancy_sound then 3 else 0 end)
+                             + (case when movie.major_studio then 3 else 0 end)
+                            ) * 0.6
+                        -- If over 2 months old: 20% discount (multiply by 0.8)
+                        when movie.release_date < (CURRENT_DATE - INTERVAL '2 months') then
+                            (15
+                             + (case when theater.is_3d then 5 else 0 end)
+                             + (case when theater.has_fancy_sound then 3 else 0 end)
+                             + (case when movie.major_studio then 3 else 0 end)
+                            ) * 0.8
+                        -- Otherwise: full price (no discount)
+                        else
+                            15
+                            + (case when theater.is_3d then 5 else 0 end)
+                            + (case when theater.has_fancy_sound then 3 else 0 end)
+                            + (case when movie.major_studio then 3 else 0 end)
+                    end, 2
+                ) as price_per_ticket
             from screening
             join movie on screening.movie_id = movie.movie_id
             join theater on screening.theater_id = theater.theater_id
-            join ticket on screening.screening_id = ticket.screening_id
             where 1=1
             """);
 
@@ -101,7 +123,7 @@ public class ScreeningRepository {
         }
 
         sql.append("""
-            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, price, theater.occupancy
+            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, theater.occupancy, movie.release_date, movie.major_studio, theater.has_fancy_sound
             order by date, time;
             """);
         return jdbcTemplate.query(sql.toString(), (rs, rowNum) ->
@@ -136,13 +158,32 @@ public class ScreeningRepository {
                                        join ticket as t on ts.ticket_id = t.ticket_id
                               where t.screening_id = screening.screening_id)
                     , 0) as available_seats,
-                price as price_per_ticket
+                round(
+                    case
+                        when movie.release_date < (CURRENT_DATE - INTERVAL '24 months') then
+                            (15
+                             + (case when theater.is_3d then 5 else 0 end)
+                             + (case when theater.has_fancy_sound then 3 else 0 end)
+                             + (case when movie.major_studio then 3 else 0 end)
+                            ) * 0.6
+                        when movie.release_date < (CURRENT_DATE - INTERVAL '2 months') then
+                            (15
+                             + (case when theater.is_3d then 5 else 0 end)
+                             + (case when theater.has_fancy_sound then 3 else 0 end)
+                             + (case when movie.major_studio then 3 else 0 end)
+                            ) * 0.8
+                        else
+                            15
+                            + (case when theater.is_3d then 5 else 0 end)
+                            + (case when theater.has_fancy_sound then 3 else 0 end)
+                            + (case when movie.major_studio then 3 else 0 end)
+                    end, 2
+                ) as price_per_ticket
             from screening
             join movie on screening.movie_id = movie.movie_id
             join theater on screening.theater_id = theater.theater_id
-            join ticket on screening.screening_id = ticket.screening_id
             where movie.movie_id = ?
-            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, price, theater.occupancy
+            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, theater.occupancy, movie.release_date, movie.major_studio, theater.has_fancy_sound
             order by date, time;
             """;
         return jdbcTemplate.query(query, (rs, rowNum) ->

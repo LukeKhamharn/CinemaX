@@ -1,11 +1,25 @@
 import { useEffect, useState } from 'react';
 import ClientMenuBar from '../../components/client/ClientMenuBar';
 import { decodeJwt } from '../../auth/jwt';
+import { convertTo12HourFormat, convertToMMDDYYYY } from '../../utils/time';
+import '../../styles/client/Dashboard.css';
 
 interface RewardStatus {
     inRewardProgram: boolean;
     freeTickets: number;
     ticketsPurchased: number;
+}
+
+interface PurchasedTicket {
+    saleId: number;
+    screeningId: number;
+    movieTitle: string;
+    date: string;
+    time: string;
+    theaterId: number;
+    purchaseQuantity: number;
+    pricePerTicket: number;
+    totalPrice: number;
 }
 
 export default function ClientDashboardPage() {
@@ -19,6 +33,8 @@ export default function ClientDashboardPage() {
     }
 
     const [reward, setReward] = useState<RewardStatus | null>(null);
+    const [tickets, setTickets] = useState<PurchasedTicket[]>([]);
+    const [ticketsError, setTicketsError] = useState('');
 
     useEffect(() => {
         fetch(`${url}/api/client/reward-status`, {
@@ -26,12 +42,22 @@ export default function ClientDashboardPage() {
         })
             .then(r => r.json())
             .then(data => { if (data && typeof data.inRewardProgram === 'boolean') setReward(data); });
-    }, []);
+
+        fetch(`${url}/api/ticket/my-tickets`, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+            .then(r => {
+                if (!r.ok) throw new Error('Could not load purchased tickets.');
+                return r.json();
+            })
+            .then(data => setTickets(Array.isArray(data) ? data : []))
+            .catch(e => setTicketsError(e instanceof Error ? e.message : 'Could not load purchased tickets.'));
+    }, [token, url]);
 
     return (
         <div>
             <ClientMenuBar />
-            <div style={{ padding: '2rem' }}>
+            <div className="client-dashboard-page">
                 <h1>{welcomeMessage}</h1>
                 <p>Use the menu above to manage your account and book tickets.</p>
 
@@ -58,6 +84,38 @@ export default function ClientDashboardPage() {
                         You are not enrolled in the reward program.
                     </p>
                 )}
+
+                <section className="bought-tickets-section">
+                    <h2>Bought Tickets</h2>
+
+                    {ticketsError && <p className="bought-ticket-error">{ticketsError}</p>}
+
+                    {!ticketsError && tickets.length === 0 && (
+                        <p className="bought-ticket-empty">You have not bought any tickets yet.</p>
+                    )}
+
+                    {!ticketsError && tickets.length > 0 && (
+                        <div className="bought-tickets-list">
+                            {tickets.map(ticket => (
+                                <article
+                                    key={ticket.saleId}
+                                    className="bought-ticket-card"
+                                >
+                                    <h3>{ticket.movieTitle}</h3>
+                                    <p>
+                                        {convertToMMDDYYYY(ticket.date)} at {convertTo12HourFormat(ticket.time)} · Theater {ticket.theaterId}
+                                    </p>
+                                    <p>
+                                        Quantity: <strong>{ticket.purchaseQuantity}</strong>
+                                    </p>
+                                    <p>
+                                        Total: <strong>${Number(ticket.totalPrice).toFixed(2)}</strong>
+                                    </p>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+                </section>
             </div>
         </div>
     );

@@ -49,5 +49,10 @@ public class ScreeningController {
     ){
         return screeningService.searchScreenings(title, date, timeAfter);
     }
+
+    @GetMapping("/by-movie/{movieId}")
+    public List<ScreeningTheaterTicketsDto> getScreeningsByMovieId(@PathVariable int movieId) {
+        return screeningService.getScreeningsByMovieId(movieId);
+    }
 }
 

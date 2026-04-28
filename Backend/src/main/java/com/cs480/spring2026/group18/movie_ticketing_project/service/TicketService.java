@@ -1,11 +1,9 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.service;
 
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.MovieSearchResultDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.PurchasedTicketDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.repository.TicketRepository;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -21,5 +19,16 @@ public class TicketService {
             throw new IllegalArgumentException("Number of tickets must be at least 1.");
         }
         ticketRepository.bookTickets(screeningId, numTickets, clientEmail, cardNumber, useRewardTicket);
+    }
+
+    public void bookTicketsGuest(int screeningId, int numTickets) {
+        if (numTickets <= 0) {
+            throw new IllegalArgumentException("Number of tickets must be at least 1.");
+        }
+        ticketRepository.bookTicketsGuest(screeningId, numTickets);
+    }
+
+    public List<PurchasedTicketDto> getPurchasedTickets(String clientEmail) {
+        return ticketRepository.getPurchasedTickets(clientEmail);
     }
 }

@@ -23,14 +23,14 @@
     width: 400px;
     padding: 2rem 1.5rem;
 
-    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f); /* 🔥 new */
-    border: 1px solid #333; /* subtle border */
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    border: 1px solid #333;
 
     border-radius: 1rem;
 
     box-shadow:
         0 10px 30px rgba(0, 0, 0, 0.7),
-        0 0 10px rgba(212, 175, 55, 0.08); /* soft gold glow */
+        0 0 10px rgba(212, 175, 55, 0.08);
 }
 
 .registration-form{
@@ -50,7 +50,6 @@
         margin-bottom: 1rem;
         border: 1px solid black;
         border-radius: 5px;
-        border: 1px solid var(--input-border-color);
     }
 }
 
@@ -62,7 +61,7 @@
     border-style: none;
     border-radius: 0.5rem;
     background-color: var(--button-bg-color);
-    color: var(--button-text-color);
+    color: var(--white-text-color);
 
     &:hover{
         background-color: var(--button-hover-bg-color);

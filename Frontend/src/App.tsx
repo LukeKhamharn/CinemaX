@@ -6,7 +6,7 @@ import LoginPage from "./pages/client/Login";
 import ClientDashboardPage from "./pages/client/Dashboard";
 import PaymentMethodsPage from "./pages/client/PaymentMethods";
 import BrowsePage from "./pages/client/Browse";
-import MovieBookingPage from "./pages/client/MovieBooking";
+import MovieScreeningPage from "./pages/client/MovieScreenings";
 import RequireClient from "./components/client/RequireClient";
 import RequireAdmin from "./components/admin/RequireAdmin";
 import AdminLoginPage from "./pages/admin/Login";
@@ -34,7 +34,7 @@ function App() {
         >
           <Route path="dashboard" element={<ClientDashboardPage />} />
           <Route path="browse" element={<BrowsePage />} />
-          <Route path="book/:movieId" element={<MovieBookingPage />} />
+          <Route path="book/:movieId" element={<MovieScreeningPage />} />
           <Route path="payment-methods" element={<PaymentMethodsPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="*" element={<Navigate to="/client/dashboard" replace />} />

@@ -1,0 +1,51 @@
+.client-dashboard-page {
+    padding: 2rem;
+    color: white;
+}
+
+.bought-tickets-section {
+    margin-top: 2rem;
+}
+
+.bought-tickets-section h2 {
+    color: #d4af37;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.bought-tickets-list {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 720px;
+}
+
+.bought-ticket-card {
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    border: 1px solid #333;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.bought-ticket-card h3 {
+    color: #d4af37;
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+}
+
+.bought-ticket-card p {
+    color: #d0d0d0;
+    margin: 0.25rem 0;
+}
+
+.bought-ticket-card strong {
+    color: #ffffff;
+}
+
+.bought-ticket-error {
+    color: #ff8080;
+}
+
+.bought-ticket-empty {
+    color: #9a9a9a;
+}

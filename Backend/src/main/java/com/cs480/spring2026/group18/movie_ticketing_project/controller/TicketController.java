@@ -1,15 +1,12 @@
 package com.cs480.spring2026.group18.movie_ticketing_project.controller;
 
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.BookingRequestDto;
-import com.cs480.spring2026.group18.movie_ticketing_project.dto.MovieSearchResultDto;
+import com.cs480.spring2026.group18.movie_ticketing_project.dto.PurchasedTicketDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.service.TicketService;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 
 @RestController
@@ -30,5 +27,20 @@ public class TicketController {
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
+    }
+
+    @PostMapping("/guest-book")
+    public ResponseEntity<String> guestBook(@RequestBody BookingRequestDto request) {
+        try {
+            ticketService.bookTicketsGuest(request.getScreeningId(), request.getNumTickets());
+            return ResponseEntity.ok("Purchase confirmed!");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/my-tickets")
+    public List<PurchasedTicketDto> myTickets(Authentication authentication) {
+        return ticketService.getPurchasedTickets(authentication.getName());
     }
 }
