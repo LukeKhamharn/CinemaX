@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import ClientMenuBar from "../../components/client/ClientMenuBar";
+import AuthButtons from "../../components/AuthButtons";
 import type { Movie } from "../../types/movie";
 import type { ScreeningOption } from "../../types/searchResult";
 import { convertMinutesToHours, convertTo12HourFormat, convertToMMDDYYYY } from "../../utils/time";
@@ -173,7 +174,7 @@ export default function MovieScreeningPage() {
 
   return (
     <div>
-      <ClientMenuBar />
+      {token ? <ClientMenuBar /> : <div className="absolute-top-right"><AuthButtons /></div>}
       <div className="movie-screenings-page">
         <h1 className="movie-screenings-title">Movie Screenings</h1>
 
