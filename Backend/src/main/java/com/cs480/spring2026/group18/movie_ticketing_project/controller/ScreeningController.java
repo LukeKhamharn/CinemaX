@@ -6,6 +6,7 @@ import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningTheater
 import com.cs480.spring2026.group18.movie_ticketing_project.dto.ScreeningTitleDto;
 import com.cs480.spring2026.group18.movie_ticketing_project.service.ScreeningService;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -28,8 +29,13 @@ public class ScreeningController {
     }
 
     @PostMapping("/add-screening")
-    public void addScreening(@RequestBody ScreeningDto screeningDto) {
-        screeningService.addScreening(screeningDto);
+    public ResponseEntity<String> addScreening(@RequestBody ScreeningDto screeningDto) {
+        try {
+            screeningService.addScreening(screeningDto);
+            return ResponseEntity.ok("Screening added successfully.");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     @GetMapping("/taken-times")

@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS client (
     address varchar(255) NOT NULL,
     description text,
     in_reward_program boolean NOT NULL,
+    free_tickets INT NOT NULL DEFAULT 0,
     FOREIGN KEY (email) REFERENCES account(email) ON DELETE CASCADE
 );
 
@@ -92,8 +93,17 @@ CREATE TABLE IF NOT EXISTS person (
     person_id SERIAL PRIMARY KEY,
     name varchar(255) NOT NULL,
     date_of_birth DATE NOT NULL,
-    biography text,
-    awards text
+    biography text
+);
+
+CREATE TABLE IF NOT EXISTS award (
+    award_id SERIAL PRIMARY KEY,
+    person_id INT NOT NULL,
+    title varchar(255) NOT NULL,
+    year INT NOT NULL,
+    role varchar(255) NOT NULL,
+    movie_name varchar(255) NOT NULL,
+    FOREIGN KEY (person_id) REFERENCES person(person_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS movie_actor (

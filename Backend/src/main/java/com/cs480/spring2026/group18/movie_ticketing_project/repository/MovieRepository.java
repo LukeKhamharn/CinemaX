@@ -71,6 +71,12 @@ public class MovieRepository {
         return jdbcTemplate.queryForObject(query, String.class, movieId);
     }
 
+    public int getMovieLengthById(Integer movieId) {
+        Integer length = jdbcTemplate.queryForObject(
+            "SELECT length_minutes FROM movie WHERE movie_id = ?", Integer.class, movieId);
+        return length != null ? length : 0;
+    }
+
     public List<String> getMovieLanguageNames(Integer movieId){
         String query = """
                 select name from movie

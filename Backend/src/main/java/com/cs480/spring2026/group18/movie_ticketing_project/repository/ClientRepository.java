@@ -71,7 +71,9 @@ public class ClientRepository {
     }
 
     public void addFreeTickets(String email, int amount) {
-        jdbcTemplate.update("UPDATE client SET free_tickets = free_tickets + ? WHERE email = ?", amount, email);
+        jdbcTemplate.update(
+            "UPDATE client SET free_tickets = free_tickets + ? WHERE email = ? AND in_reward_program = true",
+            amount, email);
     }
 
     public int getTotalTicketsPurchased(String email) {

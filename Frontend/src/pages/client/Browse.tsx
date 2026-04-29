@@ -117,6 +117,7 @@ export default function BrowsePage() {
                     screeningId: selectedScreening!.screeningId,
                     cardNumber: selectedCard,
                     purchaseQuantity: numTickets,
+                    useRewardTicket: useRewardTicket,
                 }),
             });
 

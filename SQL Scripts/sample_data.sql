@@ -21,45 +21,96 @@ INSERT INTO movie_language (movie_id, language_id) VALUES
 (3, 1),
 (3, 3);
 
-INSERT INTO person (person_id, name, date_of_birth, biography, awards) VALUES
+INSERT INTO person (person_id, name, date_of_birth, biography) VALUES
 -- Directors of private ryan, kimetsu no yaiba, and train to busan
-(1, 'Steven Spielberg', '1946-12-18', 'Steven Allan Spielberg is an American film director, producer, and screenwriter. He is considered one of the founding pioneers of the New Hollywood era and one of the most popular directors and producers in film history.', 'Academy Award for Best Director, Golden Globe Award for Best Director, BAFTA Award for Best Direction'),
-(2, 'Haruo Sotozaki', '1974-02-01', 'Haruo Sotozaki is a Japanese anime director known for his work on the Demon Slayer: Kimetsu no Yaiba series.', 'Tokyo Anime Award for Best Director For Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
-(3, 'Yeon Sang-ho', '1977-12-25', 'Yeon Sang-ho is a South Korean film director and screenwriter, known for his work in both live-action and animated films.', 'Blue Dragon Film Award for Best Director For Train to Busan'),
+(1, 'Steven Spielberg', '1946-12-18', 'Steven Allan Spielberg is an American film director, producer, and screenwriter. He is considered one of the founding pioneers of the New Hollywood era and one of the most popular directors and producers in film history.'),
+(2, 'Haruo Sotozaki', '1974-02-01', 'Haruo Sotozaki is a Japanese anime director known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
+(3, 'Yeon Sang-ho', '1977-12-25', 'Yeon Sang-ho is a South Korean film director and screenwriter, known for his work in both live-action and animated films.'),
 
 -- Persons related to Saving Private Ryan
 -- Writer of Saving Private Ryan
-(4, 'Robert Rodat', '1955-06-29', 'Robert Rodat is an American screenwriter and film producer, best known for writing the screenplay for Saving Private Ryan.', 'Academy Award for Best Original Screenplay, Writers Guild of America Award for Best Original Screenplay'),
+(4, 'Robert Rodat', '1955-06-29', 'Robert Rodat is an American screenwriter and film producer, best known for writing the screenplay for Saving Private Ryan.'),
 -- Producers of Saving Private Ryan
-(5, 'Ian Bryce', '1970-11-15', 'Ian Bryce is a British film producer, known for his work on films such as Saving Private Ryan and Gladiator.', 'BAFTA Award for Best Film For Saving Private Ryan'),
-(6, 'Mark Gordon', '1956-08-10', 'Mark Gordon is an American film and television producer, known for his work on films such as Saving Private Ryan and The Day After Tomorrow.', 'Academy Award for Best Picture For Saving Private Ryan'),
-(7, 'Gary Levinsohn', '1962-11-28', 'Gary Levinsohn is an American film producer, known for his work on films such as Saving Private Ryan and The Patriot.', 'Academy Award for Best Picture For Saving Private Ryan'),
+(5, 'Ian Bryce', '1970-11-15', 'Ian Bryce is a British film producer, known for his work on films such as Saving Private Ryan and Gladiator.'),
+(6, 'Mark Gordon', '1956-08-10', 'Mark Gordon is an American film and television producer, known for his work on films such as Saving Private Ryan and The Day After Tomorrow.'),
+(7, 'Gary Levinsohn', '1962-11-28', 'Gary Levinsohn is an American film producer, known for his work on films such as Saving Private Ryan and The Patriot.'),
 -- Actors related to Saving Private Ryan
-(8, 'Matt Damon', '1970-10-08', 'Matthew Paige Damon is an American actor, film producer, and screenwriter. He has received various accolades, including an Academy Award and two Golden Globe Awards.', 'Academy Award for Best Actor For Good Will Hunting, Golden Globe Award for Best Actor – Motion Picture Drama For The Martian'),
-(9, 'Tom Hanks', '1956-07-09', 'Thomas Jeffrey Hanks is an American actor and filmmaker. He is known for his comedic and dramatic roles in films such as Forrest Gump, Saving Private Ryan, and Cast Away.', 'Academy Award for Best Actor For Forrest Gump, Golden Globe Award for Best Actor – Motion Picture Drama For Cast Away'),
+(8, 'Matt Damon', '1970-10-08', 'Matthew Paige Damon is an American actor, film producer, and screenwriter. He has received various accolades, including an Academy Award and two Golden Globe Awards.'),
+(9, 'Tom Hanks', '1956-07-09', 'Thomas Jeffrey Hanks is an American actor and filmmaker. He is known for his comedic and dramatic roles in films such as Forrest Gump, Saving Private Ryan, and Cast Away.'),
 
--- Persons related to Kimetsu no Yaiba 
+-- Persons related to Kimetsu no Yaiba
 -- Writers of Kimetsu no Yaiba
-(10, 'Koyoharu Gotouge', '1989-05-05', 'Koyoharu Gotouge is a Japanese manga artist, best known for creating the manga series Demon Slayer: Kimetsu no Yaiba.', 'Kodansha Manga Award For Demon Slayer: Kimetsu no Yaiba'),
-(11, 'Hikaru Kondo', '1985-03-12', 'Hikaru Kondo is a Japanese screenwriter, known for his work on the Demon Slayer: Kimetsu no Yaiba series.', 'Tokyo Anime Award for Best Screenplay For Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+(10, 'Koyoharu Gotouge', '1989-05-05', 'Koyoharu Gotouge is a Japanese manga artist, best known for creating the manga series Demon Slayer: Kimetsu no Yaiba.'),
+(11, 'Hikaru Kondo', '1985-03-12', 'Hikaru Kondo is a Japanese screenwriter, known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
 -- Producers of Kimetsu no Yaiba
-(12, 'Akifumi Fujio', '1975-09-20', 'Akifumi Fujio is a Japanese film producer, known for his work on the Demon Slayer: Kimetsu no Yaiba series.', 'Tokyo Anime Award for Best Film For Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
-(13, 'Yuma Takahashi', '1980-11-30', 'Yuma Takahashi is a Japanese film producer, known for his work on the Demon Slayer: Kimetsu no Yaiba series.', 'Tokyo Anime Award for Best Film For Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
-(14, 'Masanori Miyake', '1978-04-15', 'Masanori Miyake is a Japanese film producer, known for his work on the Demon Slayer: Kimetsu no Yaiba series.', 'Tokyo Anime Award for Best Film For Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+(12, 'Akifumi Fujio', '1975-09-20', 'Akifumi Fujio is a Japanese film producer, known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
+(13, 'Yuma Takahashi', '1980-11-30', 'Yuma Takahashi is a Japanese film producer, known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
+(14, 'Masanori Miyake', '1978-04-15', 'Masanori Miyake is a Japanese film producer, known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
 -- Actors related to Kimetsu no Yaiba
-(15, 'Zack Aguillar', '1990-01-10', 'Zack Aguilar is an American voice actor, known for his work on the English dub of the Demon Slayer: Kimetsu no Yaiba series.', 'Behind the Voice Actors Award for Best Male Vocal Performance in an Anime Television Series/OVA For Demon Slayer: Kimetsu no Yaiba'),
-(16, 'Natsuki Hanae', '1991-06-26', 'Natsuki Hanae is a Japanese voice actor, known for his work on the Demon Slayer: Kimetsu no Yaiba series.', 'Tokyo Anime Award for Best Voice Actor For Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+(15, 'Zack Aguillar', '1990-01-10', 'Zack Aguilar is an American voice actor, known for his work on the English dub of the Demon Slayer: Kimetsu no Yaiba series.'),
+(16, 'Natsuki Hanae', '1991-06-26', 'Natsuki Hanae is a Japanese voice actor, known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
 
 -- Persons related to Train to Busan
 -- Writer of Train to Busan
-(17, 'Park Joo-suk', '1975-10-15', 'Park Joo-suk is a South Korean screenwriter, known for his work on the Train to Busan series.', 'Blue Dragon Film Award for Best Screenplay For Train to Busan'),
+(17, 'Park Joo-suk', '1975-10-15', 'Park Joo-suk is a South Korean screenwriter, known for his work on the Train to Busan series.'),
 -- Producers of Train to Busan
-(18, 'Lee Dong-ha', '1970-05-20', 'Lee Dong-ha is a South Korean film producer, known for his work on the Train to Busan series.', 'Blue Dragon Film Award for Best Film For Train to Busan'),
-(19, 'Kim Woo-taek', '1972-08-30', 'Kim Woo-taek is a South Korean film producer, known for his work on the Train to Busan series.', 'Blue Dragon Film Award for Best Film For Train to Busan'),
-(20, 'Yeon-ho Kim', '1978-12-05', 'Yeon-ho Kim is a South Korean film producer, known for his work on the Train to Busan series.', 'Blue Dragon Film Award for Best Film For Train to Busan'),
+(18, 'Lee Dong-ha', '1970-05-20', 'Lee Dong-ha is a South Korean film producer, known for his work on the Train to Busan series.'),
+(19, 'Kim Woo-taek', '1972-08-30', 'Kim Woo-taek is a South Korean film producer, known for his work on the Train to Busan series.'),
+(20, 'Yeon-ho Kim', '1978-12-05', 'Yeon-ho Kim is a South Korean film producer, known for his work on the Train to Busan series.'),
 -- Actors related to Train to Busan
-(21, 'Gong Yoo', '1979-07-10', 'Gong Ji-cheol, known professionally as Gong Yoo, is a South Korean actor, known for his work in both television and film.', 'Baeksang Arts Award for Best Actor For Train to Busan'),
-(22, 'Ma Dong-seok', '1971-03-01', 'Ma Dong-seok, also known as Don Lee, is a South Korean actor, known for his work in both television and film.', 'Blue Dragon Film Award for Best Supporting Actor For Train to Busan');
+(21, 'Gong Yoo', '1979-07-10', 'Gong Ji-cheol, known professionally as Gong Yoo, is a South Korean actor, known for his work in both television and film.'),
+(22, 'Ma Dong-seok', '1971-03-01', 'Ma Dong-seok, also known as Don Lee, is a South Korean actor, known for his work in both television and film.');
+
+INSERT INTO award (person_id, title, year, role, movie_name) VALUES
+-- Steven Spielberg
+(1, 'Academy Award for Best Director', 1999, 'director', 'Saving Private Ryan'),
+(1, 'Golden Globe Award for Best Director', 1999, 'director', 'Saving Private Ryan'),
+(1, 'BAFTA Award for Best Direction', 1999, 'director', 'Saving Private Ryan'),
+-- Haruo Sotozaki
+(2, 'Tokyo Anime Award for Best Director', 2021, 'director', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+-- Yeon Sang-ho
+(3, 'Blue Dragon Film Award for Best Director', 2016, 'director', 'Train to Busan'),
+-- Robert Rodat
+(4, 'Academy Award for Best Original Screenplay', 1999, 'writer', 'Saving Private Ryan'),
+(4, 'Writers Guild of America Award for Best Original Screenplay', 1999, 'writer', 'Saving Private Ryan'),
+-- Ian Bryce
+(5, 'BAFTA Award for Best Film', 1999, 'producer', 'Saving Private Ryan'),
+-- Mark Gordon
+(6, 'Academy Award for Best Picture', 1999, 'producer', 'Saving Private Ryan'),
+-- Gary Levinsohn
+(7, 'Academy Award for Best Picture', 1999, 'producer', 'Saving Private Ryan'),
+-- Matt Damon
+(8, 'Academy Award for Best Original Screenplay', 1998, 'writer', 'Good Will Hunting'),
+(8, 'Golden Globe Award for Best Actor – Motion Picture Drama', 2016, 'actor', 'The Martian'),
+-- Tom Hanks
+(9, 'Academy Award for Best Actor', 1995, 'actor', 'Forrest Gump'),
+(9, 'Golden Globe Award for Best Actor – Motion Picture Drama', 1995, 'actor', 'Forrest Gump'),
+-- Koyoharu Gotouge
+(10, 'Kodansha Manga Award', 2020, 'writer', 'Demon Slayer: Kimetsu no Yaiba'),
+-- Hikaru Kondo
+(11, 'Tokyo Anime Award for Best Screenplay', 2021, 'writer', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+-- Akifumi Fujio
+(12, 'Tokyo Anime Award for Best Film', 2021, 'producer', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+-- Yuma Takahashi
+(13, 'Tokyo Anime Award for Best Film', 2021, 'producer', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+-- Masanori Miyake
+(14, 'Tokyo Anime Award for Best Film', 2021, 'producer', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+-- Zack Aguillar
+(15, 'Behind the Voice Actors Award for Best Male Vocal Performance', 2021, 'actor', 'Demon Slayer: Kimetsu no Yaiba'),
+-- Natsuki Hanae
+(16, 'Tokyo Anime Award for Best Voice Actor', 2021, 'actor', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+-- Park Joo-suk
+(17, 'Blue Dragon Film Award for Best Screenplay', 2016, 'writer', 'Train to Busan'),
+-- Lee Dong-ha
+(18, 'Blue Dragon Film Award for Best Film', 2016, 'producer', 'Train to Busan'),
+-- Kim Woo-taek
+(19, 'Blue Dragon Film Award for Best Film', 2016, 'producer', 'Train to Busan'),
+-- Yeon-ho Kim
+(20, 'Blue Dragon Film Award for Best Film', 2016, 'producer', 'Train to Busan'),
+-- Gong Yoo
+(21, 'Baeksang Arts Award for Best Actor', 2016, 'actor', 'Train to Busan'),
+-- Ma Dong-seok
+(22, 'Blue Dragon Film Award for Best Supporting Actor', 2016, 'actor', 'Train to Busan');
 
 INSERT INTO movie_director (movie_id, person_id) VALUES
 (1, 1),

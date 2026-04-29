@@ -116,7 +116,7 @@ public class TicketRepository {
         return Boolean.TRUE.equals(jdbcTemplate.queryForObject(query, Boolean.class, ticket_id, screeningId, numTickets));
     }
 
-    public void decrementNumberOfTickets(Integer ticketId, Integer screeningId, int numTickets){
+    public int decrementNumberOfTickets(Integer ticketId, Integer screeningId, int numTickets){
         String query = """
                 update ticket
                 set num_tickets = num_tickets - ?
@@ -124,7 +124,7 @@ public class TicketRepository {
                 and screening_id = ?
                 and num_tickets >= ?;
         """;
-        jdbcTemplate.update(query, numTickets, ticketId, screeningId, numTickets);
+        return jdbcTemplate.update(query, numTickets, ticketId, screeningId, numTickets);
     }
 
     public void bookTicketsGuest(int screeningId, int numTickets) {
