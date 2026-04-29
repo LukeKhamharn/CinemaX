@@ -105,26 +105,34 @@ public class TicketRepository {
         return result;
     }
 
-    public boolean areTicketsInStock(Integer ticket_id, Integer screeningId, int numTickets){
+    public boolean areTicketsInStock(Integer ticketId, Integer screeningId, int numTickets) {
         String query = """
-                select case
-                    when (select num_tickets from ticket where ticket_id = ? and screening_id = ?) >= ? then true
-                    else false
-                end;
+                SELECT CASE
+                    WHEN (
+                        t.occupancy - COALESCE((
+                            SELECT SUM(ts.purchase_quantity)
+                            FROM ticket_sale ts
+                            WHERE ts.ticket_id = ?
+                        ), 0)
+                    ) >= ? THEN true
+                    ELSE false
+                END
+                FROM ticket tk
+                JOIN screening s ON s.screening_id = tk.screening_id
+                JOIN theater t ON t.theater_id = s.theater_id
+                WHERE tk.ticket_id = ?
                 """;
-        // Query may return null so you say is Boolean.TRUE = query result? and if it's null then return false since true != null
-        return Boolean.TRUE.equals(jdbcTemplate.queryForObject(query, Boolean.class, ticket_id, screeningId, numTickets));
+        return Boolean.TRUE.equals(jdbcTemplate.queryForObject(query, Boolean.class, ticketId, numTickets, ticketId));
     }
 
-    public int decrementNumberOfTickets(Integer ticketId, Integer screeningId, int numTickets){
+    public int decrementNumberOfTickets(Integer ticketId, Integer screeningId, int numTickets) {
         String query = """
-                update ticket
-                set num_tickets = num_tickets - ?
-                where ticket_id = ?
-                and screening_id = ?
-                and num_tickets >= ?;
-        """;
-        return jdbcTemplate.update(query, numTickets, ticketId, screeningId, numTickets);
+                UPDATE ticket
+                SET num_tickets = num_tickets - ?
+                WHERE ticket_id = ?
+                AND screening_id = ?
+                """;
+        return jdbcTemplate.update(query, numTickets, ticketId, screeningId);
     }
 
     public void bookTicketsGuest(int screeningId, int numTickets) {

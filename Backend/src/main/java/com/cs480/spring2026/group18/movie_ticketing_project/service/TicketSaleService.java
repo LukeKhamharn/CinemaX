@@ -42,11 +42,7 @@ public class TicketSaleService {
         }
 
         ticketSaleRepository.bookTickets(screeningId, ticketId, clientEmail, cardNumber, purchaseQuantity);
-
-        int rowsAffected = ticketRepository.decrementNumberOfTickets(ticketId, screeningId, purchaseQuantity);
-        if (rowsAffected == 0) {
-            throw new IllegalArgumentException("Not enough tickets in stock");
-        }
+        ticketRepository.decrementNumberOfTickets(ticketId, screeningId, purchaseQuantity);
 
         // Award 1 free ticket per 10 tickets purchased (reward program members only)
         int newTotal = clientRepository.getTotalTicketsPurchased(clientEmail);
@@ -64,10 +60,7 @@ public class TicketSaleService {
         }
         String email = guestProperties.getEmail();
         ticketSaleRepository.bookTickets(screeningId, ticketId, email, null, purchaseQuantity);
-        int rowsAffected = ticketRepository.decrementNumberOfTickets(ticketId, screeningId, purchaseQuantity);
-        if (rowsAffected == 0) {
-            throw new IllegalArgumentException("Not enough tickets in stock");
-        }
+        ticketRepository.decrementNumberOfTickets(ticketId, screeningId, purchaseQuantity);
     }
 
     public List<PurchasedTicketDto> getPurchasedTickets(String clientEmail) {
