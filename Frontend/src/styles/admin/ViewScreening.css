@@ -3,3 +3,57 @@
     padding: 1rem;
     border-radius: 1rem;
 }
+
+.analytics-btn {
+    align-self: flex-start;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.analytics-btn:hover {
+    background: #a93226;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    background: #1a1a1a;
+    border-radius: 1rem;
+    padding: 2rem;
+    min-width: 320px;
+    max-width: 480px;
+    width: 90%;
+    color: white;
+}
+
+.modal h2 {
+    margin-bottom: 0.75rem;
+}
+
+.analytics-stats {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.4rem;
+}

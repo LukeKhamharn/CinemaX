@@ -19,4 +19,5 @@ public class AnalyticsService {
     public List<RevenueRowDto> revenueByTheater() { return analyticsRepository.revenueByTheater(); }
     public List<RevenueRowDto> revenueByDate() { return analyticsRepository.revenueByDate(); }
     public List<OccupancyRowDto> occupancyPerScreening() { return analyticsRepository.occupancyPerScreening(); }
+    public OccupancyRowDto screeningAnalytics(int screeningId) { return analyticsRepository.screeningAnalytics(screeningId); }
 }

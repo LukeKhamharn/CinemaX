@@ -69,6 +69,34 @@ public class AnalyticsRepository {
                 rs.getDouble("revenue")));
     }
 
+    public OccupancyRowDto screeningAnalytics(int screeningId) {
+        String sql = """
+                SELECT s.screening_id,
+                       m.title AS movie_title,
+                       s.date,
+                       s.time,
+                       s.theater_id,
+                       t.occupancy AS capacity,
+                       COALESCE(SUM(t.occupancy - tk.num_tickets), 0) AS tickets_sold,
+                       ROUND(100.0 * COALESCE(SUM(t.occupancy - tk.num_tickets), 0) / t.occupancy, 1) AS occupancy_rate
+                FROM screening s
+                JOIN movie m ON m.movie_id = s.movie_id
+                JOIN theater t ON t.theater_id = s.theater_id
+                LEFT JOIN ticket tk ON tk.screening_id = s.screening_id
+                WHERE s.screening_id = ?
+                GROUP BY s.screening_id, m.title, s.date, s.time, s.theater_id, t.occupancy
+                """;
+        return jdbcTemplate.queryForObject(sql, (rs, rowNum) -> new OccupancyRowDto(
+                rs.getInt("screening_id"),
+                rs.getString("movie_title"),
+                rs.getObject("date", LocalDate.class),
+                rs.getObject("time", LocalTime.class),
+                rs.getInt("theater_id"),
+                rs.getInt("capacity"),
+                rs.getInt("tickets_sold"),
+                rs.getDouble("occupancy_rate")), screeningId);
+    }
+
     public List<OccupancyRowDto> occupancyPerScreening() {
         String sql = """
                 SELECT s.screening_id,
