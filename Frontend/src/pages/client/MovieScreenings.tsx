@@ -2,8 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import ClientMenuBar from "../../components/client/ClientMenuBar";
 import AuthButtons from "../../components/AuthButtons";
+import MovieImage from "../../components/movie_images/MovieImage";
 import type { Movie } from "../../types/movie";
-import type { ScreeningOption } from "../../types/searchResult";
+import type { MovieSearchResult, ScreeningOption } from "../../types/searchResult";
 import { convertMinutesToHours, convertTo12HourFormat, convertToMMDDYYYY } from "../../utils/time";
 
 import "../../styles/components/ListComponent.css";
@@ -23,6 +24,7 @@ export default function MovieScreeningPage() {
   }, [movieId]);
 
   const [movie, setMovie] = useState<Movie | null>(null);
+  const [movieDetails, setMovieDetails] = useState<MovieSearchResult | null>(null);
   const [screenings, setScreenings] = useState<ScreeningOption[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -60,9 +62,18 @@ export default function MovieScreeningPage() {
       const allMovies: Movie[] = await moviesRes.json();
       const found = allMovies.find((m) => m.movieId === parsedMovieId) || null;
       setMovie(found);
+      setMovieDetails(null);
 
       const screeningsData: ScreeningOption[] = await screeningsRes.json();
       setScreenings(screeningsData);
+
+      if (found) {
+        const detailsRes = await fetch(`${url}/api/screening/movie/${parsedMovieId}/details`);
+        if (detailsRes.ok) {
+          const detailsData: MovieSearchResult = await detailsRes.json();
+          setMovieDetails(detailsData);
+        }
+      }
 
       setSelectedScreening((prev) => {
         if (!prev) return null;
@@ -98,6 +109,16 @@ export default function MovieScreeningPage() {
     if (!selectedScreening) return 0;
     return numTickets * selectedScreening.pricePerTicket;
   }, [numTickets, selectedScreening]);
+
+  const hasMovieCredits = Boolean(
+    movieDetails &&
+    (
+      movieDetails.actors?.length ||
+      movieDetails.producers?.length ||
+      movieDetails.writers?.length ||
+      movieDetails.directors?.length
+    )
+  );
 
   async function handleConfirmPurchase() {
     if (!selectedScreening) return;
@@ -188,6 +209,7 @@ export default function MovieScreeningPage() {
               {movie ? (
                 <div className="list-container flex-vertical">
                   <div className="list-card flex-vertical selected" style={{ cursor: "default" }}>
+                    <MovieImage movieId={movie.movieId} title={movie.title} className="movie-screenings-poster" />
                     <h1>{movie.title}</h1>
                     <div className="list-details flex-horizontal">
                       <p>Release date: {convertToMMDDYYYY(movie.releaseDate)},</p>
@@ -206,6 +228,41 @@ export default function MovieScreeningPage() {
                       </p>
                     </div>
                   </div>
+
+                  {movieDetails && hasMovieCredits && (
+                    <section className="movie-credits-card">
+                      <h3>Cast & Crew</h3>
+                      {movieDetails.actors?.length > 0 && (
+                        <div className="movie-credit-row">
+                          <span>Actors</span>
+                          <p>
+                            {movieDetails.actors
+                              .slice(0, 5)
+                              .map((actor) => `${actor.personName} as ${actor.characterName}`)
+                              .join(", ")}
+                          </p>
+                        </div>
+                      )}
+                      {movieDetails.producers?.length > 0 && (
+                        <div className="movie-credit-row">
+                          <span>Producers</span>
+                          <p>{movieDetails.producers.slice(0, 4).map((producer) => producer.personName).join(", ")}</p>
+                        </div>
+                      )}
+                      {movieDetails.writers?.length > 0 && (
+                        <div className="movie-credit-row">
+                          <span>Writers</span>
+                          <p>{movieDetails.writers.slice(0, 4).map((writer) => writer.personName).join(", ")}</p>
+                        </div>
+                      )}
+                      {movieDetails.directors?.length > 0 && (
+                        <div className="movie-credit-row">
+                          <span>Directors</span>
+                          <p>{movieDetails.directors.slice(0, 4).map((director) => director.personName).join(", ")}</p>
+                        </div>
+                      )}
+                    </section>
+                  )}
                 </div>
               ) : (
                 <p className="screenings-message">Movie not found.</p>

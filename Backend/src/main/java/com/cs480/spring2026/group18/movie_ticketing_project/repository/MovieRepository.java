@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class MovieRepository {
@@ -29,6 +30,19 @@ public class MovieRepository {
                 rs.getInt("length_minutes"),
                 rs.getInt("original_language_id")
         ));
+    }
+
+    public Optional<MovieDto> getMovieById(Integer movieId) {
+        String query = "select * from movie where movie_id = ?";
+        List<MovieDto> movies = jdbcTemplate.query(query, (rs, rowNum) -> new MovieDto(
+                rs.getInt("movie_id"),
+                rs.getString("title"),
+                rs.getBoolean("major_studio"),
+                rs.getDate("release_date").toLocalDate(),
+                rs.getInt("length_minutes"),
+                rs.getInt("original_language_id")
+        ), movieId);
+        return movies.stream().findFirst();
     }
 
     public List<MovieDto> getMoviesWithTitleOrDateOrTime(String title, LocalDate date, LocalTime time){

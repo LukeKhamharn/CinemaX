@@ -60,5 +60,14 @@ public class ScreeningController {
     public List<ScreeningTheaterTicketsDto> getScreeningsByMovieId(@PathVariable int movieId) {
         return screeningService.getScreeningsByMovieId(movieId);
     }
+
+    @GetMapping("/movie/{movieId}/details")
+    public ResponseEntity<MovieSearchResultDto> getMovieDetailsById(@PathVariable int movieId) {
+        try {
+            return ResponseEntity.ok(screeningService.getMovieDetailsById(movieId));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
 

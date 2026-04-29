@@ -3,6 +3,108 @@
     color: white;
 }
 
+.reward-card {
+    margin-top: 1.5rem;
+    max-width: 720px;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    border: 1px solid #333;
+    border-radius: 1rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.reward-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.reward-card h2 {
+    color: #d4af37;
+    font-size: 1.2rem;
+    margin: 0 0 0.35rem;
+}
+
+.reward-card p {
+    color: #d0d0d0;
+    margin: 0;
+}
+
+.free-ticket-count {
+    min-width: 110px;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 0.75rem;
+    background: rgba(212, 175, 55, 0.08);
+    text-align: center;
+}
+
+.free-ticket-count strong {
+    display: block;
+    color: #d4af37;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.free-ticket-count span {
+    color: #d0d0d0;
+    font-size: 0.85rem;
+}
+
+.reward-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.reward-stats div {
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background: #0f0f0f;
+    border: 1px solid #333;
+}
+
+.reward-stats span,
+.reward-progress-label {
+    color: #9a9a9a;
+    font-size: 0.85rem;
+}
+
+.reward-stats strong {
+    display: block;
+    color: #ffffff;
+    font-size: 1.15rem;
+    margin-top: 0.25rem;
+}
+
+.reward-progress {
+    margin-top: 1rem;
+}
+
+.reward-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.reward-progress-track {
+    height: 0.75rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #0f0f0f;
+    border: 1px solid #333;
+}
+
+.reward-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(to right, #b8962e, #d4af37);
+    transition: width 0.25s ease;
+}
+
 .bought-tickets-section {
     margin-top: 2rem;
 }
@@ -48,4 +150,18 @@
 
 .bought-ticket-empty {
     color: #9a9a9a;
+}
+
+@media (max-width: 640px) {
+    .reward-card-header {
+        flex-direction: column;
+    }
+
+    .free-ticket-count {
+        width: 100%;
+    }
+
+    .reward-stats {
+        grid-template-columns: 1fr;
+    }
 }

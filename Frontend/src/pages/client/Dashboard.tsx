@@ -35,6 +35,9 @@ export default function ClientDashboardPage() {
     const [reward, setReward] = useState<RewardStatus | null>(null);
     const [tickets, setTickets] = useState<PurchasedTicket[]>([]);
     const [ticketsError, setTicketsError] = useState('');
+    const ticketsTowardNextReward = reward ? reward.ticketsPurchased % 10 : 0;
+    const ticketsUntilNextReward = 10 - ticketsTowardNextReward;
+    const rewardProgressPercent = (ticketsTowardNextReward / 10) * 100;
 
     useEffect(() => {
         fetch(`${url}/api/client/reward-status`, {
@@ -62,20 +65,41 @@ export default function ClientDashboardPage() {
                 <p>Use the menu above to manage your account and book tickets.</p>
 
                 {reward && reward.inRewardProgram && (
-                    <div style={{
-                        marginTop: '1.5rem',
-                        padding: '1.25rem',
-                        borderRadius: '0.75rem',
-                        background: 'hsl(214, 100%, 97%)',
-                        border: '1px solid hsl(214, 100%, 85%)',
-                        maxWidth: '400px'
-                    }}>
-                        <h2 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Reward Program</h2>
-                        <p>Tickets purchased: <strong>{reward.ticketsPurchased}</strong></p>
-                        <p>Free tickets available: <strong>{reward.freeTickets}</strong></p>
-                        <p style={{ fontSize: '0.85rem', color: '#555', marginTop: '0.5rem' }}>
-                            Earn 1 free ticket for every 10 tickets purchased.
-                        </p>
+                    <div className="reward-card">
+                        <div className="reward-card-header">
+                            <div>
+                                <h2>Reward Program</h2>
+                                <p>Earn 1 free ticket for every 10 tickets purchased.</p>
+                            </div>
+                            <div className="free-ticket-count">
+                                <strong>{reward.freeTickets}</strong>
+                                <span>free {reward.freeTickets === 1 ? 'ticket' : 'tickets'}</span>
+                            </div>
+                        </div>
+
+                        <div className="reward-stats">
+                            <div>
+                                <span>Tickets purchased</span>
+                                <strong>{reward.ticketsPurchased}</strong>
+                            </div>
+                            <div>
+                                <span>Next reward</span>
+                                <strong>{ticketsUntilNextReward} more</strong>
+                            </div>
+                        </div>
+
+                        <div className="reward-progress">
+                            <div className="reward-progress-label">
+                                <span>{ticketsTowardNextReward} of 10 tickets</span>
+                                <span>{Math.round(rewardProgressPercent)}%</span>
+                            </div>
+                            <div className="reward-progress-track" aria-label="Reward progress">
+                                <div
+                                    className="reward-progress-fill"
+                                    style={{ width: `${rewardProgressPercent}%` }}
+                                />
+                            </div>
+                        </div>
                     </div>
                 )}
 

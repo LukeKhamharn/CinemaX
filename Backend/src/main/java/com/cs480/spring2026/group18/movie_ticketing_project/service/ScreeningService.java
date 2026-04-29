@@ -127,4 +127,25 @@ public class ScreeningService {
         return screeningRepository.searchScreeningsByMovieId(movieId);
     }
 
+    public MovieSearchResultDto getMovieDetailsById(int movieId) {
+        MovieDto movieDto = movieRepository.getMovieById(movieId)
+                .orElseThrow(() -> new IllegalArgumentException("Movie not found."));
+
+        MovieSearchResultDto movieSearchResultDto = new MovieSearchResultDto();
+        movieSearchResultDto.setMovieId(movieDto.getMovieId());
+        movieSearchResultDto.setTitle(movieDto.getTitle());
+        movieSearchResultDto.setMajorStudio(movieDto.isMajorStudio());
+        movieSearchResultDto.setReleaseDate(movieDto.getReleaseDate());
+        movieSearchResultDto.setLengthMinutes(movieDto.getLengthMinutes());
+        movieSearchResultDto.setOriginalLanguageId(movieDto.getOriginalLanguageId());
+        movieSearchResultDto.setOriginalLanguage(movieRepository.getMovieOriginalLanguageName(movieId));
+        movieSearchResultDto.setAvailableLanguages(movieRepository.getMovieLanguageNames(movieId));
+        movieSearchResultDto.setDirectors(movieDirectorRepository.getMovieDirectorByMovieId(movieId));
+        movieSearchResultDto.setProducers(movieProducerRepository.getMovieProducerByMovieId(movieId));
+        movieSearchResultDto.setWriters(movieWriterRepository.getMovieWriterByMovieId(movieId));
+        movieSearchResultDto.setActors(movieActorRepository.getMovieActorByMovieId(movieId));
+        movieSearchResultDto.setScreenings(screeningRepository.searchScreeningsByMovieId(movieId));
+        return movieSearchResultDto;
+    }
+
 }

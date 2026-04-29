@@ -51,6 +51,53 @@
     margin-bottom: 1rem;
 }
 
+.movie-screenings-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 1px solid #333;
+    background: #0f0f0f;
+    margin-bottom: 1rem;
+}
+
+.movie-credits-card {
+    margin-top: 1rem;
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    border: 1px solid #333;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.movie-credits-card h3 {
+    color: #d4af37;
+    margin: 0 0 0.75rem;
+}
+
+.movie-credit-row {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.movie-credit-row:last-child {
+    margin-bottom: 0;
+}
+
+.movie-credit-row span {
+    color: #9a9a9a;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.movie-credit-row p {
+    color: #d0d0d0;
+    line-height: 1.45;
+    margin: 0;
+}
+
 .screening-time-list {
     display: flex;
     flex-direction: column;
