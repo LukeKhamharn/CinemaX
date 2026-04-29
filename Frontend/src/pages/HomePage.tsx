@@ -74,7 +74,7 @@ export default function HomePage() {
               <div
                 className="movie-poster-card"
                 key={movie.movieId}
-                onClick={() => navigate(`/client/book/${movie.movieId}`)}
+                onClick={() => navigate(hasToken ? `/client/book/${movie.movieId}` : `/book/${movie.movieId}`)}
               >
                 <div className="movie-poster-placeholder">
                   <span>{movie.title}</span>

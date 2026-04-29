@@ -22,6 +22,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/register" element={<ClientRegistrationPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/book/:movieId" element={<MovieScreeningPage />} />
 
         <Route
           path="/client"
