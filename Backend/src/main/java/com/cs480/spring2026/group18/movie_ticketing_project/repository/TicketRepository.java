@@ -124,7 +124,7 @@ public class TicketRepository {
                 and screening_id = ?
                 and num_tickets >= ?;
         """;
-        jdbcTemplate.update(query, numTickets, screeningId, ticketId,  numTickets);
+        jdbcTemplate.update(query, numTickets, ticketId, screeningId, numTickets);
     }
 
     public void bookTicketsGuest(int screeningId, int numTickets) {
