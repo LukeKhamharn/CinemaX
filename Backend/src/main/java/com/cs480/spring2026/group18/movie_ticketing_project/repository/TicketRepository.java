@@ -21,7 +21,7 @@ public class TicketRepository {
     }
 
     public Integer getTicketIdByScreening(Integer screeningId) {
-        String query = "select ticket_id from ticket where screening_id = ?";
+        String query = "select ticket_id from ticket where screening_id = ? order by price desc limit 1";
         return jdbcTemplate.queryForObject(query, Integer.class, screeningId);
     }
 
