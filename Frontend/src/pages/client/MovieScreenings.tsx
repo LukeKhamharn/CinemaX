@@ -136,6 +136,7 @@ export default function MovieScreeningPage() {
           screeningId: selectedScreening.screeningId,
           cardNumber: selectedCard?.cardNumber,
           purchaseQuantity: numTickets,
+          useRewardTicket: false,
         }),
       });
 
@@ -259,11 +260,17 @@ export default function MovieScreeningPage() {
                     </div>
                     <div className="purchase-row">
                       <span className="purchase-label">Payment Method:</span>
-                      <select>
+                      <select
+                        value={selectedCard?.cardNumber ?? ''}
+                        onChange={e => {
+                          const card = paymentMethods.find(c => c.cardNumber === e.target.value) ?? null;
+                          setSelectedCard(card);
+                        }}
+                      >
                         {paymentMethods.length === 0 && <option value="">No saved cards</option>}
                         {paymentMethods.map((card, index) => (
                           <option key={index} value={card.cardNumber}>
-                            {card.cardNumber}
+                            {card.paymentType.toUpperCase()} ending in {card.cardNumber.slice(-4)}
                           </option>
                         ))}
                       </select>

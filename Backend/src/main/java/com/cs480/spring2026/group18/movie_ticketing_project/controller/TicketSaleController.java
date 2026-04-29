@@ -32,7 +32,7 @@ public class TicketSaleController {
                     authentication.getName(),
                     request.getCardNumber(),
                     request.getPurchaseQuantity(),
-                    request.isUseRewardTicket());
+                    request.getUseRewardTicket());
             return ResponseEntity.ok("Booking confirmed!");
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());

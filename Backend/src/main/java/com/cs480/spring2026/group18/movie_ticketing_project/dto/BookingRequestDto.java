@@ -13,5 +13,5 @@ public class BookingRequestDto {
     private Integer screeningId;
     private String cardNumber;
     private int purchaseQuantity;
-    private boolean useRewardTicket;
+    private Boolean useRewardTicket;
 }

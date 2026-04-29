@@ -29,12 +29,12 @@ public class TicketSaleService {
     }
 
     @Transactional
-    public void bookTicket(Integer ticketId, Integer screeningId, String clientEmail, String cardNumber, int purchaseQuantity, boolean useRewardTicket) {
+    public void bookTicket(Integer ticketId, Integer screeningId, String clientEmail, String cardNumber, int purchaseQuantity, Boolean useRewardTicket) {
         if (!ticketRepository.areTicketsInStock(ticketId, screeningId, purchaseQuantity)) {
             throw new IllegalArgumentException("Not enough tickets in stock");
         }
 
-        if (useRewardTicket) {
+        if (Boolean.TRUE.equals(useRewardTicket)) {
             if (clientRepository.getFreeTickets(clientEmail) <= 0) {
                 throw new IllegalArgumentException("No free reward tickets available.");
             }
