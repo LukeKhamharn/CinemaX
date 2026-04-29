@@ -57,6 +57,9 @@ public class ScreeningService {
         if (screeningEnd.isAfter(CLOSING_TIME)) {
             throw new IllegalArgumentException("Screening would end after closing time (11:00 PM).");
         }
+        if (screeningRepository.hasOverlappingScreening(screeningDto.getTheaterId(), screeningDto.getDate(), screeningTime, movieLength)) {
+            throw new IllegalArgumentException("This screening overlaps with an existing screening in the same theater.");
+        }
         screeningRepository.addScreening(screeningDto);
         Integer screening_id = screeningRepository.getScreeningIdByMovieIdAndTheaterIdAndDateAndTime(screeningDto.getMovieId(), screeningDto.getTheaterId(), screeningDto.getDate(), screeningDto.getTime());
         ticketRepository.addTicket(screening_id);

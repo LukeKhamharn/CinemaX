@@ -20,6 +20,20 @@ public class ScreeningRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    public boolean hasOverlappingScreening(int theaterId, LocalDate date, LocalTime newTime, int newLengthMinutes) {
+        String query = """
+                SELECT COUNT(*) FROM screening s
+                JOIN movie m ON s.movie_id = m.movie_id
+                WHERE s.theater_id = ?
+                AND s.date = ?
+                AND ? < s.time + (INTERVAL '1 minute' * (m.length_minutes + 15))
+                AND ? + (INTERVAL '1 minute' * ?) > s.time
+                """;
+        Integer count = jdbcTemplate.queryForObject(query, Integer.class,
+                theaterId, date, newTime, newTime, newLengthMinutes);
+        return count != null && count > 0;
+    }
+
     public void addScreening(ScreeningDto screeningDto) {
         String query = "insert into screening (theater_id, movie_id, date, time) values (?, ?, ?, ?)";
         this.jdbcTemplate.update(query, screeningDto.getTheaterId(), screeningDto.getMovieId(), screeningDto.getDate(), screeningDto.getTime());

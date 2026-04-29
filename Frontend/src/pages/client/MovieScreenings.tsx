@@ -110,7 +110,13 @@ export default function MovieScreeningPage() {
       return;
     }
 
-    if (selectedCard == null){
+    if (!isLoggedIn && numTickets > maxTickets) {
+      setPurchaseState("error");
+      setPurchaseMessage(`Not enough seats available. Only ${maxTickets} left.`);
+      return;
+    }
+
+    if (isLoggedIn && selectedCard == null) {
       setPurchaseState("error");
       setPurchaseMessage("Please select a payment method.");
       return;
@@ -126,18 +132,21 @@ export default function MovieScreeningPage() {
     setPurchaseMessage("");
 
     try {
-      const res = await fetch(`${url}/api/ticket-sale/${isLoggedIn ? "book" : "guest-book"}`, {
+      const endpoint = isLoggedIn
+        ? `${url}/api/ticket-sale/book`
+        : `${url}/api/ticket-sale/guest-book?screeningId=${selectedScreening.screeningId}&purchaseQuantity=${numTickets}`;
+
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(isLoggedIn ? { "Content-Type": "application/json", Authorization: `Bearer ${token}` } : {}),
         },
-        body: JSON.stringify({
+        body: isLoggedIn ? JSON.stringify({
           screeningId: selectedScreening.screeningId,
           cardNumber: selectedCard?.cardNumber,
           purchaseQuantity: numTickets,
           useRewardTicket: false,
-        }),
+        }) : undefined,
       });
 
       if (!res.ok) {
@@ -258,23 +267,30 @@ export default function MovieScreeningPage() {
                         Theater {selectedScreening.theaterId}
                       </span>
                     </div>
-                    <div className="purchase-row">
-                      <span className="purchase-label">Payment Method:</span>
-                      <select
-                        value={selectedCard?.cardNumber ?? ''}
-                        onChange={e => {
-                          const card = paymentMethods.find(c => c.cardNumber === e.target.value) ?? null;
-                          setSelectedCard(card);
-                        }}
-                      >
-                        {paymentMethods.length === 0 && <option value="">No saved cards</option>}
-                        {paymentMethods.map((card, index) => (
-                          <option key={index} value={card.cardNumber}>
-                            {card.paymentType.toUpperCase()} ending in {card.cardNumber.slice(-4)}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    {token ? (
+                      <div className="purchase-row">
+                        <span className="purchase-label">Payment Method:</span>
+                        <select
+                          value={selectedCard?.cardNumber ?? ''}
+                          onChange={e => {
+                            const card = paymentMethods.find(c => c.cardNumber === e.target.value) ?? null;
+                            setSelectedCard(card);
+                          }}
+                        >
+                          {paymentMethods.length === 0 && <option value="">No saved cards</option>}
+                          {paymentMethods.map((card, index) => (
+                            <option key={index} value={card.cardNumber}>
+                              {card.paymentType.toUpperCase()} ending in {card.cardNumber.slice(-4)}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : (
+                      <div className="purchase-row">
+                        <span className="purchase-label">Booking as</span>
+                        <span className="purchase-value">Guest (no account required)</span>
+                      </div>
+                    )}
                     <div className="purchase-row">
                       <span className="purchase-label">Ticket price</span>
                       <span className="purchase-value">${selectedScreening.pricePerTicket.toFixed(2)}</span>
