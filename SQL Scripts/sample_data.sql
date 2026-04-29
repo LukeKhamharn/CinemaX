@@ -48,7 +48,7 @@ INSERT INTO person (person_id, name, date_of_birth, biography) VALUES
 (14, 'Masanori Miyake', '1978-04-15', 'Masanori Miyake is a Japanese film producer, known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
 -- Actors related to Kimetsu no Yaiba
 (15, 'Zack Aguillar', '1990-01-10', 'Zack Aguilar is an American voice actor, known for his work on the English dub of the Demon Slayer: Kimetsu no Yaiba series.'),
-(16, 'Natsuki Hanae', '1991-06-26', 'Natsuki Hanae is a Japanese voice actor, known for his work on the Demon Slayer: Kimetsu no Yaiba series.'),
+(16, 'Johnny Yong Bosch', '1976-01-06', 'Johnny Yong Bosch is an American actor, musician, and voice actor known for roles in anime, video games, and live-action television, including English dub work for Demon Slayer: Kimetsu no Yaiba.'),
 
 -- Persons related to Train to Busan
 -- Writer of Train to Busan
@@ -97,8 +97,8 @@ INSERT INTO award (person_id, title, year, role, movie_name) VALUES
 (14, 'Tokyo Anime Award for Best Film', 2021, 'producer', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
 -- Zack Aguillar
 (15, 'Behind the Voice Actors Award for Best Male Vocal Performance', 2021, 'actor', 'Demon Slayer: Kimetsu no Yaiba'),
--- Natsuki Hanae
-(16, 'Tokyo Anime Award for Best Voice Actor', 2021, 'actor', 'Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train'),
+-- Johnny Yong Bosch
+(16, 'Behind the Voice Actors Award nomination', 2021, 'actor', 'Demon Slayer: Kimetsu no Yaiba'),
 -- Park Joo-suk
 (17, 'Blue Dragon Film Award for Best Screenplay', 2016, 'writer', 'Train to Busan'),
 -- Lee Dong-ha
@@ -139,6 +139,6 @@ INSERT INTO movie_actor (movie_id, person_id, character_name) VALUES
 (1,8, 'Private Ryan'),
 (1,9, 'Captain Miller'),
 (2,15, 'Tanjiro Kamado'),
-(2,16, 'Tanjiro Kamado'),
+(2,16, 'Giyu Tomioka'),
 (3,21, 'Seok-woo'),
 (3,22, 'Sang-hwa');

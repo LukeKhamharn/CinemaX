@@ -5,6 +5,7 @@ import type { Theater } from '../types/theater';
 import { convertMinutesToHours } from '../utils/time';
 import ClientMenuBar from '../components/client/ClientMenuBar';
 import AuthButtons from '../components/AuthButtons';
+import MovieImage from '../components/movie_images/MovieImage';
 import '../styles/HomePage.css';
 
 export default function HomePage() {
@@ -76,9 +77,7 @@ export default function HomePage() {
                 key={movie.movieId}
                 onClick={() => navigate(hasToken ? `/client/book/${movie.movieId}` : `/book/${movie.movieId}`)}
               >
-                <div className="movie-poster-placeholder">
-                  <span>{movie.title}</span>
-                </div>
+                <MovieImage movieId={movie.movieId} title={movie.title} className="home-movie-poster" />
 
                 <div className="movie-card-info">
                   <h3>{movie.title}</h3>
