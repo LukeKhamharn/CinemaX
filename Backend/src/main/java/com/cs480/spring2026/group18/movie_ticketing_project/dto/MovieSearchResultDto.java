@@ -9,8 +9,8 @@ import java.util.List;
 @Getter
 @Setter
 public class MovieSearchResultDto extends MovieDto{
-    private String originalLanguageName;
-    private List<String> availableLanguageNames;
+    private String originalLanguage;
+    private List<String> availableLanguages;
     private List<MovieCastDto> directors;
     private List<MovieCastDto> writers;
     private List<MovieCastDto> producers;
@@ -25,16 +25,16 @@ public class MovieSearchResultDto extends MovieDto{
             boolean majorStudio,
             LocalDate releaseDate,
             int lengthMinutes,
-            String originalLanguageName,
-            List<String> availableLanguageNames,
+            String originalLanguage,
+            List<String> availableLanguages,
             List<MovieCastDto> directors,
             List<MovieCastDto> writers,
             List<MovieCastDto> producers,
             List<MovieActorDto> actors,
             List<ScreeningTheaterTicketsDto> screenings) {
         super(movieId, title, majorStudio, releaseDate, lengthMinutes, null);
-        this.originalLanguageName = originalLanguageName;
-        this.availableLanguageNames = availableLanguageNames;
+        this.originalLanguage = originalLanguage;
+        this.availableLanguages = availableLanguages;
         this.directors = directors;
         this.writers = writers;
         this.producers = producers;

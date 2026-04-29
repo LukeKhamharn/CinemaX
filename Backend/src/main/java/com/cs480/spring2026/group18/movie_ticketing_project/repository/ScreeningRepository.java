@@ -76,7 +76,7 @@ public class ScreeningRepository {
                                        join ticket as t on ts.ticket_id = t.ticket_id
                               where t.screening_id = screening.screening_id)
                     , 0) as available_seats,
-                price as price_per_ticket
+                MAX(ticket.price) as price_per_ticket
             from screening
             join movie on screening.movie_id = movie.movie_id
             join theater on screening.theater_id = theater.theater_id
@@ -101,7 +101,7 @@ public class ScreeningRepository {
         }
 
         sql.append("""
-            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, price, theater.occupancy
+            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, theater.occupancy
             order by date, time;
             """);
         return jdbcTemplate.query(sql.toString(), (rs, rowNum) ->
@@ -136,13 +136,13 @@ public class ScreeningRepository {
                                        join ticket as t on ts.ticket_id = t.ticket_id
                               where t.screening_id = screening.screening_id)
                     , 0) as available_seats,
-                price as price_per_ticket
+                MAX(ticket.price) as price_per_ticket
             from screening
             join movie on screening.movie_id = movie.movie_id
             join theater on screening.theater_id = theater.theater_id
             join ticket on screening.screening_id = ticket.screening_id
             where movie.movie_id = ?
-            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, price, theater.occupancy
+            group by screening.screening_id, theater.theater_id, movie.movie_id, date, time, is_3d, has_fancy_sound, theater.occupancy
             order by date, time;
             """;
         return jdbcTemplate.query(query, (rs, rowNum) ->

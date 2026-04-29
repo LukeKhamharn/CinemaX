@@ -82,11 +82,11 @@ public class ScreeningService {
 
             // Get original language name and set it in MovieSearchResultDto
             String originalLanguageName = movieRepository.getMovieOriginalLanguageName(movie_id);
-            movieSearchResultDto.setOriginalLanguageName(originalLanguageName);
+            movieSearchResultDto.setOriginalLanguage(originalLanguageName);
 
             // Get all available languages for the movie
             List<String> availableLanguages = movieRepository.getMovieLanguageNames(movie_id);
-            movieSearchResultDto.setAvailableLanguageNames(availableLanguages);
+            movieSearchResultDto.setAvailableLanguages(availableLanguages);
 
             // Get all movie director
             List<MovieCastDto> directors = movieDirectorRepository.getMovieDirectorByMovieId(movie_id);
