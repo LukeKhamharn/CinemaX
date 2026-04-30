@@ -24,8 +24,9 @@ To run the backend, navigate to the `Backend` folder and do the following:
 ### Set up `application.properties`
 1. Go to `example.application.properties` in `Backend\src\main\resources` and change the file name to `application.properties`. 
 2. Change the database username and password to match your database credentials. 
-3. Change the database URL to match your database URL. For example, if you are using PostgreSQL and your database is running on localhost with the default port, the URL would be `jdbc:postgresql://localhost:5432/your_database_name`. 
-4. set `guest.email`, which you can add manually or with `hash_generator`. This is because the `Backend` requires it to allow guests to book tickets without their card numbers being stored.
+3. Change the database URL to match your database URL. For example, if you are using PostgreSQL and your database is running on localhost with the default port, the URL would be `jdbc:postgresql://localhost:5432/your_database_name`.
+4. For the JWT secret key, we used the HS256 algorithm for our 256-bit secret key. There are online tools that can generate these secret keys, but you should do your due diligence to ensure they are safe to use.
+5. set `guest.email`, which you can add manually or with `hash_generator`. This is because the `Backend` requires it to allow guests to book tickets without their card numbers being stored.
 ### Running the backend
 **Recommended**: Install Maven locally as we have had some issues with the wrapper. You can download Maven from [https://maven.apache.org/download.cgi](https://maven.apache.org/download.cgi) and download the binary zip archive.
 1. `./mvnw clean install` to build the project and install the dependencies
