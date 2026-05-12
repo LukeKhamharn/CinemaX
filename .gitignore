@@ -1,13 +1,5 @@
-# Ignore irrelevant draw.io file
-*.bkp
-
-# Ignore IDE files
-.vscode/
+.DS_Store
 .idea/
-
-# Ignore sensitive files
-application.properties
-
-
-# Ignore folder
-**/target/
+.classpath
+.project
+.settings/

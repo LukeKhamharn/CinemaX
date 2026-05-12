@@ -1,0 +1,13 @@
+spring.application.name=movie-ticketing-project
+# Set the server address. 0.0.0.0 means the server will listen on all available network interfaces.
+server.address=0.0.0.0
+server.port=8081
+
+# If using local host do jdbc:postgresql://localhost:5432/database_name_here
+spring.datasource.url=jdbc:postgresql://localhost:5432/cs480
+# Default username is postgres, but change if you have a different username for your database
+spring.datasource.username=lucas
+spring.datasource.password=
+
+# jwt secret key here, can be any string but should be kept secret in production
+jwt.secret=mysecretkey123
