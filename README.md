@@ -1,5 +1,5 @@
 # Project Description
-This project is for UIC CS 480 course for the Spring 2026 term. The website will be implemented with Typescript and React. The backend will be implemented with Spring Boot and Java. The purpose of the project is to create a web application that allows users to buy, view, and manage their tickets for movies.
+The website will be implemented with Typescript and React. The backend will be implemented with Spring Boot and Java. The purpose of the project is to create a web application that allows users to buy, view, and manage their tickets for movies.
 
 # Project Structure
 The project has these main folders:
